@@ -319,7 +319,8 @@ const errors = __importStar(require("../../../../errors/index"));
  * **Media.** A media message carries `mediaType` (`image`, `video`, `document`, `audio`,
  * `ptt` for a voice note, `sticker`), `mimeType`, `mediaFilename`, `mediaSize`, `durationSec`,
  * and a `mediaUrl` serving the file UnlimitedMessaging stored. If it could not be stored,
- * `mediaError` says why (`too_large` above 64 MB, `download_failed`) and there is no `mediaUrl`.
+ * `mediaError` says why (`too_large` above 64 MB, `download_failed`, `plan_required` when none of
+ * the message's users has a plan that includes media) and there is no `mediaUrl`.
  * The media is kept as long as its message: there is no automatic expiry. By default the URL alone
  * gives access (its token is unguessable, so keep it private). For sensitive media, turn on
  * `mediaUrlRequiresAuth` with `PATCH /account/{accountId}`: the URL then also requires
