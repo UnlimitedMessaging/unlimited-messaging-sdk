@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.38] - 2026-11-29
+
+SDK update.
+
 ## [0.1.37] - 2026-11-28
 
 *   **New request parameters:**
