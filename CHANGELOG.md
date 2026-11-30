@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.39] - 2026-11-30
+
+*   **New Parameters**
+    *   `POST /messages`:
+        *   Added `fromName` (string, max 100 characters): Email only, the sender name the recipient sees next to the address. Defaults to the account's `senderName` if not provided.
+    *   `POST /account`:
+        *   Added `senderName` (string, max 100 characters): Email accounts, the sender name recipients see next to the address. Defaults to the account's `name` if provided, otherwise the bare address.
+    *   `PATCH /account/{accountId}`:
+        *   Added `senderName` (string or null, max 100 characters): Email accounts, updates the sender name recipients see next to the address. `null` sends from the bare address.
+*   **New Response Fields**
+    *   For `Account` objects returned by `GET /account/{accountId}`, `POST /account`, `GET /accounts`, and `PATCH /account/{accountId}`:
+        *   Added `senderName` (string or null): Email accounts, the sender name recipients see next to the address. It can be overridden by `fromName` for individual messages. Null means messages send from the bare address.
+*   **Changed Response Fields**
+    *   The `from` field in `Message` objects (returned by `GET /message/{messageId}`, `GET /messages`, `/events`, and `/webhook` events) now clarifies: "For an email sent with `fromName`, that name. Null for other sent messages, on SMS, and for messages received before November 2026."
+*   **Changed Endpoints**
+    *   `PATCH /account/{accountId}` summary updated to include "sender name".
+
 ## [0.1.38] - 2026-11-29
 
 SDK update.
