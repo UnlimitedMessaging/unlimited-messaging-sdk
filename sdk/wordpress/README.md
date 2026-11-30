@@ -26,7 +26,8 @@ still offers every field the plugin sends or reads, and fails CI otherwise.
 | `includes/class-templates.php` | `{placeholders}`, phone numbers to E.164 |
 | `includes/class-admin.php` | Settings screen: Connection, WooCommerce, Forms, Activity |
 | `readme.txt` | The wordpress.org listing |
-| `languages/` | `.pot` + French (`.po`, `.mo`, `.l10n.php`) |
+| `languages/` | `.pot` only (translations come from translate.wordpress.org) |
+| `translations/fr_FR.po` | French strings, to import on translate.wordpress.org once approved (not shipped) |
 
 ## Analytics
 
