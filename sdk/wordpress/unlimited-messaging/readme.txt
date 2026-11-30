@@ -1,5 +1,5 @@
 === Unlimited Messaging: Order Notifications & Form Alerts ===
-Contributors: ilianazz
+Contributors: lemessagerillimite, ilianazz
 Tags: whatsapp, sms, woocommerce, order notifications, contact form
 Requires at least: 6.2
 Tested up to: 7.1
@@ -14,7 +14,7 @@ WooCommerce order updates and form alerts by WhatsApp, SMS and email, from your 
 
 Your customers read WhatsApp and SMS, not order emails. Unlimited Messaging sends your WooCommerce order updates and your contact form alerts on **WhatsApp, SMS and email at once**, from **your own WhatsApp number, your own phone and your own mailbox**.
 
-Other plugins make you open three accounts to do this: Twilio for SMS, Meta's WhatsApp Business API (with message templates to get approved and a fee per conversation) and an SMTP service for email. Here it is **one account, one API key, three channels**.
+You need one Unlimited Messaging account and one API key for all three channels. You do not need a Twilio account, a WhatsApp Business API account or message templates to get approved.
 
 = What it does =
 

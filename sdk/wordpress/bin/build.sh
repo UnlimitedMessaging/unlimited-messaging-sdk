@@ -8,8 +8,6 @@ P=wp-content/plugins/unlimited-messaging
 
 w plugin check unlimited-messaging
 w i18n make-pot $P $P/languages/unlimited-messaging.pot --exclude=languages
-w i18n make-mo $P/languages
-w i18n make-php $P/languages
 
 mkdir -p dist
 rm -f dist/unlimited-messaging.zip
