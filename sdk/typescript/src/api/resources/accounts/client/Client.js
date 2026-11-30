@@ -1219,7 +1219,7 @@ class Accounts {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
-     * Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
+     * Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
      *
      * @param {string} accountId
      * @param {UnlimitedMessagingApi.AccountUpdateAccountRequest} request

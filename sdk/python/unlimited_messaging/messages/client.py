@@ -199,6 +199,7 @@ class MessagesClient:
         text: typing.Optional[str] = OMIT,
         html: typing.Optional[str] = OMIT,
         subject: typing.Optional[str] = OMIT,
+        from_name: typing.Optional[str] = OMIT,
         attachments: typing.Optional[
             typing.Sequence[MessageSendRequestAttachmentsItem]
         ] = OMIT,
@@ -229,6 +230,8 @@ class MessagesClient:
 
         **Files:** upload with `POST /media` (or use any public URL) and list them in `attachments`. Email takes up to 20 (25 MB in total), WhatsApp one. `mediaUrl`/`mediaType`/`mimeType`/`filename` are deprecated in favour of `attachments`.
 
+        **Email sender name:** the recipient sees `"<fromName>" <address>`. `fromName` names this message's sender; without it, the account's `senderName` (set with PATCH /account/{accountId}) is used, and without either the bare address. Ignored on other channels.
+
         **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp beta accounts and email accounts).
 
         WhatsApp text is limited to 1 600 characters. `simId` is a deprecated alias for `accountId`, removed 2026-12-16.
@@ -245,6 +248,9 @@ class MessagesClient:
         html : typing.Optional[str]
 
         subject : typing.Optional[str]
+
+        from_name : typing.Optional[str]
+            Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
         attachments : typing.Optional[typing.Sequence[MessageSendRequestAttachmentsItem]]
 
@@ -303,6 +309,7 @@ class MessagesClient:
                 "text": text,
                 "html": html,
                 "subject": subject,
+                "fromName": from_name,
                 "attachments": attachments,
                 "to": to,
                 "channels": channels,
@@ -839,6 +846,7 @@ class AsyncMessagesClient:
         text: typing.Optional[str] = OMIT,
         html: typing.Optional[str] = OMIT,
         subject: typing.Optional[str] = OMIT,
+        from_name: typing.Optional[str] = OMIT,
         attachments: typing.Optional[
             typing.Sequence[MessageSendRequestAttachmentsItem]
         ] = OMIT,
@@ -869,6 +877,8 @@ class AsyncMessagesClient:
 
         **Files:** upload with `POST /media` (or use any public URL) and list them in `attachments`. Email takes up to 20 (25 MB in total), WhatsApp one. `mediaUrl`/`mediaType`/`mimeType`/`filename` are deprecated in favour of `attachments`.
 
+        **Email sender name:** the recipient sees `"<fromName>" <address>`. `fromName` names this message's sender; without it, the account's `senderName` (set with PATCH /account/{accountId}) is used, and without either the bare address. Ignored on other channels.
+
         **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp beta accounts and email accounts).
 
         WhatsApp text is limited to 1 600 characters. `simId` is a deprecated alias for `accountId`, removed 2026-12-16.
@@ -885,6 +895,9 @@ class AsyncMessagesClient:
         html : typing.Optional[str]
 
         subject : typing.Optional[str]
+
+        from_name : typing.Optional[str]
+            Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
         attachments : typing.Optional[typing.Sequence[MessageSendRequestAttachmentsItem]]
 
@@ -951,6 +964,7 @@ class AsyncMessagesClient:
                 "text": text,
                 "html": html,
                 "subject": subject,
+                "fromName": from_name,
                 "attachments": attachments,
                 "to": to,
                 "channels": channels,

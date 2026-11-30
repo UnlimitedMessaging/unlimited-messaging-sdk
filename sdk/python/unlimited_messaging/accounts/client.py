@@ -455,6 +455,7 @@ class AccountsClient:
         username: typing.Optional[str] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
+        sender_name: typing.Optional[str] = OMIT,
         external_ref: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AccountConnectEmailResponse:
@@ -485,6 +486,9 @@ class AccountsClient:
 
         name : typing.Optional[str]
             Display name of the account. Defaults to the address.
+
+        sender_name : typing.Optional[str]
+            The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer id), stored on it and returned with it. Can be changed later with PATCH /account/{accountId}.
@@ -534,6 +538,7 @@ class AccountsClient:
                 "smtp": smtp,
                 "appendSent": append_sent,
                 "name": name,
+                "senderName": sender_name,
                 "externalRef": external_ref,
             },
             request_options=request_options,
@@ -1405,6 +1410,7 @@ class AccountsClient:
         *,
         name: typing.Optional[str] = OMIT,
         external_ref: typing.Optional[str] = OMIT,
+        sender_name: typing.Optional[str] = OMIT,
         sync_history: typing.Optional[bool] = OMIT,
         media_url_requires_auth: typing.Optional[bool] = OMIT,
         send_interval_seconds: typing.Optional[int] = OMIT,
@@ -1417,7 +1423,7 @@ class AccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
+        Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
 
         Parameters
         ----------
@@ -1427,6 +1433,9 @@ class AccountsClient:
 
         external_ref : typing.Optional[str]
             Your own reference for this account. `null` clears it.
+
+        sender_name : typing.Optional[str]
+            Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters). `null` sends from the bare address.
 
         sync_history : typing.Optional[bool]
             Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that.
@@ -1468,6 +1477,7 @@ class AccountsClient:
             json={
                 "name": name,
                 "externalRef": external_ref,
+                "senderName": sender_name,
                 "syncHistory": sync_history,
                 "mediaUrlRequiresAuth": media_url_requires_auth,
                 "sendIntervalSeconds": send_interval_seconds,
@@ -1976,6 +1986,7 @@ class AsyncAccountsClient:
         username: typing.Optional[str] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
+        sender_name: typing.Optional[str] = OMIT,
         external_ref: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AccountConnectEmailResponse:
@@ -2006,6 +2017,9 @@ class AsyncAccountsClient:
 
         name : typing.Optional[str]
             Display name of the account. Defaults to the address.
+
+        sender_name : typing.Optional[str]
+            The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer id), stored on it and returned with it. Can be changed later with PATCH /account/{accountId}.
@@ -2063,6 +2077,7 @@ class AsyncAccountsClient:
                 "smtp": smtp,
                 "appendSent": append_sent,
                 "name": name,
+                "senderName": sender_name,
                 "externalRef": external_ref,
             },
             request_options=request_options,
@@ -2998,6 +3013,7 @@ class AsyncAccountsClient:
         *,
         name: typing.Optional[str] = OMIT,
         external_ref: typing.Optional[str] = OMIT,
+        sender_name: typing.Optional[str] = OMIT,
         sync_history: typing.Optional[bool] = OMIT,
         media_url_requires_auth: typing.Optional[bool] = OMIT,
         send_interval_seconds: typing.Optional[int] = OMIT,
@@ -3010,7 +3026,7 @@ class AsyncAccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
+        Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
 
         Parameters
         ----------
@@ -3020,6 +3036,9 @@ class AsyncAccountsClient:
 
         external_ref : typing.Optional[str]
             Your own reference for this account. `null` clears it.
+
+        sender_name : typing.Optional[str]
+            Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters). `null` sends from the bare address.
 
         sync_history : typing.Optional[bool]
             Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that.
@@ -3069,6 +3088,7 @@ class AsyncAccountsClient:
             json={
                 "name": name,
                 "externalRef": external_ref,
+                "senderName": sender_name,
                 "syncHistory": sync_history,
                 "mediaUrlRequiresAuth": media_url_requires_auth,
                 "sendIntervalSeconds": send_interval_seconds,

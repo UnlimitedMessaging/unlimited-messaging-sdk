@@ -42,6 +42,7 @@ const AccountUpdateAccountRequestAudioTranscription_1 = require("../../types/Acc
 exports.AccountUpdateAccountRequest = core.serialization.object({
     name: core.serialization.string().optional(),
     externalRef: core.serialization.string().optionalNullable(),
+    senderName: core.serialization.string().optionalNullable(),
     syncHistory: core.serialization.boolean().optional(),
     mediaUrlRequiresAuth: core.serialization.boolean().optional(),
     sendIntervalSeconds: core.serialization.number().optionalNullable(),
