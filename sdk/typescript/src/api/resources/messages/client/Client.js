@@ -205,8 +205,6 @@ class Messages {
      *
      * **Files:** upload with `POST /media` (or use any public URL) and list them in `attachments`. Email takes up to 20 (25 MB in total), WhatsApp one. `mediaUrl`/`mediaType`/`mimeType`/`filename` are deprecated in favour of `attachments`.
      *
-     * **Email sender name:** the recipient sees `"<fromName>" <address>`. `fromName` names this message's sender; without it, the account's `senderName` (set with PATCH /account/{accountId}) is used, and without either the bare address. Ignored on other channels.
-     *
      * **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp beta accounts and email accounts).
      *
      * WhatsApp text is limited to 1 600 characters. `simId` is a deprecated alias for `accountId`, removed 2026-12-16.

@@ -17,7 +17,6 @@ export declare namespace MessageSendRequest {
         text?: string | null;
         html?: string | null;
         subject?: string | null;
-        fromName?: string | null;
         attachments?: MessageSendRequestAttachmentsItem.Raw[] | null;
         to?: MessageSendRequestTo.Raw | null;
         channels?: MessageSendRequestChannelsItem.Raw[] | null;

@@ -48,6 +48,5 @@ exports.AccountConnectEmailRequest = core.serialization.object({
     smtp: AccountConnectEmailRequestSmtp_1.AccountConnectEmailRequestSmtp,
     appendSent: core.serialization.boolean().optional(),
     name: core.serialization.string().optional(),
-    senderName: core.serialization.string().optional(),
     externalRef: core.serialization.string().optional(),
 });

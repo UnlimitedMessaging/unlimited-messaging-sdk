@@ -16,7 +16,6 @@ export declare namespace AccountConnectEmailRequest {
         smtp: AccountConnectEmailRequestSmtp.Raw;
         appendSent?: boolean | null;
         name?: string | null;
-        senderName?: string | null;
         externalRef?: string | null;
     }
 }

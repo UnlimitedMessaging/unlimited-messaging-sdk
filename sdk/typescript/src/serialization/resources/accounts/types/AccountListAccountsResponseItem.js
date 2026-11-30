@@ -51,7 +51,6 @@ exports.AccountListAccountsResponseItem = core.serialization.object({
     phone: core.serialization.string().nullable(),
     name: core.serialization.string().nullable(),
     externalRef: core.serialization.string().nullable(),
-    senderName: core.serialization.string().nullable(),
     blockedUntil: core.serialization.date().nullable(),
     mediaUrlRequiresAuth: core.serialization.boolean(),
     syncHistory: core.serialization.boolean(),

@@ -10,7 +10,6 @@ export declare namespace AccountUpdateAccountRequest {
     interface Raw {
         name?: string | null;
         externalRef?: (string | null) | null;
-        senderName?: (string | null) | null;
         syncHistory?: boolean | null;
         mediaUrlRequiresAuth?: boolean | null;
         sendIntervalSeconds?: (number | null) | null;

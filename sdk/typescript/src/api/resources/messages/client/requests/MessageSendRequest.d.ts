@@ -12,8 +12,6 @@ export interface MessageSendRequest {
     text?: string;
     html?: string;
     subject?: string;
-    /** Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels. */
-    fromName?: string;
     attachments?: UnlimitedMessagingApi.MessageSendRequestAttachmentsItem[];
     to?: UnlimitedMessagingApi.MessageSendRequestTo;
     channels?: UnlimitedMessagingApi.MessageSendRequestChannelsItem[];

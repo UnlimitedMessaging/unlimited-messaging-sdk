@@ -37,7 +37,7 @@ class MessageSendResponse(UniversalBaseModel):
 
     sender_name: typing.Optional[str] = pydantic.Field(alias="senderName", default=None)
     """
-    The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). For an email sent with `fromName`, that name. Null for other sent messages, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that.
+    The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). Null for a sent message, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that.
     """
 
     conversation_id: typing.Optional[str] = pydantic.Field(
