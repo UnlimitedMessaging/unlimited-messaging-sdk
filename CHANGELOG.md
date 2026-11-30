@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.40] - 2026-11-30
+
+*   **Removed Parameters:**
+    *   `POST /message`: The `fromName` parameter has been removed from the request body.
+    *   `POST /account/link`: The `senderName` parameter has been removed from the request body.
+    *   `PATCH /account/{accountId}`: The `senderName` parameter has been removed from the request body.
+
+*   **Removed Response Fields:**
+    *   `GET /account`, `GET /account/{accountId}`, `POST /account/link`, `PATCH /account/{accountId}`: The `senderName` field has been removed from the `Account` object in responses.
+
+*   **Changed Field Descriptions:**
+    *   The `from` field description in message objects (returned by `GET /message/{messageId}`, `GET /message`, `POST /webhook`, `GET /account/{accountId}/messages`) no longer mentions "For an email sent with `fromName`, that name.". It now states: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). Null for a sent message, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
+
+*   **Changed Method Summary:**
+    *   `PATCH /account/{accountId}`: The summary has been updated from "Update an account: name, external reference, sender name, send pacing." to "Update an account: name, external reference, send pacing."
+
 ## [0.1.39] - 2026-11-30
 
 *   **New Parameters**
