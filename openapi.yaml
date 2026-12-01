@@ -211,7 +211,7 @@ paths:
                           anyOf:
                             - type: string
                             - type: "null"
-                          description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). Null for a sent message, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
+                          description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). For an email sent with `fromName`, that name. Null for other sent messages, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
                         conversationId:
                           anyOf:
                             - type: string
@@ -532,6 +532,12 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 998
+                fromName:
+                  description: "Email only: the sender name the recipient sees next to the address, as in `\"BREEM Team\" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels."
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                  pattern: ^[^\x00-\x1F\x7F]*$
                 attachments:
                   maxItems: 20
                   type: array
@@ -716,7 +722,7 @@ paths:
                     anyOf:
                       - type: string
                       - type: "null"
-                    description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). Null for a sent message, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
+                    description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). For an email sent with `fromName`, that name. Null for other sent messages, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
                   conversationId:
                     anyOf:
                       - type: string
@@ -955,7 +961,7 @@ paths:
                           anyOf:
                             - type: string
                             - type: "null"
-                          description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). Null for a sent message, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
+                          description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). For an email sent with `fromName`, that name. Null for other sent messages, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
                         conversationId:
                           anyOf:
                             - type: string
@@ -1511,7 +1517,7 @@ paths:
                     anyOf:
                       - type: string
                       - type: "null"
-                    description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). Null for a sent message, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
+                    description: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). For an email sent with `fromName`, that name. Null for other sent messages, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
                   conversationId:
                     anyOf:
                       - type: string
@@ -1913,6 +1919,11 @@ paths:
                         - type: string
                         - type: "null"
                       description: Your own reference for this account, as set at linking or with PATCH.
+                    senderName:
+                      anyOf:
+                        - type: string
+                        - type: "null"
+                      description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                     blockedUntil:
                       anyOf:
                         - type: string
@@ -1956,6 +1967,7 @@ paths:
                     - phone
                     - name
                     - externalRef
+                    - senderName
                     - blockedUntil
                     - mediaUrlRequiresAuth
                     - syncHistory
@@ -2343,6 +2355,12 @@ paths:
                   type: string
                   minLength: 1
                   maxLength: 100
+                senderName:
+                  description: The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
+                  type: string
+                  minLength: 1
+                  maxLength: 100
+                  pattern: ^[^\x00-\x1F\x7F]*$
                 externalRef:
                   description: Your own reference for this account (e.g. your customer id), stored on it and returned with it. Can be changed later with PATCH /account/{accountId}.
                   type: string
@@ -2401,6 +2419,11 @@ paths:
                       - type: string
                       - type: "null"
                     description: Your own reference for this account, as set at linking or with PATCH.
+                  senderName:
+                    anyOf:
+                      - type: string
+                      - type: "null"
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -2444,6 +2467,7 @@ paths:
                   - phone
                   - name
                   - externalRef
+                  - senderName
                   - blockedUntil
                   - mediaUrlRequiresAuth
                   - syncHistory
@@ -2598,6 +2622,11 @@ paths:
                       - type: string
                       - type: "null"
                     description: Your own reference for this account, as set at linking or with PATCH.
+                  senderName:
+                    anyOf:
+                      - type: string
+                      - type: "null"
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -2641,6 +2670,7 @@ paths:
                   - phone
                   - name
                   - externalRef
+                  - senderName
                   - blockedUntil
                   - mediaUrlRequiresAuth
                   - syncHistory
@@ -3068,6 +3098,11 @@ paths:
                       - type: string
                       - type: "null"
                     description: Your own reference for this account, as set at linking or with PATCH.
+                  senderName:
+                    anyOf:
+                      - type: string
+                      - type: "null"
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -3111,6 +3146,7 @@ paths:
                   - phone
                   - name
                   - externalRef
+                  - senderName
                   - blockedUntil
                   - mediaUrlRequiresAuth
                   - syncHistory
@@ -3136,7 +3172,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
+        Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
       operationId: Account_update_account
       parameters:
         - name: accountId
@@ -3161,6 +3197,14 @@ paths:
                     - type: string
                       minLength: 1
                       maxLength: 200
+                    - type: "null"
+                senderName:
+                  description: 'Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters). `null` sends from the bare address.'
+                  anyOf:
+                    - type: string
+                      minLength: 1
+                      maxLength: 100
+                      pattern: ^[^\x00-\x1F\x7F]*$
                     - type: "null"
                 syncHistory:
                   description: "Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that."
@@ -3234,6 +3278,11 @@ paths:
                       - type: string
                       - type: "null"
                     description: Your own reference for this account, as set at linking or with PATCH.
+                  senderName:
+                    anyOf:
+                      - type: string
+                      - type: "null"
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -3277,6 +3326,7 @@ paths:
                   - phone
                   - name
                   - externalRef
+                  - senderName
                   - blockedUntil
                   - mediaUrlRequiresAuth
                   - syncHistory
@@ -3297,7 +3347,7 @@ paths:
           description: The requested resource was not found.
       security:
         - bearer: []
-      summary: "Update an account: name, external reference, send pacing."
+      summary: "Update an account: name, external reference, sender name, send pacing."
       tags:
         - Accounts
     delete:
