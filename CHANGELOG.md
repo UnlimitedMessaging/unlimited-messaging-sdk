@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.41] - 2026-12-01
+
+*   **Changed Parameters**
+    *   `POST /message`:
+        *   Added optional request body parameter `fromName` (string, max 100 characters): Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
+    *   `POST /account`:
+        *   Added optional request body parameter `senderName` (string, max 100 characters): The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with `PATCH /account/{accountId}`.
+    *   `PATCH /account/{accountId}`:
+        *   Added optional request body parameter `senderName` (string, max 100 characters, or `null`): Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. `null` sends from the bare address.
+
+*   **New or Removed Response Fields**
+    *   `GET /message`, `GET /interlocutor/{interlocutorId}/message`, `GET /account/{accountId}/message`, `GET /message/{messageId}`:
+        *   The description for the `from` field was updated to: "The display name the sender of a received message chose (WhatsApp profile name, the name in an email's From). For an email sent with `fromName`, that name. Null for other sent messages, on SMS, and for messages received before November 2026. Not an identifier: use interlocutor for that."
+    *   `GET /account/{accountId}`, `GET /account`, `GET /account/link`, `POST /account`, `PATCH /account/{accountId}`:
+        *   Added `senderName` (string or `null`) to the Account object in responses: Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.
+
 ## [0.1.40] - 2026-11-30
 
 *   **Removed Parameters:**
