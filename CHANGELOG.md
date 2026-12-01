@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.42] - 2026-12-01
+
+null
+
 ## [0.1.41] - 2026-12-01
 
 *   **Changed Parameters**
