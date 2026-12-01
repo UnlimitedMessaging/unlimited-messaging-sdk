@@ -19,6 +19,7 @@ export declare namespace AccountListAccountsResponseItem {
         phone: string | null;
         name: string | null;
         externalRef: string | null;
+        senderName: string | null;
         blockedUntil: string | null;
         mediaUrlRequiresAuth: boolean;
         syncHistory: boolean;

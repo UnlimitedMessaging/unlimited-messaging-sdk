@@ -199,6 +199,7 @@ class MessagesClient:
         text: typing.Optional[str] = OMIT,
         html: typing.Optional[str] = OMIT,
         subject: typing.Optional[str] = OMIT,
+        from_name: typing.Optional[str] = OMIT,
         attachments: typing.Optional[
             typing.Sequence[MessageSendRequestAttachmentsItem]
         ] = OMIT,
@@ -245,6 +246,9 @@ class MessagesClient:
         html : typing.Optional[str]
 
         subject : typing.Optional[str]
+
+        from_name : typing.Optional[str]
+            Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
         attachments : typing.Optional[typing.Sequence[MessageSendRequestAttachmentsItem]]
 
@@ -303,6 +307,7 @@ class MessagesClient:
                 "text": text,
                 "html": html,
                 "subject": subject,
+                "fromName": from_name,
                 "attachments": attachments,
                 "to": to,
                 "channels": channels,
@@ -839,6 +844,7 @@ class AsyncMessagesClient:
         text: typing.Optional[str] = OMIT,
         html: typing.Optional[str] = OMIT,
         subject: typing.Optional[str] = OMIT,
+        from_name: typing.Optional[str] = OMIT,
         attachments: typing.Optional[
             typing.Sequence[MessageSendRequestAttachmentsItem]
         ] = OMIT,
@@ -885,6 +891,9 @@ class AsyncMessagesClient:
         html : typing.Optional[str]
 
         subject : typing.Optional[str]
+
+        from_name : typing.Optional[str]
+            Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
         attachments : typing.Optional[typing.Sequence[MessageSendRequestAttachmentsItem]]
 
@@ -951,6 +960,7 @@ class AsyncMessagesClient:
                 "text": text,
                 "html": html,
                 "subject": subject,
+                "fromName": from_name,
                 "attachments": attachments,
                 "to": to,
                 "channels": channels,

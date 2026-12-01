@@ -49,6 +49,7 @@ exports.MessageSendRequest = core.serialization.object({
     text: core.serialization.string().optional(),
     html: core.serialization.string().optional(),
     subject: core.serialization.string().optional(),
+    fromName: core.serialization.string().optional(),
     attachments: core.serialization.list(MessageSendRequestAttachmentsItem_1.MessageSendRequestAttachmentsItem).optional(),
     to: MessageSendRequestTo_1.MessageSendRequestTo.optional(),
     channels: core.serialization.list(MessageSendRequestChannelsItem_1.MessageSendRequestChannelsItem).optional(),
