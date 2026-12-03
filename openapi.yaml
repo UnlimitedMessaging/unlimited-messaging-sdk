@@ -1780,7 +1780,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
-        Returns every recorded status event per channel for a message owned by the authenticated user, flagging which ones advanced the denormalized current status (out-of-order acks stay non-effective). Returns 404 if the message is not found or does not belong to the authenticated user.
+        Returns the status steps of a message owned by the authenticated user, per channel. A message sent through UnlimitedMessaging has one step per status it moved to (PENDING, SENDING, SENT, DELIVERED, READ...); acknowledgements that arrive out of order are not steps. A message received, or written on the account's own device and mirrored, has a single step: its current status. Returns 404 if the message is not found or does not belong to the authenticated user.
       operationId: Message_get_status_history
       parameters:
         - name: id
@@ -1952,6 +1952,12 @@ paths:
                     forwardTranscripts:
                       type: boolean
                       description: Whether the transcript of each received audio is also sent to the account holder, from this account to its own number (WhatsApp's "message yourself" chat). Max plan.
+                    syncExternalMessages:
+                      type: boolean
+                      description: Whether the messages this account receives, and the ones it sends outside Unlimited Messaging, are stored and announced. When false, no webhook fires for them.
+                    syncLargeGroups:
+                      type: boolean
+                      description: "Whether the traffic of groups with 6 members or more is stored and announced. Max plan: has no effect on other plans."
                     createdAt:
                       type: string
                       format: date-time
@@ -1976,6 +1982,8 @@ paths:
                     - sendIntervalSeconds
                     - audioTranscription
                     - forwardTranscripts
+                    - syncExternalMessages
+                    - syncLargeGroups
                     - createdAt
                     - updatedAt
                   additionalProperties: false
@@ -2452,6 +2460,12 @@ paths:
                   forwardTranscripts:
                     type: boolean
                     description: Whether the transcript of each received audio is also sent to the account holder, from this account to its own number (WhatsApp's "message yourself" chat). Max plan.
+                  syncExternalMessages:
+                    type: boolean
+                    description: Whether the messages this account receives, and the ones it sends outside Unlimited Messaging, are stored and announced. When false, no webhook fires for them.
+                  syncLargeGroups:
+                    type: boolean
+                    description: "Whether the traffic of groups with 6 members or more is stored and announced. Max plan: has no effect on other plans."
                   createdAt:
                     type: string
                     format: date-time
@@ -2476,6 +2490,8 @@ paths:
                   - sendIntervalSeconds
                   - audioTranscription
                   - forwardTranscripts
+                  - syncExternalMessages
+                  - syncLargeGroups
                   - createdAt
                   - updatedAt
                 additionalProperties: false
@@ -2655,6 +2671,12 @@ paths:
                   forwardTranscripts:
                     type: boolean
                     description: Whether the transcript of each received audio is also sent to the account holder, from this account to its own number (WhatsApp's "message yourself" chat). Max plan.
+                  syncExternalMessages:
+                    type: boolean
+                    description: Whether the messages this account receives, and the ones it sends outside Unlimited Messaging, are stored and announced. When false, no webhook fires for them.
+                  syncLargeGroups:
+                    type: boolean
+                    description: "Whether the traffic of groups with 6 members or more is stored and announced. Max plan: has no effect on other plans."
                   createdAt:
                     type: string
                     format: date-time
@@ -2679,6 +2701,8 @@ paths:
                   - sendIntervalSeconds
                   - audioTranscription
                   - forwardTranscripts
+                  - syncExternalMessages
+                  - syncLargeGroups
                   - createdAt
                   - updatedAt
                 additionalProperties: false
@@ -3131,6 +3155,12 @@ paths:
                   forwardTranscripts:
                     type: boolean
                     description: Whether the transcript of each received audio is also sent to the account holder, from this account to its own number (WhatsApp's "message yourself" chat). Max plan.
+                  syncExternalMessages:
+                    type: boolean
+                    description: Whether the messages this account receives, and the ones it sends outside Unlimited Messaging, are stored and announced. When false, no webhook fires for them.
+                  syncLargeGroups:
+                    type: boolean
+                    description: "Whether the traffic of groups with 6 members or more is stored and announced. Max plan: has no effect on other plans."
                   createdAt:
                     type: string
                     format: date-time
@@ -3155,6 +3185,8 @@ paths:
                   - sendIntervalSeconds
                   - audioTranscription
                   - forwardTranscripts
+                  - syncExternalMessages
+                  - syncLargeGroups
                   - createdAt
                   - updatedAt
                 additionalProperties: false
@@ -3231,6 +3263,12 @@ paths:
                     - ALL
                 forwardTranscripts:
                   description: Also send the transcript of each received audio to yourself, from this account to its own number (WhatsApp accounts, Max plan). Off by default.
+                  type: boolean
+                syncExternalMessages:
+                  description: "Store and announce the messages this account receives and the ones it sends outside Unlimited Messaging (from the phone, from the mail client). On by default. Off, they are neither stored nor announced: no `message.received`, `message.self_sent`, `message.history`, nor reaction, edit or deletion event about them. Messages sent through Unlimited Messaging keep their statuses either way."
+                  type: boolean
+                syncLargeGroups:
+                  description: "Also store and announce the traffic of groups with 6 members or more (Max plan). Off by default: those groups are skipped, apart from the messages you send to them through Unlimited Messaging."
                   type: boolean
       responses:
         "200":
@@ -3311,6 +3349,12 @@ paths:
                   forwardTranscripts:
                     type: boolean
                     description: Whether the transcript of each received audio is also sent to the account holder, from this account to its own number (WhatsApp's "message yourself" chat). Max plan.
+                  syncExternalMessages:
+                    type: boolean
+                    description: Whether the messages this account receives, and the ones it sends outside Unlimited Messaging, are stored and announced. When false, no webhook fires for them.
+                  syncLargeGroups:
+                    type: boolean
+                    description: "Whether the traffic of groups with 6 members or more is stored and announced. Max plan: has no effect on other plans."
                   createdAt:
                     type: string
                     format: date-time
@@ -3335,6 +3379,8 @@ paths:
                   - sendIntervalSeconds
                   - audioTranscription
                   - forwardTranscripts
+                  - syncExternalMessages
+                  - syncLargeGroups
                   - createdAt
                   - updatedAt
                 additionalProperties: false
