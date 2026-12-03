@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.43] - 2026-12-03
+
+* Added `syncExternalMessages` request and response field to account configuration schemas, determining whether external messages are stored and announced via webhooks.
+* Added `syncLargeGroups` request and response field to account configuration schemas, controlling whether traffic for groups with 6 or more members is processed.
+* Updated documentation for `Message_get_status_history` (`GET /messages/{id}/status-history`) to clarify how message status steps and out-of-order acknowledgements are handled.
+
 ## [0.1.42] - 2026-12-01
 
 null
