@@ -33,7 +33,7 @@ await page.click('#wp-submit');
 await page.waitForURL(/wp-admin/);
 
 for (const [tab, file] of shots) {
-  await page.goto(`${BASE}/wp-admin/admin.php?page=unlimited-messaging&tab=${tab}`);
+  await page.goto(`${BASE}/wp-admin/admin.php?page=unlimitedmessaging-app&tab=${tab}`);
   const body = await page.content();
   for (const marker of ['Warning:', 'Notice:', 'Fatal error', 'Deprecated:']) {
     if (body.includes(`<b>${marker.replace(':', '')}</b>`) || body.includes(`${marker}</b>`)) {

@@ -255,6 +255,6 @@ class Forms {
 		}
 
 		/* translators: %s: form name. */
-		Sender::queue( $payload, sprintf( __( 'Form "%s"', 'unlimited-messaging' ), $vars['form_name'] ) );
+		Sender::queue( $payload, sprintf( __( 'Form "%s"', 'unlimitedmessaging-app' ), $vars['form_name'] ) );
 	}
 }

@@ -39,7 +39,7 @@ services:
       - "host.docker.internal:host-gateway"
     volumes:
       - wp:/var/www/html
-      - ./unlimited-messaging:/var/www/html/wp-content/plugins/unlimited-messaging
+      - ./unlimitedmessaging-app:/var/www/html/wp-content/plugins/unlimitedmessaging-app
 
   cli:
     image: wordpress:cli-php8.3
@@ -54,7 +54,7 @@ services:
       - "host.docker.internal:host-gateway"
     volumes:
       - wp:/var/www/html
-      - ./unlimited-messaging:/var/www/html/wp-content/plugins/unlimited-messaging
+      - ./unlimitedmessaging-app:/var/www/html/wp-content/plugins/unlimitedmessaging-app
     entrypoint: ["wp"]
     profiles: [cli]
 

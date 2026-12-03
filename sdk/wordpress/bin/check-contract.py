@@ -104,6 +104,6 @@ if errors:
     print("The WordPress plugin no longer matches openapi.yaml:")
     for e in errors:
         print(f"  - {e}")
-    print("Update sdk/wordpress/unlimited-messaging (includes/class-api.php, class-sender.php) before releasing.")
+    print("Update sdk/wordpress/unlimitedmessaging-app (includes/class-api.php, class-sender.php) before releasing.")
     sys.exit(1)
 print("WordPress plugin contract OK: GET /account and POST /message offer everything it uses.")
