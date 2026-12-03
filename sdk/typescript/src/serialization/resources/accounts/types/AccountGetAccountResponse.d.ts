@@ -26,6 +26,8 @@ export declare namespace AccountGetAccountResponse {
         sendIntervalSeconds: number;
         audioTranscription: AccountGetAccountResponseAudioTranscription.Raw;
         forwardTranscripts: boolean;
+        syncExternalMessages: boolean;
+        syncLargeGroups: boolean;
         createdAt: string;
         updatedAt: string;
     }

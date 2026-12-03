@@ -16,5 +16,7 @@ export declare namespace AccountUpdateAccountRequest {
         sendIntervalSeconds?: (number | null) | null;
         audioTranscription?: AccountUpdateAccountRequestAudioTranscription.Raw | null;
         forwardTranscripts?: boolean | null;
+        syncExternalMessages?: boolean | null;
+        syncLargeGroups?: boolean | null;
     }
 }

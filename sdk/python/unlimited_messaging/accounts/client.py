@@ -1418,6 +1418,8 @@ class AccountsClient:
             AccountUpdateAccountRequestAudioTranscription
         ] = OMIT,
         forward_transcripts: typing.Optional[bool] = OMIT,
+        sync_external_messages: typing.Optional[bool] = OMIT,
+        sync_large_groups: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AccountUpdateAccountResponse:
         """
@@ -1452,6 +1454,12 @@ class AccountsClient:
         forward_transcripts : typing.Optional[bool]
             Also send the transcript of each received audio to yourself, from this account to its own number (WhatsApp accounts, Max plan). Off by default.
 
+        sync_external_messages : typing.Optional[bool]
+            Store and announce the messages this account receives and the ones it sends outside Unlimited Messaging (from the phone, from the mail client). On by default. Off, they are neither stored nor announced: no `message.received`, `message.self_sent`, `message.history`, nor reaction, edit or deletion event about them. Messages sent through Unlimited Messaging keep their statuses either way.
+
+        sync_large_groups : typing.Optional[bool]
+            Also store and announce the traffic of groups with 6 members or more (Max plan). Off by default: those groups are skipped, apart from the messages you send to them through Unlimited Messaging.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -1483,6 +1491,8 @@ class AccountsClient:
                 "sendIntervalSeconds": send_interval_seconds,
                 "audioTranscription": audio_transcription,
                 "forwardTranscripts": forward_transcripts,
+                "syncExternalMessages": sync_external_messages,
+                "syncLargeGroups": sync_large_groups,
             },
             request_options=request_options,
             omit=OMIT,
@@ -3021,6 +3031,8 @@ class AsyncAccountsClient:
             AccountUpdateAccountRequestAudioTranscription
         ] = OMIT,
         forward_transcripts: typing.Optional[bool] = OMIT,
+        sync_external_messages: typing.Optional[bool] = OMIT,
+        sync_large_groups: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AccountUpdateAccountResponse:
         """
@@ -3054,6 +3066,12 @@ class AsyncAccountsClient:
 
         forward_transcripts : typing.Optional[bool]
             Also send the transcript of each received audio to yourself, from this account to its own number (WhatsApp accounts, Max plan). Off by default.
+
+        sync_external_messages : typing.Optional[bool]
+            Store and announce the messages this account receives and the ones it sends outside Unlimited Messaging (from the phone, from the mail client). On by default. Off, they are neither stored nor announced: no `message.received`, `message.self_sent`, `message.history`, nor reaction, edit or deletion event about them. Messages sent through Unlimited Messaging keep their statuses either way.
+
+        sync_large_groups : typing.Optional[bool]
+            Also store and announce the traffic of groups with 6 members or more (Max plan). Off by default: those groups are skipped, apart from the messages you send to them through Unlimited Messaging.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -3094,6 +3112,8 @@ class AsyncAccountsClient:
                 "sendIntervalSeconds": send_interval_seconds,
                 "audioTranscription": audio_transcription,
                 "forwardTranscripts": forward_transcripts,
+                "syncExternalMessages": sync_external_messages,
+                "syncLargeGroups": sync_large_groups,
             },
             request_options=request_options,
             omit=OMIT,

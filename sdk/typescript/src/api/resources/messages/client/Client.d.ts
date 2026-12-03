@@ -117,7 +117,7 @@ export declare class Messages {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
      *
-     * Returns every recorded status event per channel for a message owned by the authenticated user, flagging which ones advanced the denormalized current status (out-of-order acks stay non-effective). Returns 404 if the message is not found or does not belong to the authenticated user.
+     * Returns the status steps of a message owned by the authenticated user, per channel. A message sent through UnlimitedMessaging has one step per status it moved to (PENDING, SENDING, SENT, DELIVERED, READ...); acknowledgements that arrive out of order are not steps. A message received, or written on the account's own device and mirrored, has a single step: its current status. Returns 404 if the message is not found or does not belong to the authenticated user.
      *
      * @param {string} id
      * @param {UnlimitedMessagingApi.MessageGetStatusHistoryRequest} request

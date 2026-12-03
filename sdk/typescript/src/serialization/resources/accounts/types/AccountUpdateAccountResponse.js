@@ -58,6 +58,8 @@ exports.AccountUpdateAccountResponse = core.serialization.object({
     sendIntervalSeconds: core.serialization.number(),
     audioTranscription: AccountUpdateAccountResponseAudioTranscription_1.AccountUpdateAccountResponseAudioTranscription,
     forwardTranscripts: core.serialization.boolean(),
+    syncExternalMessages: core.serialization.boolean(),
+    syncLargeGroups: core.serialization.boolean(),
     createdAt: core.serialization.date(),
     updatedAt: core.serialization.date(),
 });

@@ -22,4 +22,8 @@ export interface AccountUpdateAccountRequest {
     audioTranscription?: UnlimitedMessagingApi.AccountUpdateAccountRequestAudioTranscription;
     /** Also send the transcript of each received audio to yourself, from this account to its own number (WhatsApp accounts, Max plan). Off by default. */
     forwardTranscripts?: boolean;
+    /** Store and announce the messages this account receives and the ones it sends outside Unlimited Messaging (from the phone, from the mail client). On by default. Off, they are neither stored nor announced: no `message.received`, `message.self_sent`, `message.history`, nor reaction, edit or deletion event about them. Messages sent through Unlimited Messaging keep their statuses either way. */
+    syncExternalMessages?: boolean;
+    /** Also store and announce the traffic of groups with 6 members or more (Max plan). Off by default: those groups are skipped, apart from the messages you send to them through Unlimited Messaging. */
+    syncLargeGroups?: boolean;
 }

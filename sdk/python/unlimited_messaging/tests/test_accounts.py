@@ -30,6 +30,8 @@ async def test_account_list_accounts(
             "sendIntervalSeconds": 1.1,
             "audioTranscription": "NONE",
             "forwardTranscripts": True,
+            "syncExternalMessages": True,
+            "syncLargeGroups": True,
             "createdAt": "2024-01-15T09:30:00Z",
             "updatedAt": "2024-01-15T09:30:00Z",
         }
@@ -53,6 +55,8 @@ async def test_account_list_accounts(
                 "sendIntervalSeconds": None,
                 "audioTranscription": None,
                 "forwardTranscripts": None,
+                "syncExternalMessages": None,
+                "syncLargeGroups": None,
                 "createdAt": "datetime",
                 "updatedAt": "datetime",
             }
@@ -144,6 +148,8 @@ async def test_account_connect_email(
         "sendIntervalSeconds": 1.1,
         "audioTranscription": "NONE",
         "forwardTranscripts": True,
+        "syncExternalMessages": True,
+        "syncLargeGroups": True,
         "createdAt": "2024-01-15T09:30:00Z",
         "updatedAt": "2024-01-15T09:30:00Z",
     }
@@ -163,6 +169,8 @@ async def test_account_connect_email(
         "sendIntervalSeconds": None,
         "audioTranscription": None,
         "forwardTranscripts": None,
+        "syncExternalMessages": None,
+        "syncLargeGroups": None,
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
@@ -202,6 +210,8 @@ async def test_account_reconnect_email(
         "sendIntervalSeconds": 1.1,
         "audioTranscription": "NONE",
         "forwardTranscripts": True,
+        "syncExternalMessages": True,
+        "syncLargeGroups": True,
         "createdAt": "2024-01-15T09:30:00Z",
         "updatedAt": "2024-01-15T09:30:00Z",
     }
@@ -221,6 +231,8 @@ async def test_account_reconnect_email(
         "sendIntervalSeconds": None,
         "audioTranscription": None,
         "forwardTranscripts": None,
+        "syncExternalMessages": None,
+        "syncLargeGroups": None,
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
@@ -367,6 +379,8 @@ async def test_account_get_account(
         "sendIntervalSeconds": 1.1,
         "audioTranscription": "NONE",
         "forwardTranscripts": True,
+        "syncExternalMessages": True,
+        "syncLargeGroups": True,
         "createdAt": "2024-01-15T09:30:00Z",
         "updatedAt": "2024-01-15T09:30:00Z",
     }
@@ -386,6 +400,8 @@ async def test_account_get_account(
         "sendIntervalSeconds": None,
         "audioTranscription": None,
         "forwardTranscripts": None,
+        "syncExternalMessages": None,
+        "syncLargeGroups": None,
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
@@ -432,6 +448,8 @@ async def test_account_update_account(
         "sendIntervalSeconds": 1.1,
         "audioTranscription": "NONE",
         "forwardTranscripts": True,
+        "syncExternalMessages": True,
+        "syncLargeGroups": True,
         "createdAt": "2024-01-15T09:30:00Z",
         "updatedAt": "2024-01-15T09:30:00Z",
     }
@@ -451,6 +469,8 @@ async def test_account_update_account(
         "sendIntervalSeconds": None,
         "audioTranscription": None,
         "forwardTranscripts": None,
+        "syncExternalMessages": None,
+        "syncLargeGroups": None,
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }

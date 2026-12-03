@@ -27,6 +27,10 @@ export interface AccountReconnectEmailResponse {
     audioTranscription: UnlimitedMessagingApi.AccountReconnectEmailResponseAudioTranscription;
     /** Whether the transcript of each received audio is also sent to the account holder, from this account to its own number (WhatsApp's "message yourself" chat). Max plan. */
     forwardTranscripts: boolean;
+    /** Whether the messages this account receives, and the ones it sends outside Unlimited Messaging, are stored and announced. When false, no webhook fires for them. */
+    syncExternalMessages: boolean;
+    /** Whether the traffic of groups with 6 members or more is stored and announced. Max plan: has no effect on other plans. */
+    syncLargeGroups: boolean;
     createdAt: Date;
     updatedAt: Date;
 }

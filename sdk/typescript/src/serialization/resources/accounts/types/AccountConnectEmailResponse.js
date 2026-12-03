@@ -58,6 +58,8 @@ exports.AccountConnectEmailResponse = core.serialization.object({
     sendIntervalSeconds: core.serialization.number(),
     audioTranscription: AccountConnectEmailResponseAudioTranscription_1.AccountConnectEmailResponseAudioTranscription,
     forwardTranscripts: core.serialization.boolean(),
+    syncExternalMessages: core.serialization.boolean(),
+    syncLargeGroups: core.serialization.boolean(),
     createdAt: core.serialization.date(),
     updatedAt: core.serialization.date(),
 });
