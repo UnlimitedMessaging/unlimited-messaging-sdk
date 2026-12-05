@@ -4,12 +4,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 w() { docker compose run --rm -T cli "$@"; }
-P=wp-content/plugins/unlimited-messaging
+P=wp-content/plugins/unlimitedmessaging-app
 
-w plugin check unlimited-messaging
-w i18n make-pot $P $P/languages/unlimited-messaging.pot --exclude=languages
+w plugin check unlimitedmessaging-app
+w i18n make-pot $P $P/languages/unlimitedmessaging-app.pot --exclude=languages
 
 mkdir -p dist
-rm -f dist/unlimited-messaging.zip
-zip -rq dist/unlimited-messaging.zip unlimited-messaging -x '*.DS_Store'
-echo "dist/unlimited-messaging.zip"
+rm -f dist/unlimitedmessaging-app.zip
+zip -rq dist/unlimitedmessaging-app.zip unlimitedmessaging-app -x '*.DS_Store'
+echo "dist/unlimitedmessaging-app.zip"

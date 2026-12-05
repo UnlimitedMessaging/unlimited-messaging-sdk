@@ -120,7 +120,7 @@ class Api {
 	 */
 	private function request( $method, $path, $body = null ) {
 		if ( '' === $this->api_key ) {
-			return new \WP_Error( 'unlimited_messaging_no_key', __( 'No API key set.', 'unlimited-messaging' ) );
+			return new \WP_Error( 'unlimited_messaging_no_key', __( 'No API key set.', 'unlimitedmessaging-app' ) );
 		}
 
 		$args = array(
@@ -155,11 +155,11 @@ class Api {
 			}
 			$code = is_array( $decoded ) && ! empty( $decoded['context']['code'] ) ? (string) $decoded['context']['code'] : '';
 			if ( 401 === $status ) {
-				$message = __( 'The API key is invalid or was revoked.', 'unlimited-messaging' );
+				$message = __( 'The API key is invalid or was revoked.', 'unlimitedmessaging-app' );
 			}
 			if ( '' === $message ) {
 				/* translators: %d: HTTP status code. */
-				$message = sprintf( __( 'Unlimited Messaging answered with HTTP %d.', 'unlimited-messaging' ), $status );
+				$message = sprintf( __( 'Unlimited Messaging answered with HTTP %d.', 'unlimitedmessaging-app' ), $status );
 			}
 			return new \WP_Error(
 				'unlimited_messaging_http_' . $status,

@@ -46,13 +46,13 @@ jobs:
           python3 sdk/wordpress/bin/check-contract.py openapi.yaml
 
       - name: PHP syntax
-        run: find sdk/wordpress/unlimited-messaging -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find sdk/wordpress/unlimitedmessaging-app -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: Plugin Check (wordpress.org)
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: sdk/wordpress/unlimited-messaging
-          slug: unlimited-messaging
+          build-dir: sdk/wordpress/unlimitedmessaging-app
+          slug: unlimitedmessaging-app
 
   deploy:
     name: Deploy to wordpress.org
@@ -68,8 +68,8 @@ jobs:
           SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
         run: |
-          VERSION=$(sed -n 's/^Stable tag: *//p' sdk/wordpress/unlimited-messaging/readme.txt | tr -d '\r')
-          HEADER=$(sed -n 's/^ \* Version: *//p' sdk/wordpress/unlimited-messaging/unlimited-messaging.php | tr -d '\r')
+          VERSION=$(sed -n 's/^Stable tag: *//p' sdk/wordpress/unlimitedmessaging-app/readme.txt | tr -d '\r')
+          HEADER=$(sed -n 's/^ \* Version: *//p' sdk/wordpress/unlimitedmessaging-app/unlimitedmessaging-app.php | tr -d '\r')
           if [ "$VERSION" != "$HEADER" ]; then
             echo "::error::readme.txt Stable tag ($VERSION) and plugin header Version ($HEADER) differ."
             exit 1
@@ -80,7 +80,7 @@ jobs:
             echo "deploy=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/unlimited-messaging/tags/$VERSION/")
+          STATUS=$(curl -s -o /dev/null -w '%{http_code}' "https://plugins.svn.wordpress.org/unlimitedmessaging-app/tags/$VERSION/")
           if [ "$STATUS" = "200" ]; then
             echo "$VERSION is already on wordpress.org, nothing to deploy."
             echo "deploy=false" >> "$GITHUB_OUTPUT"
@@ -94,7 +94,7 @@ jobs:
         env:
           SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
-          SLUG: unlimited-messaging
+          SLUG: unlimitedmessaging-app
           VERSION: ${{ steps.decide.outputs.version }}
-          BUILD_DIR: sdk/wordpress/unlimited-messaging
+          BUILD_DIR: sdk/wordpress/unlimitedmessaging-app
           ASSETS_DIR: sdk/wordpress/.wordpress-org

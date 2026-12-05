@@ -1,8 +1,8 @@
 # WordPress plugin
 
-`unlimited-messaging/` is the plugin published on wordpress.org as
-**Unlimited Messaging: Order Notifications & Form Alerts** (slug
-`unlimited-messaging`). It sends WooCommerce order updates and form alerts
+`unlimitedmessaging-app/` is the plugin published on wordpress.org as
+**UnlimitedMessaging.app - Order Notifications & Form Alerts** (slug
+`unlimitedmessaging-app`). It sends WooCommerce order updates and form alerts
 (Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Fluent Forms, Ninja
 Forms) on WhatsApp, SMS and email through `POST /message`, with the shop's API
 key.
@@ -17,7 +17,7 @@ still offers every field the plugin sends or reads, and fails CI otherwise.
 
 | File | Role |
 | ---- | ---- |
-| `unlimited-messaging.php` | Plugin header, constants, HPOS / blocks compatibility |
+| `unlimitedmessaging-app.php` | Plugin header, constants, HPOS / blocks compatibility |
 | `includes/class-settings.php` | The one option array, defaults, event list, default texts |
 | `includes/class-api.php` | `GET /account`, `POST /message`, sends `X-UM-Client: wordpress` |
 | `includes/class-sender.php` | Payload (`to` + `channels`, `priority: transactional`), Action Scheduler queue, hourly cap |
@@ -52,7 +52,7 @@ Useful commands (from this folder):
 
 ```bash
 docker compose run --rm -T cli action-scheduler run --hooks=unlimited_messaging_send
-docker compose run --rm -T cli plugin check unlimited-messaging
+docker compose run --rm -T cli plugin check unlimitedmessaging-app
 python3 bin/check-contract.py ../../openapi.yaml
 npm install && node bin/screenshots.mjs   # listing screenshots
 ```
@@ -63,7 +63,7 @@ Released by `.github/workflows/wordpress.yml`, separately from the SDKs: the
 plugin has its own version, and a change under `sdk/wordpress` does not
 trigger `release.yml`.
 
-1. Bump `Version` in `unlimited-messaging.php`, `UNLIMITED_MESSAGING_VERSION`,
+1. Bump `Version` in `unlimitedmessaging-app.php`, `UNLIMITED_MESSAGING_VERSION`,
    `Stable tag` and the changelog in `readme.txt` (CI refuses a mismatch).
 2. Merge to `main`. The workflow runs the contract check and Plugin Check, then
    deploys to wordpress.org SVN (trunk + `tags/<version>`) when that version

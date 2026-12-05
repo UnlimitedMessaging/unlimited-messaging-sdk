@@ -138,10 +138,10 @@ class WooCommerce {
 		$events = Settings::wc_events();
 		$source = sprintf(
 			/* translators: 1: order number, 2: event name, 3: customer or shop owner. */
-			__( 'Order #%1$s - %2$s (%3$s)', 'unlimited-messaging' ),
+			__( 'Order #%1$s - %2$s (%3$s)', 'unlimitedmessaging-app' ),
 			$order->get_order_number(),
 			isset( $events[ $event ] ) ? $events[ $event ]['label'] : $event,
-			'admin' === $audience ? __( 'you', 'unlimited-messaging' ) : __( 'customer', 'unlimited-messaging' )
+			'admin' === $audience ? __( 'you', 'unlimitedmessaging-app' ) : __( 'customer', 'unlimitedmessaging-app' )
 		);
 		Sender::queue( $payload, $source );
 	}

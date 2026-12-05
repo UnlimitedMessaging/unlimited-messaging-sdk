@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Admin {
 
-	const SLUG       = 'unlimited-messaging';
+	const SLUG       = 'unlimitedmessaging-app';
 	const CAPABILITY = 'manage_options';
 	const NOTICE     = 'unlimited_messaging_notice_';
 
@@ -72,8 +72,8 @@ class Admin {
 	 */
 	public static function menu() {
 		add_menu_page(
-			__( 'Unlimited Messaging', 'unlimited-messaging' ),
-			__( 'Messaging', 'unlimited-messaging' ),
+			__( 'Unlimited Messaging', 'unlimitedmessaging-app' ),
+			__( 'Messaging', 'unlimitedmessaging-app' ),
 			self::CAPABILITY,
 			self::SLUG,
 			array( __CLASS__, 'render' ),
@@ -91,7 +91,7 @@ class Admin {
 		if ( 'toplevel_page_' . self::SLUG !== $hook ) {
 			return;
 		}
-		wp_enqueue_style( 'unlimited-messaging-admin', UNLIMITED_MESSAGING_URL . 'assets/admin.css', array(), UNLIMITED_MESSAGING_VERSION );
+		wp_enqueue_style( 'unlimitedmessaging-app-admin', UNLIMITED_MESSAGING_URL . 'assets/admin.css', array(), UNLIMITED_MESSAGING_VERSION );
 	}
 
 	/**
@@ -101,7 +101,7 @@ class Admin {
 	 * @return array
 	 */
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::page_url() ) . '">' . esc_html__( 'Settings', 'unlimited-messaging' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::page_url() ) . '">' . esc_html__( 'Settings', 'unlimitedmessaging-app' ) . '</a>' );
 		return $links;
 	}
 
@@ -118,9 +118,9 @@ class Admin {
 		}
 		printf(
 			'<div class="notice notice-info"><p>%s <a href="%s">%s</a></p></div>',
-			esc_html__( 'Unlimited Messaging is installed. Add your API key to start sending order updates by WhatsApp, SMS and email.', 'unlimited-messaging' ),
+			esc_html__( 'Unlimited Messaging is installed. Add your API key to start sending order updates by WhatsApp, SMS and email.', 'unlimitedmessaging-app' ),
 			esc_url( self::page_url() ),
-			esc_html__( 'Set it up', 'unlimited-messaging' )
+			esc_html__( 'Set it up', 'unlimitedmessaging-app' )
 		);
 	}
 
@@ -144,15 +144,15 @@ class Admin {
 		}
 		$tab  = self::current_tab();
 		$tabs = array(
-			'connection'  => __( 'Connection', 'unlimited-messaging' ),
-			'woocommerce' => __( 'WooCommerce', 'unlimited-messaging' ),
-			'forms'       => __( 'Forms', 'unlimited-messaging' ),
-			'log'         => __( 'Activity', 'unlimited-messaging' ),
+			'connection'  => __( 'Connection', 'unlimitedmessaging-app' ),
+			'woocommerce' => __( 'WooCommerce', 'unlimitedmessaging-app' ),
+			'forms'       => __( 'Forms', 'unlimitedmessaging-app' ),
+			'log'         => __( 'Activity', 'unlimitedmessaging-app' ),
 		);
 		?>
 		<div class="wrap umsg">
-			<h1><?php esc_html_e( 'Unlimited Messaging', 'unlimited-messaging' ); ?></h1>
-			<p class="umsg-lede"><?php esc_html_e( 'WhatsApp, SMS and email from your own number and mailbox. One account, no Twilio, no Meta templates.', 'unlimited-messaging' ); ?></p>
+			<h1><?php esc_html_e( 'Unlimited Messaging', 'unlimitedmessaging-app' ); ?></h1>
+			<p class="umsg-lede"><?php esc_html_e( 'WhatsApp, SMS and email from your own number and mailbox. One account, no Twilio, no Meta templates.', 'unlimitedmessaging-app' ); ?></p>
 			<?php self::render_notice(); ?>
 			<nav class="nav-tab-wrapper">
 				<?php foreach ( $tabs as $key => $label ) : ?>
@@ -267,9 +267,9 @@ class Admin {
 	 */
 	private static function channel_labels() {
 		return array(
-			'WHATSAPP' => __( 'WhatsApp', 'unlimited-messaging' ),
-			'SMS'      => __( 'SMS', 'unlimited-messaging' ),
-			'EMAIL'    => __( 'Email', 'unlimited-messaging' ),
+			'WHATSAPP' => __( 'WhatsApp', 'unlimitedmessaging-app' ),
+			'SMS'      => __( 'SMS', 'unlimitedmessaging-app' ),
+			'EMAIL'    => __( 'Email', 'unlimitedmessaging-app' ),
 		);
 	}
 
@@ -317,24 +317,24 @@ class Admin {
 		if ( ! $has_key ) :
 			?>
 			<div class="umsg-card umsg-start">
-				<h2><?php esc_html_e( 'Get started in 3 steps', 'unlimited-messaging' ); ?></h2>
+				<h2><?php esc_html_e( 'Get started in 3 steps', 'unlimitedmessaging-app' ); ?></h2>
 				<ol>
 					<li>
 						<?php
 						printf(
 							/* translators: %s: link to create an account. */
-							esc_html__( '%s (free plan, no card needed).', 'unlimited-messaging' ),
-							'<a href="' . esc_url( self::app_url( '/login', 'wordpress_plugin_signup' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Create your Unlimited Messaging account', 'unlimited-messaging' ) . '</a>'
+							esc_html__( '%s (free plan, no card needed).', 'unlimitedmessaging-app' ),
+							'<a href="' . esc_url( self::app_url( '/login', 'wordpress_plugin_signup' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Create your Unlimited Messaging account', 'unlimitedmessaging-app' ) . '</a>'
 						);
 						?>
 					</li>
-					<li><?php esc_html_e( 'Connect your channels: scan a QR code for WhatsApp, sign in to your mailbox for email, install the free Android app for SMS.', 'unlimited-messaging' ); ?></li>
+					<li><?php esc_html_e( 'Connect your channels: scan a QR code for WhatsApp, sign in to your mailbox for email, install the free Android app for SMS.', 'unlimitedmessaging-app' ); ?></li>
 					<li>
 						<?php
 						printf(
 							/* translators: %s: link to the API keys page. */
-							esc_html__( 'Create an API key on the %s page and paste it below.', 'unlimited-messaging' ),
-							'<a href="' . esc_url( self::app_url( '/api', 'wordpress_plugin_key' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'API keys', 'unlimited-messaging' ) . '</a>'
+							esc_html__( 'Create an API key on the %s page and paste it below.', 'unlimitedmessaging-app' ),
+							'<a href="' . esc_url( self::app_url( '/api', 'wordpress_plugin_key' ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'API keys', 'unlimitedmessaging-app' ) . '</a>'
 						);
 						?>
 					</li>
@@ -347,23 +347,23 @@ class Admin {
 		?>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th scope="row"><label for="umsg-api-key"><?php esc_html_e( 'API key', 'unlimited-messaging' ); ?></label></th>
+				<th scope="row"><label for="umsg-api-key"><?php esc_html_e( 'API key', 'unlimitedmessaging-app' ); ?></label></th>
 				<td>
 					<input type="password" id="umsg-api-key" name="api_key" value="<?php echo esc_attr( $settings['api_key'] ); ?>" class="regular-text" autocomplete="off" placeholder="ak_...">
 					<p class="description">
-						<a href="<?php echo esc_url( self::app_url( '/api', 'wordpress_plugin_key' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get an API key', 'unlimited-messaging' ); ?></a>
+						<a href="<?php echo esc_url( self::app_url( '/api', 'wordpress_plugin_key' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Get an API key', 'unlimitedmessaging-app' ); ?></a>
 					</p>
 				</td>
 			</tr>
 			<?php if ( $has_key ) : ?>
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Status', 'unlimited-messaging' ); ?></th>
+					<th scope="row"><?php esc_html_e( 'Status', 'unlimitedmessaging-app' ); ?></th>
 					<td>
 						<?php if ( is_wp_error( $accounts ) ) : ?>
 							<p class="umsg-bad"><?php echo esc_html( Sender::error_text( $accounts ) ); ?></p>
 						<?php else : ?>
-							<p class="umsg-ok"><?php esc_html_e( 'Connected.', 'unlimited-messaging' ); ?>
-								<a href="<?php echo esc_url( add_query_arg( 'refresh', '1', self::page_url() ) ); ?>"><?php esc_html_e( 'Refresh accounts', 'unlimited-messaging' ); ?></a>
+							<p class="umsg-ok"><?php esc_html_e( 'Connected.', 'unlimitedmessaging-app' ); ?>
+								<a href="<?php echo esc_url( add_query_arg( 'refresh', '1', self::page_url() ) ); ?>"><?php esc_html_e( 'Refresh accounts', 'unlimitedmessaging-app' ); ?></a>
 							</p>
 						<?php endif; ?>
 					</td>
@@ -384,20 +384,20 @@ class Admin {
 							<th scope="row"><?php echo esc_html( $label ); ?></th>
 							<td>
 								<?php if ( empty( $options ) ) : ?>
-									<span class="umsg-muted"><?php esc_html_e( 'Not connected.', 'unlimited-messaging' ); ?></span>
-									<a href="<?php echo esc_url( self::app_url( '/accounts', 'wordpress_plugin_connect_' . strtolower( $channel ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Connect it', 'unlimited-messaging' ); ?></a>
+									<span class="umsg-muted"><?php esc_html_e( 'Not connected.', 'unlimitedmessaging-app' ); ?></span>
+									<a href="<?php echo esc_url( self::app_url( '/accounts', 'wordpress_plugin_connect_' . strtolower( $channel ) ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Connect it', 'unlimitedmessaging-app' ); ?></a>
 								<?php else : ?>
 									<?php $current = self::account_for( $channel, $settings['accounts'][ $channel ], $accounts ); ?>
 									<select name="accounts[<?php echo esc_attr( $channel ); ?>]">
 										<?php if ( 1 === count( $options ) ) : ?>
-											<option value=""><?php esc_html_e( 'Automatic', 'unlimited-messaging' ); ?></option>
+											<option value=""><?php esc_html_e( 'Automatic', 'unlimitedmessaging-app' ); ?></option>
 										<?php endif; ?>
 										<?php foreach ( $options as $account ) : ?>
 											<option value="<?php echo esc_attr( $account['id'] ); ?>" <?php selected( $current, $account['id'] ); ?>><?php echo esc_html( $account['label'] ); ?></option>
 										<?php endforeach; ?>
 									</select>
 									<?php if ( count( $options ) > 1 && $current !== $settings['accounts'][ $channel ] ) : ?>
-										<p class="description umsg-bad"><?php esc_html_e( 'You have several accounts on this channel: check the one to send from and save.', 'unlimited-messaging' ); ?></p>
+										<p class="description umsg-bad"><?php esc_html_e( 'You have several accounts on this channel: check the one to send from and save.', 'unlimitedmessaging-app' ); ?></p>
 									<?php endif; ?>
 								<?php endif; ?>
 							</td>
@@ -407,32 +407,32 @@ class Admin {
 			<?php endif; ?>
 		</table>
 
-		<h2><?php esc_html_e( 'Where to reach you', 'unlimited-messaging' ); ?></h2>
-		<p class="description"><?php esc_html_e( 'New orders and form submissions are sent here.', 'unlimited-messaging' ); ?></p>
+		<h2><?php esc_html_e( 'Where to reach you', 'unlimitedmessaging-app' ); ?></h2>
+		<p class="description"><?php esc_html_e( 'New orders and form submissions are sent here.', 'unlimitedmessaging-app' ); ?></p>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th scope="row"><label for="umsg-admin-phone"><?php esc_html_e( 'Your phone', 'unlimited-messaging' ); ?></label></th>
+				<th scope="row"><label for="umsg-admin-phone"><?php esc_html_e( 'Your phone', 'unlimitedmessaging-app' ); ?></label></th>
 				<td>
 					<input type="tel" id="umsg-admin-phone" name="admin_phone" value="<?php echo esc_attr( $settings['admin_phone'] ); ?>" class="regular-text" placeholder="+33612345678">
-					<p class="description"><?php esc_html_e( 'International format, with the country code. For WhatsApp and SMS.', 'unlimited-messaging' ); ?></p>
+					<p class="description"><?php esc_html_e( 'International format, with the country code. For WhatsApp and SMS.', 'unlimitedmessaging-app' ); ?></p>
 				</td>
 			</tr>
 			<tr>
-				<th scope="row"><label for="umsg-admin-email"><?php esc_html_e( 'Your email', 'unlimited-messaging' ); ?></label></th>
+				<th scope="row"><label for="umsg-admin-email"><?php esc_html_e( 'Your email', 'unlimitedmessaging-app' ); ?></label></th>
 				<td>
 					<input type="email" id="umsg-admin-email" name="admin_email" value="<?php echo esc_attr( $settings['admin_email'] ); ?>" class="regular-text" placeholder="<?php echo esc_attr( get_option( 'admin_email' ) ); ?>">
-					<p class="description"><?php esc_html_e( 'Leave empty to use the site admin email.', 'unlimited-messaging' ); ?></p>
+					<p class="description"><?php esc_html_e( 'Leave empty to use the site admin email.', 'unlimitedmessaging-app' ); ?></p>
 				</td>
 			</tr>
 		</table>
 
-		<h2><?php esc_html_e( 'Safety', 'unlimited-messaging' ); ?></h2>
+		<h2><?php esc_html_e( 'Safety', 'unlimitedmessaging-app' ); ?></h2>
 		<table class="form-table" role="presentation">
 			<tr>
-				<th scope="row"><label for="umsg-limit"><?php esc_html_e( 'Messages per hour', 'unlimited-messaging' ); ?></label></th>
+				<th scope="row"><label for="umsg-limit"><?php esc_html_e( 'Messages per hour', 'unlimitedmessaging-app' ); ?></label></th>
 				<td>
 					<input type="number" min="0" step="1" id="umsg-limit" name="hourly_limit" value="<?php echo esc_attr( (string) $settings['hourly_limit'] ); ?>" class="small-text">
-					<p class="description"><?php esc_html_e( 'At most this many notifications go out per hour, so a bug or a wave of fake orders cannot flood your number. 0 means no limit.', 'unlimited-messaging' ); ?></p>
+					<p class="description"><?php esc_html_e( 'At most this many notifications go out per hour, so a bug or a wave of fake orders cannot flood your number. 0 means no limit.', 'unlimitedmessaging-app' ); ?></p>
 				</td>
 			</tr>
 		</table>
@@ -441,11 +441,11 @@ class Admin {
 
 		<?php if ( $has_key ) : ?>
 			<div class="umsg-card">
-				<h2><?php esc_html_e( 'Send a test', 'unlimited-messaging' ); ?></h2>
+				<h2><?php esc_html_e( 'Send a test', 'unlimitedmessaging-app' ); ?></h2>
 				<?php self::form_open( 'unlimited_messaging_test', 'connection' ); ?>
-					<p><?php esc_html_e( 'Sends a test message to your phone and email above.', 'unlimited-messaging' ); ?></p>
+					<p><?php esc_html_e( 'Sends a test message to your phone and email above.', 'unlimitedmessaging-app' ); ?></p>
 					<p><?php self::channel_checkboxes( 'channels', array( 'WHATSAPP' ) ); ?></p>
-					<?php submit_button( __( 'Send test message', 'unlimited-messaging' ), 'secondary', 'submit', false ); ?>
+					<?php submit_button( __( 'Send test message', 'unlimitedmessaging-app' ), 'secondary', 'submit', false ); ?>
 				</form>
 			</div>
 		<?php endif; ?>
@@ -457,16 +457,16 @@ class Admin {
 	 */
 	private static function render_woocommerce() {
 		if ( ! class_exists( 'WooCommerce' ) ) {
-			echo '<p>' . esc_html__( 'WooCommerce is not active. Order notifications appear here once it is.', 'unlimited-messaging' ) . '</p>';
+			echo '<p>' . esc_html__( 'WooCommerce is not active. Order notifications appear here once it is.', 'unlimitedmessaging-app' ) . '</p>';
 			return;
 		}
 		$wc = Settings::get( 'wc' );
 
 		self::form_open( 'unlimited_messaging_save', 'woocommerce' );
 		?>
-		<p><?php esc_html_e( 'Pick which order updates go out, to whom and on which channels. Select several channels to reach a customer everywhere at once: if they miss the WhatsApp, the SMS or the email still gets there.', 'unlimited-messaging' ); ?></p>
+		<p><?php esc_html_e( 'Pick which order updates go out, to whom and on which channels. Select several channels to reach a customer everywhere at once: if they miss the WhatsApp, the SMS or the email still gets there.', 'unlimitedmessaging-app' ); ?></p>
 		<p class="description">
-			<?php esc_html_e( 'Leave a message empty to use the default text, in your site language. Placeholders:', 'unlimited-messaging' ); ?>
+			<?php esc_html_e( 'Leave a message empty to use the default text, in your site language. Placeholders:', 'unlimitedmessaging-app' ); ?>
 			<code><?php echo esc_html( implode( ' ', Templates::order_placeholders() ) ); ?></code>
 		</p>
 
@@ -484,16 +484,16 @@ class Admin {
 							<strong><?php echo esc_html( $def['label'] ); ?></strong>
 						</label>
 						<span class="umsg-to">
-							<?php echo 'admin' === $audience ? esc_html__( 'to you', 'unlimited-messaging' ) : esc_html__( 'to the customer', 'unlimited-messaging' ); ?>
+							<?php echo 'admin' === $audience ? esc_html__( 'to you', 'unlimitedmessaging-app' ) : esc_html__( 'to the customer', 'unlimitedmessaging-app' ); ?>
 						</span>
 					</div>
 					<p class="umsg-channels"><?php self::channel_checkboxes( $base . '[channels]', (array) $config['channels'] ); ?></p>
 					<p>
-						<label class="screen-reader-text" for="<?php echo esc_attr( $id ); ?>-text"><?php esc_html_e( 'Message', 'unlimited-messaging' ); ?></label>
+						<label class="screen-reader-text" for="<?php echo esc_attr( $id ); ?>-text"><?php esc_html_e( 'Message', 'unlimitedmessaging-app' ); ?></label>
 						<textarea id="<?php echo esc_attr( $id ); ?>-text" name="<?php echo esc_attr( $base ); ?>[text]" rows="3" class="large-text" placeholder="<?php echo esc_attr( Settings::default_text( $event, $audience ) ); ?>"><?php echo esc_textarea( $config['text'] ); ?></textarea>
 					</p>
 					<p>
-						<label for="<?php echo esc_attr( $id ); ?>-subject"><?php esc_html_e( 'Email subject', 'unlimited-messaging' ); ?></label>
+						<label for="<?php echo esc_attr( $id ); ?>-subject"><?php esc_html_e( 'Email subject', 'unlimitedmessaging-app' ); ?></label>
 						<input type="text" id="<?php echo esc_attr( $id ); ?>-subject" name="<?php echo esc_attr( $base ); ?>[subject]" value="<?php echo esc_attr( $config['subject'] ); ?>" class="regular-text" placeholder="<?php echo esc_attr( Settings::default_subject() ); ?>">
 					</p>
 				</div>
@@ -513,31 +513,31 @@ class Admin {
 
 		self::form_open( 'unlimited_messaging_save', 'forms' );
 		?>
-		<p><?php esc_html_e( 'Get every form submission on your phone the moment it arrives. Works with Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Fluent Forms and Ninja Forms.', 'unlimited-messaging' ); ?></p>
+		<p><?php esc_html_e( 'Get every form submission on your phone the moment it arrives. Works with Contact Form 7, WPForms, Gravity Forms, Elementor Pro, Fluent Forms and Ninja Forms.', 'unlimitedmessaging-app' ); ?></p>
 		<p class="description">
 			<?php
 			echo empty( $detected )
-				? esc_html__( 'No supported form plugin detected yet.', 'unlimited-messaging' )
+				? esc_html__( 'No supported form plugin detected yet.', 'unlimitedmessaging-app' )
 				/* translators: %s: list of form plugins. */
-				: esc_html( sprintf( __( 'Detected: %s.', 'unlimited-messaging' ), implode( ', ', $detected ) ) );
+				: esc_html( sprintf( __( 'Detected: %s.', 'unlimitedmessaging-app' ), implode( ', ', $detected ) ) );
 			?>
 		</p>
 		<div class="umsg-card umsg-event <?php echo ! empty( $config['enabled'] ) ? 'is-on' : ''; ?>">
 			<div class="umsg-event-head">
 				<label>
 					<input type="checkbox" name="forms[enabled]" value="1" <?php checked( ! empty( $config['enabled'] ) ); ?>>
-					<strong><?php esc_html_e( 'New form submission', 'unlimited-messaging' ); ?></strong>
+					<strong><?php esc_html_e( 'New form submission', 'unlimitedmessaging-app' ); ?></strong>
 				</label>
-				<span class="umsg-to"><?php esc_html_e( 'to you', 'unlimited-messaging' ); ?></span>
+				<span class="umsg-to"><?php esc_html_e( 'to you', 'unlimitedmessaging-app' ); ?></span>
 			</div>
 			<p class="umsg-channels"><?php self::channel_checkboxes( 'forms[channels]', (array) $config['channels'] ); ?></p>
 			<p>
-				<label for="umsg-form-text"><?php esc_html_e( 'Message', 'unlimited-messaging' ); ?></label>
+				<label for="umsg-form-text"><?php esc_html_e( 'Message', 'unlimitedmessaging-app' ); ?></label>
 				<textarea id="umsg-form-text" name="forms[text]" rows="4" class="large-text" placeholder="<?php echo esc_attr( Settings::default_form_text() ); ?>"><?php echo esc_textarea( $config['text'] ); ?></textarea>
-				<span class="description"><?php esc_html_e( 'Placeholders:', 'unlimited-messaging' ); ?> <code>{form_name} {fields} {site_name} {site_url}</code></span>
+				<span class="description"><?php esc_html_e( 'Placeholders:', 'unlimitedmessaging-app' ); ?> <code>{form_name} {fields} {site_name} {site_url}</code></span>
 			</p>
 			<p>
-				<label for="umsg-form-subject"><?php esc_html_e( 'Email subject', 'unlimited-messaging' ); ?></label>
+				<label for="umsg-form-subject"><?php esc_html_e( 'Email subject', 'unlimitedmessaging-app' ); ?></label>
 				<input type="text" id="umsg-form-subject" name="forms[subject]" value="<?php echo esc_attr( $config['subject'] ); ?>" class="regular-text" placeholder="<?php echo esc_attr( Settings::default_form_subject() ); ?>">
 			</p>
 		</div>
@@ -554,8 +554,8 @@ class Admin {
 		$labels  = self::channel_labels();
 		?>
 		<p>
-			<?php esc_html_e( 'The last 100 notifications. The full history, with delivery status, is in your', 'unlimited-messaging' ); ?>
-			<a href="<?php echo esc_url( self::app_url( '/messages', 'wordpress_plugin_log' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Unlimited Messaging dashboard', 'unlimited-messaging' ); ?></a>.
+			<?php esc_html_e( 'The last 100 notifications. The full history, with delivery status, is in your', 'unlimitedmessaging-app' ); ?>
+			<a href="<?php echo esc_url( self::app_url( '/messages', 'wordpress_plugin_log' ) ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Unlimited Messaging dashboard', 'unlimitedmessaging-app' ); ?></a>.
 		</p>
 		<?php
 		$pending = Sender::pending();
@@ -565,26 +565,26 @@ class Admin {
 				<p>
 					<?php
 					/* translators: %d: number of messages waiting in the queue. */
-					echo esc_html( sprintf( _n( '%d message is waiting to be sent.', '%d messages are waiting to be sent.', $pending['count'], 'unlimited-messaging' ), $pending['count'] ) );
+					echo esc_html( sprintf( _n( '%d message is waiting to be sent.', '%d messages are waiting to be sent.', $pending['count'], 'unlimitedmessaging-app' ), $pending['count'] ) );
 					if ( $pending['stuck'] ) {
-						echo ' ' . esc_html__( 'Some have been waiting for more than 5 minutes: WP-Cron does not seem to run on this site. Check WooCommerce > Status > Scheduled Actions, or ask your host to enable loopback requests.', 'unlimited-messaging' );
+						echo ' ' . esc_html__( 'Some have been waiting for more than 5 minutes: WP-Cron does not seem to run on this site. Check WooCommerce > Status > Scheduled Actions, or ask your host to enable loopback requests.', 'unlimitedmessaging-app' );
 					}
 					?>
 				</p>
 			</div>
 		<?php endif; ?>
 		<?php if ( empty( $entries ) ) : ?>
-			<p class="umsg-muted"><?php esc_html_e( 'Nothing sent yet.', 'unlimited-messaging' ); ?></p>
+			<p class="umsg-muted"><?php esc_html_e( 'Nothing sent yet.', 'unlimitedmessaging-app' ); ?></p>
 			<?php return; ?>
 		<?php endif; ?>
 		<table class="widefat striped">
 			<thead>
 				<tr>
-					<th><?php esc_html_e( 'When', 'unlimited-messaging' ); ?></th>
-					<th><?php esc_html_e( 'What', 'unlimited-messaging' ); ?></th>
-					<th><?php esc_html_e( 'Channels', 'unlimited-messaging' ); ?></th>
-					<th><?php esc_html_e( 'To', 'unlimited-messaging' ); ?></th>
-					<th><?php esc_html_e( 'Result', 'unlimited-messaging' ); ?></th>
+					<th><?php esc_html_e( 'When', 'unlimitedmessaging-app' ); ?></th>
+					<th><?php esc_html_e( 'What', 'unlimitedmessaging-app' ); ?></th>
+					<th><?php esc_html_e( 'Channels', 'unlimitedmessaging-app' ); ?></th>
+					<th><?php esc_html_e( 'To', 'unlimitedmessaging-app' ); ?></th>
+					<th><?php esc_html_e( 'Result', 'unlimitedmessaging-app' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -609,14 +609,14 @@ class Admin {
 						</td>
 						<td><?php echo esc_html( $entry['to'] ); ?></td>
 						<td class="<?php echo $entry['ok'] ? 'umsg-ok' : 'umsg-bad'; ?>">
-							<?php echo $entry['ok'] ? esc_html__( 'Sent', 'unlimited-messaging' ) : esc_html( $entry['detail'] ); ?>
+							<?php echo $entry['ok'] ? esc_html__( 'Sent', 'unlimitedmessaging-app' ) : esc_html( $entry['detail'] ); ?>
 						</td>
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
 		</table>
 		<?php self::form_open( 'unlimited_messaging_clear_log', 'log' ); ?>
-			<?php submit_button( __( 'Clear activity', 'unlimited-messaging' ), 'secondary' ); ?>
+			<?php submit_button( __( 'Clear activity', 'unlimitedmessaging-app' ), 'secondary' ); ?>
 		</form>
 		<?php
 	}
@@ -629,7 +629,7 @@ class Admin {
 	 */
 	private static function verify( $action ) {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'unlimited-messaging' ) );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'unlimitedmessaging-app' ) );
 		}
 		check_admin_referer( $action );
 		return isset( $_POST['tab'] ) ? sanitize_key( wp_unslash( $_POST['tab'] ) ) : 'connection';
@@ -717,7 +717,7 @@ class Admin {
 		// phpcs:enable
 
 		Settings::save( $settings );
-		self::flash( 'success', __( 'Settings saved.', 'unlimited-messaging' ) );
+		self::flash( 'success', __( 'Settings saved.', 'unlimitedmessaging-app' ) );
 		wp_safe_redirect( self::page_url( $tab ) );
 		exit;
 	}
@@ -738,18 +738,18 @@ class Admin {
 			$channels,
 			Templates::to_e164( Settings::get( 'admin_phone' ) ),
 			$email,
-			Templates::render( __( 'Test from {site_name}: Unlimited Messaging is connected. Order updates and form alerts will arrive here.', 'unlimited-messaging' ), array() ),
-			Templates::render( __( '{site_name}: test message', 'unlimited-messaging' ), array() )
+			Templates::render( __( 'Test from {site_name}: Unlimited Messaging is connected. Order updates and form alerts will arrive here.', 'unlimitedmessaging-app' ), array() ),
+			Templates::render( __( '{site_name}: test message', 'unlimitedmessaging-app' ), array() )
 		);
 
 		if ( ! $payload ) {
-			self::flash( 'error', __( 'Nothing to send: pick a channel and fill in your phone (WhatsApp, SMS) or email first, then save.', 'unlimited-messaging' ) );
+			self::flash( 'error', __( 'Nothing to send: pick a channel and fill in your phone (WhatsApp, SMS) or email first, then save.', 'unlimitedmessaging-app' ) );
 		} else {
-			$result = Sender::send_now( $payload, __( 'Test message', 'unlimited-messaging' ) );
+			$result = Sender::send_now( $payload, __( 'Test message', 'unlimitedmessaging-app' ) );
 			if ( is_wp_error( $result ) ) {
 				self::flash( 'error', Sender::error_text( $result ) );
 			} else {
-				self::flash( 'success', __( 'Test message sent. It should arrive within a few seconds.', 'unlimited-messaging' ) );
+				self::flash( 'success', __( 'Test message sent. It should arrive within a few seconds.', 'unlimitedmessaging-app' ) );
 			}
 		}
 		wp_safe_redirect( self::page_url( 'connection' ) );

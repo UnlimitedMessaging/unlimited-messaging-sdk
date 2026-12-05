@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 class Sender {
 
 	const HOOK  = 'unlimited_messaging_send';
-	const GROUP = 'unlimited-messaging';
+	const GROUP = 'unlimitedmessaging-app';
 
 	/**
 	 * Registers the background job handler.
@@ -154,7 +154,7 @@ class Sender {
 		$to       = implode( ', ', array_filter( (array) $payload['to'] ) );
 
 		if ( ! self::take_hourly_slot() ) {
-			Log::add( $source, $channels, $to, false, __( 'Skipped: hourly limit reached. Raise it in the settings if this is expected.', 'unlimited-messaging' ) );
+			Log::add( $source, $channels, $to, false, __( 'Skipped: hourly limit reached. Raise it in the settings if this is expected.', 'unlimitedmessaging-app' ) );
 			return;
 		}
 
@@ -250,11 +250,11 @@ class Sender {
 		$message = $error->get_error_message();
 
 		if ( 'PLAN_REQUIRED' === $code ) {
-			$message .= ' ' . __( 'Your plan does not cover this. See the plans: https://app.unlimitedmessaging.app/plans', 'unlimited-messaging' );
+			$message .= ' ' . __( 'Your plan does not cover this. See the plans: https://app.unlimitedmessaging.app/plans', 'unlimitedmessaging-app' );
 		} elseif ( 'NO_ACCOUNT_CONNECTED' === $code ) {
-			$message .= ' ' . __( 'Connect a WhatsApp number, a mailbox or an Android phone for this channel in your Unlimited Messaging dashboard.', 'unlimited-messaging' );
+			$message .= ' ' . __( 'Connect a WhatsApp number, a mailbox or an Android phone for this channel in your Unlimited Messaging dashboard.', 'unlimitedmessaging-app' );
 		} elseif ( 'ACCOUNT_REQUIRED' === $code ) {
-			$message .= ' ' . __( 'You have several accounts on this channel: pick one in the Connection tab.', 'unlimited-messaging' );
+			$message .= ' ' . __( 'You have several accounts on this channel: pick one in the Connection tab.', 'unlimitedmessaging-app' );
 		}
 		return $message;
 	}

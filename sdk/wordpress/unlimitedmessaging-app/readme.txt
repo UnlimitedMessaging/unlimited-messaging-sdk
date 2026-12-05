@@ -1,4 +1,4 @@
-=== Unlimited Messaging: Order Notifications & Form Alerts ===
+=== UnlimitedMessaging.app - Order Notifications & Form Alerts ===
 Contributors: lemessagerillimite, ilianazz
 Tags: whatsapp, sms, woocommerce, order notifications, contact form
 Requires at least: 6.2

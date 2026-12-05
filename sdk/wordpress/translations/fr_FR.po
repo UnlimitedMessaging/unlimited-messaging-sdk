@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Unlimited Messaging: Order Notifications & Form Alerts 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/unlimited-messaging\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/unlimitedmessaging-app\n"
 "POT-Creation-Date: 2026-11-26T19:25:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -12,22 +12,22 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"X-Domain: unlimited-messaging\n"
+"X-Domain: unlimitedmessaging-app\n"
 "X-Generator: WP-CLI 2.12.0\n"
 
 #. Plugin Name of the plugin
-#: unlimited-messaging.php
+#: unlimitedmessaging-app.php
 msgid "Unlimited Messaging: Order Notifications & Form Alerts"
 msgstr ""
 "Unlimited Messaging : notifications de commande et alertes de formulaire"
 
 #. Plugin URI of the plugin
-#: unlimited-messaging.php
+#: unlimitedmessaging-app.php
 msgid "https://unlimitedmessaging.app/wordpress"
 msgstr "https://unlimitedmessaging.app/fr/wordpress"
 
 #. Description of the plugin
-#: unlimited-messaging.php
+#: unlimitedmessaging-app.php
 msgid ""
 "Send WooCommerce order updates and form alerts by WhatsApp, SMS and email "
 "from your own number and mailbox. One account, no Twilio, no Meta templates."
@@ -37,13 +37,13 @@ msgstr ""
 "mail. Un seul compte, sans Twilio, sans modèles Meta."
 
 #. Author of the plugin
-#: unlimited-messaging.php includes/class-admin.php:75
+#: unlimitedmessaging-app.php includes/class-admin.php:75
 #: includes/class-admin.php:154
 msgid "Unlimited Messaging"
 msgstr "Unlimited Messaging"
 
 #. Author URI of the plugin
-#: unlimited-messaging.php
+#: unlimitedmessaging-app.php
 msgid "https://unlimitedmessaging.app"
 msgstr "https://unlimitedmessaging.app/fr"
 

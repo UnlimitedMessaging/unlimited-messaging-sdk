@@ -39,35 +39,35 @@ class Settings {
 	public static function wc_events() {
 		return array(
 			'new_order'     => array(
-				'label'     => __( 'New order', 'unlimited-messaging' ),
+				'label'     => __( 'New order', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'admin' ),
 			),
 			'processing'    => array(
-				'label'     => __( 'Order processing (paid)', 'unlimited-messaging' ),
+				'label'     => __( 'Order processing (paid)', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'customer' ),
 			),
 			'on-hold'       => array(
-				'label'     => __( 'Order on hold (awaiting payment)', 'unlimited-messaging' ),
+				'label'     => __( 'Order on hold (awaiting payment)', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'customer' ),
 			),
 			'completed'     => array(
-				'label'     => __( 'Order completed (shipped)', 'unlimited-messaging' ),
+				'label'     => __( 'Order completed (shipped)', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'customer' ),
 			),
 			'cancelled'     => array(
-				'label'     => __( 'Order cancelled', 'unlimited-messaging' ),
+				'label'     => __( 'Order cancelled', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'customer', 'admin' ),
 			),
 			'refunded'      => array(
-				'label'     => __( 'Order refunded', 'unlimited-messaging' ),
+				'label'     => __( 'Order refunded', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'customer' ),
 			),
 			'failed'        => array(
-				'label'     => __( 'Payment failed', 'unlimited-messaging' ),
+				'label'     => __( 'Payment failed', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'customer', 'admin' ),
 			),
 			'customer_note' => array(
-				'label'     => __( 'Note to customer added', 'unlimited-messaging' ),
+				'label'     => __( 'Note to customer added', 'unlimitedmessaging-app' ),
 				'audiences' => array( 'customer' ),
 			),
 		);
@@ -83,16 +83,16 @@ class Settings {
 	 */
 	public static function default_text( $event, $audience ) {
 		$texts = array(
-			'new_order|admin'        => __( 'New order #{order_number} on {site_name}: {order_total} from {customer_full_name} ({order_items}). {admin_order_url}', 'unlimited-messaging' ),
-			'processing|customer'    => __( 'Hi {customer_first_name}, thank you for your order #{order_number} on {site_name}! We are preparing it. Total: {order_total}. Details: {order_url}', 'unlimited-messaging' ),
-			'on-hold|customer'       => __( 'Hi {customer_first_name}, we received your order #{order_number} on {site_name}. It will be prepared as soon as your payment is confirmed. Details: {order_url}', 'unlimited-messaging' ),
-			'completed|customer'     => __( 'Good news {customer_first_name}: your order #{order_number} from {site_name} is on its way! Details: {order_url}', 'unlimited-messaging' ),
-			'cancelled|customer'     => __( 'Hi {customer_first_name}, your order #{order_number} on {site_name} has been cancelled. Reply to this message if you have any question.', 'unlimited-messaging' ),
-			'cancelled|admin'        => __( 'Order #{order_number} ({order_total}) from {customer_full_name} was cancelled. {admin_order_url}', 'unlimited-messaging' ),
-			'refunded|customer'      => __( 'Hi {customer_first_name}, your order #{order_number} on {site_name} has been refunded. The money should reach your account within a few days.', 'unlimited-messaging' ),
-			'failed|customer'        => __( 'Hi {customer_first_name}, the payment for your order #{order_number} on {site_name} did not go through. You can try again here: {payment_url}', 'unlimited-messaging' ),
-			'failed|admin'           => __( 'Payment failed for order #{order_number} ({order_total}) from {customer_full_name}. {admin_order_url}', 'unlimited-messaging' ),
-			'customer_note|customer' => __( 'Hi {customer_first_name}, a note about your order #{order_number}: {customer_note}', 'unlimited-messaging' ),
+			'new_order|admin'        => __( 'New order #{order_number} on {site_name}: {order_total} from {customer_full_name} ({order_items}). {admin_order_url}', 'unlimitedmessaging-app' ),
+			'processing|customer'    => __( 'Hi {customer_first_name}, thank you for your order #{order_number} on {site_name}! We are preparing it. Total: {order_total}. Details: {order_url}', 'unlimitedmessaging-app' ),
+			'on-hold|customer'       => __( 'Hi {customer_first_name}, we received your order #{order_number} on {site_name}. It will be prepared as soon as your payment is confirmed. Details: {order_url}', 'unlimitedmessaging-app' ),
+			'completed|customer'     => __( 'Good news {customer_first_name}: your order #{order_number} from {site_name} is on its way! Details: {order_url}', 'unlimitedmessaging-app' ),
+			'cancelled|customer'     => __( 'Hi {customer_first_name}, your order #{order_number} on {site_name} has been cancelled. Reply to this message if you have any question.', 'unlimitedmessaging-app' ),
+			'cancelled|admin'        => __( 'Order #{order_number} ({order_total}) from {customer_full_name} was cancelled. {admin_order_url}', 'unlimitedmessaging-app' ),
+			'refunded|customer'      => __( 'Hi {customer_first_name}, your order #{order_number} on {site_name} has been refunded. The money should reach your account within a few days.', 'unlimitedmessaging-app' ),
+			'failed|customer'        => __( 'Hi {customer_first_name}, the payment for your order #{order_number} on {site_name} did not go through. You can try again here: {payment_url}', 'unlimitedmessaging-app' ),
+			'failed|admin'           => __( 'Payment failed for order #{order_number} ({order_total}) from {customer_full_name}. {admin_order_url}', 'unlimitedmessaging-app' ),
+			'customer_note|customer' => __( 'Hi {customer_first_name}, a note about your order #{order_number}: {customer_note}', 'unlimitedmessaging-app' ),
 		);
 		$key = $event . '|' . $audience;
 		return isset( $texts[ $key ] ) ? $texts[ $key ] : '';
@@ -104,7 +104,7 @@ class Settings {
 	 * @return string
 	 */
 	public static function default_subject() {
-		return __( '{site_name}: order #{order_number}', 'unlimited-messaging' );
+		return __( '{site_name}: order #{order_number}', 'unlimitedmessaging-app' );
 	}
 
 	/**
@@ -113,7 +113,7 @@ class Settings {
 	 * @return string
 	 */
 	public static function default_form_text() {
-		return __( "New message from the form \"{form_name}\" on {site_name}:\n\n{fields}", 'unlimited-messaging' );
+		return __( "New message from the form \"{form_name}\" on {site_name}:\n\n{fields}", 'unlimitedmessaging-app' );
 	}
 
 	/**
@@ -122,7 +122,7 @@ class Settings {
 	 * @return string
 	 */
 	public static function default_form_subject() {
-		return __( '{site_name}: new "{form_name}" submission', 'unlimited-messaging' );
+		return __( '{site_name}: new "{form_name}" submission', 'unlimitedmessaging-app' );
 	}
 
 	/**

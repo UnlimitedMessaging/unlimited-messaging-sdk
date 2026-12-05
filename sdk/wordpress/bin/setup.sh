@@ -33,7 +33,7 @@ w core update && w core update-db
 w language core install fr_FR --activate
 w rewrite structure '/%postname%/' --hard
 w plugin install woocommerce contact-form-7 --activate
-w plugin activate unlimited-messaging
+w plugin activate unlimitedmessaging-app
 
 if [ "$PROD" = true ]; then
   w config delete UNLIMITED_MESSAGING_API_URL 2>/dev/null || true
@@ -64,6 +64,6 @@ fi
 echo
 echo "Shop:     $(w eval 'echo get_permalink( wc_get_page_id( "shop" ) );' 2>/dev/null)"
 echo "Contact:  http://localhost:19450/contact/"
-echo "Plugin:   http://localhost:19450/wp-admin/admin.php?page=unlimited-messaging"
+echo "Plugin:   http://localhost:19450/wp-admin/admin.php?page=unlimitedmessaging-app"
 echo "Admin:    admin, password in $(pwd)/.env.test.local (WP_ADMIN_PASSWORD)"
 echo "API:      $([ "$PROD" = true ] && echo 'production (https://api.unlimitedmessaging.app)' || echo 'local (http://localhost:19300)')"
