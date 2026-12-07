@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.1.44] - 2026-12-07
+
+SDK update.
+
 ## [0.1.43] - 2026-12-03
 
 * Added `syncExternalMessages` request and response field to account configuration schemas, determining whether external messages are stored and announced via webhooks.
