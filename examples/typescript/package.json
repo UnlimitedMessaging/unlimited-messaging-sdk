@@ -6,7 +6,7 @@
   "scripts": {
     "send-message": "tsx src/send-message.ts",
     "list-messages": "tsx src/list-messages.ts",
-    "list-sims": "tsx src/list-sims.ts"
+    "list-accounts": "tsx src/list-accounts.ts"
   },
   "dependencies": {
     "@unlimited-messaging/sdk": "file:../../sdk/typescript"
