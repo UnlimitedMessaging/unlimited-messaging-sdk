@@ -5,7 +5,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
-        Uploads a media file and returns a temporary URL valid for 10 minutes. Pass that URL as `mediaUrl` in `POST /message` to send it as a WhatsApp message. Accepted types: images (`image/jpeg`, `image/png`, `image/webp`, `image/gif`), documents (`application/pdf`), and audio (`audio/webm`, `audio/ogg`, `audio/mpeg`, `audio/mp4`, `audio/aac`). Maximum file size: 16 MB. Audio files from browsers (WebM/Opus recorded via the MediaRecorder API) are automatically transcoded to OGG/Opus and delivered as WhatsApp voice notes (PTT) when sent via `POST /message`.
+        Uploads a media file and returns a temporary URL valid for 10 minutes. List that URL in `attachments` in `POST /message` to send it by WhatsApp or as an email attachment. Accepted types: images (`image/jpeg`, `image/png`, `image/webp`, `image/gif`), documents (`application/pdf`), and audio (`audio/webm`, `audio/ogg`, `audio/mpeg`, `audio/mp4`, `audio/aac`). Maximum file size: 16 MB. Audio files from browsers (WebM/Opus recorded via the MediaRecorder API) are automatically transcoded to OGG/Opus and delivered as WhatsApp voice notes (PTT) when sent via `POST /message`.
       operationId: Media_upload
       parameters: []
       requestBody:
@@ -504,7 +504,7 @@ paths:
 
         **Email sender name:** the recipient sees `"<fromName>" <address>`. `fromName` names this message's sender; without it, the account's `senderName` (set with PATCH /account/{accountId}) is used, and without either the bare address. Ignored on other channels.
 
-        **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp beta accounts and email accounts).
+        **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp and email accounts).
 
         WhatsApp text is limited to 1 600 characters. `simId` is a deprecated alias for `accountId`, removed 2026-12-16.
 
@@ -535,7 +535,7 @@ paths:
                   minLength: 1
                   maxLength: 998
                 fromName:
-                  description: "Email only: the sender name the recipient sees next to the address, as in `\"BREEM Team\" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels."
+                  description: "Email only: the sender name the recipient sees next to the address, as in `\"Acme Support\" <support@acme.com>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels."
                   type: string
                   minLength: 1
                   maxLength: 100
@@ -1263,7 +1263,7 @@ paths:
           description: The request could not be processed.
       security:
         - bearer: []
-      summary: Send a message by WhatsApp, email, or both.
+      summary: Send a message by WhatsApp, email or SMS, on one channel or several.
       tags:
         - Messages
   /message/conversations:
@@ -1925,7 +1925,7 @@ paths:
                       anyOf:
                         - type: string
                         - type: "null"
-                      description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
+                      description: 'Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                     blockedUntil:
                       anyOf:
                         - type: string
@@ -2025,7 +2025,7 @@ paths:
           required: false
           in: query
           schema:
-            description: "Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Beta (whatsmeow) accounts only. Defaults to false."
+            description: "Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false."
             type: boolean
         - name: externalRef
           required: false
@@ -2366,7 +2366,7 @@ paths:
                   minLength: 1
                   maxLength: 100
                 senderName:
-                  description: The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
+                  description: The sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
                   type: string
                   minLength: 1
                   maxLength: 100
@@ -2433,7 +2433,7 @@ paths:
                     anyOf:
                       - type: string
                       - type: "null"
-                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -2644,7 +2644,7 @@ paths:
                     anyOf:
                       - type: string
                       - type: "null"
-                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -2853,7 +2853,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a beta (whatsmeow) WhatsApp account (`422`).
+        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
       operationId: Account_request_history
       parameters:
         - name: accountId
@@ -2916,7 +2916,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Returns every WhatsApp group the account is a member of, with its id, name and member count. Beta (whatsmeow) WhatsApp accounts only for now: other accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
+        Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
       operationId: Account_list_groups
       parameters:
         - name: accountId
@@ -2974,7 +2974,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. Beta (whatsmeow) WhatsApp accounts only for now.
+        Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
       operationId: Account_get_group
       parameters:
         - name: accountId
@@ -3128,7 +3128,7 @@ paths:
                     anyOf:
                       - type: string
                       - type: "null"
-                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -3233,7 +3233,7 @@ paths:
                       maxLength: 200
                     - type: "null"
                 senderName:
-                  description: 'Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters). `null` sends from the bare address.'
+                  description: 'Email accounts only: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters). `null` sends from the bare address.'
                   anyOf:
                     - type: string
                       minLength: 1
@@ -3322,7 +3322,7 @@ paths:
                     anyOf:
                       - type: string
                       - type: "null"
-                    description: 'Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
+                    description: 'Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
                   blockedUntil:
                     anyOf:
                       - type: string
@@ -3402,7 +3402,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Disconnects and permanently deactivates a linked account. The associated WhatsApp session is terminated.
+        Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
       operationId: Account_unlink_account
       parameters:
         - name: accountId
@@ -4385,7 +4385,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
-        Generates a new API key for the authenticated user. The raw `key` value is only returned once — store it securely.
+        Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
       operationId: ApiKey_create
       parameters: []
       requestBody:
@@ -4473,7 +4473,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
-        Returns all active API keys for the authenticated user. The raw key value is never returned — only metadata (id, name, prefix, dates).
+        Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
       operationId: ApiKey_list
       parameters: []
       responses:
@@ -4569,6 +4569,19 @@ info:
   description: |-
     Unlimited Messaging API
 
+    Send and receive WhatsApp messages, emails and SMS from your own accounts (your WhatsApp number, your mailbox, your Android phone) through one REST API. Link an account (see **Accounts**), then send on one or several channels with `POST /message`. Authenticate with an API key: `Authorization: Bearer <key>`.
+
+    ## Optional headers
+
+    Two optional headers tell us what writes the integrations that call the API, so we can improve the docs and SDKs for it. They never change a response.
+
+    - `X-UM-Agent`: the AI coding agent that wrote the calling code, e.g. `claude-code`, `codex`, `cursor`, `lovable`, `bolt`, `copilot`, `windsurf`.
+    - `X-UM-Language`: the programming language of the calling code, e.g. `typescript`, `python`, `php`, `go`.
+
+    Values are lower case, up to 40 characters among `a-z 0-9 . _ + -`; anything else is ignored.
+
+    The `/sim` routes and the `simId` field are deprecated aliases of `/account` and `accountId`, removed on 2026-12-16.
+
     ## SDKs
 
     - **TypeScript/Node.js**: [`@unlimited-messaging/sdk`](https://www.npmjs.com/package/@unlimited-messaging/sdk)
@@ -4656,8 +4669,8 @@ tags:
         themselves: it never goes through the conversation.
   - name: Messages
     description: Send and retrieve messages by WhatsApp, email or SMS.
-  - name: SIMs
-    description: Manage WhatsApp SIM cards linked to your account.
+  - name: Media
+    description: Upload a file, then list the returned URL in `attachments` in `POST /message`.
   - name: Webhooks
     description: |-
       Receive events as they happen instead of polling. Register an endpoint with `POST /webhooks`,
@@ -4883,7 +4896,7 @@ tags:
 
       #### group.updated
 
-      A group the account is in changed (beta accounts). `data` holds `group.id`, `by` (who made the
+      A WhatsApp group the account is in changed. `data` holds `group.id`, `by` (who made the
       change, when the channel says), `at`, `name`, `topic`, and the members `added`, `removed`,
       `promoted` and `demoted` (+E164, or an id when the number is hidden). A field that did not change is
       null or empty.
@@ -4936,7 +4949,7 @@ tags:
 
       ### History
 
-      Link an account with `syncHistory=true` (`GET /account/link`, beta accounts) to receive its past
+      Link an account with `syncHistory=true` (`GET /account/link`, WhatsApp accounts) to receive its past
       conversations: the phone uploads its history once linked, and each part of it reaches you as
       `message.history` batches of up to 100 messages, each shaped like `message.received` (with
       `direction: "OUT"` for the account's own) plus its own `conversation`. `syncType` says which
@@ -4961,6 +4974,10 @@ tags:
       (`sendIntervalSeconds`, 2 to 120). Send invoices and reminders with
       `priority: "transactional"` on `POST /message`: they are taken before normal messages already
       waiting. Messages sent on a paid plan never carry a watermark.
+  - name: API Keys
+    description: Create, list and revoke the API keys that authenticate your requests.
+  - name: SIMs (deprecated)
+    description: Deprecated aliases of the Accounts routes, from when an account was called a SIM. Use the Accounts routes instead (`/account`, `accountId`, `channel`). Removed on 2026-12-16.
 servers:
   - url: https://api.unlimitedmessaging.app
     description: production
