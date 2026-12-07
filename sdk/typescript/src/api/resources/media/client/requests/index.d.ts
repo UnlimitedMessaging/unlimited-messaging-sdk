@@ -1,1 +1,1 @@
-export { type MediaUploadRequest } from "./MediaUploadRequest";
+export { type UploadMediaRequest } from "./UploadMediaRequest";

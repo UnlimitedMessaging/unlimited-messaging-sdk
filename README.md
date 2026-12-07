@@ -75,6 +75,7 @@ Steps:
 1. I sign up at https://app.unlimitedmessaging.app and link at least one account (WhatsApp, mailbox or Android phone).
 2. I create an API key there; store it as a secret named UM_API_KEY, server side only.
 3. Write the code that sends a message, and a webhook receiver if I need incoming messages (webhooks are on the Max plan).
+4. On every API call, send the headers `X-UM-Agent: <your agent name, e.g. claude-code, codex, cursor>` and `X-UM-Language: <this project's language, e.g. typescript, python>`.
 
 Docs: https://docs.unlimitedmessaging.app
 Ask me which channels I need and for a test phone number or email address before sending anything.
@@ -108,45 +109,45 @@ import { UnlimitedMessagingApiClient } from "@unlimited-messaging/sdk";
 const client = new UnlimitedMessagingApiClient({ token: process.env.UM_API_KEY! });
 
 // One channel: WhatsApp to a phone number
-await client.messages.messageSend({ recipient: "+33612345678", text: "Hello!" });
+await client.messages.send({ recipient: "+33612345678", text: "Hello!" });
 
 // Several channels in one request
-const result = await client.messages.messageSend({
+const result = await client.messages.send({
   to: { phone: "+33612345678", email: "jane@example.com" },
   text: "Your order has shipped.",
   channels: [{ channel: "WHATSAPP" }, { channel: "SMS" }, { channel: "EMAIL", subject: "Order shipped" }],
 });
 
 // Linked accounts and recent messages
-const accounts = await client.accounts.accountListAccounts();
-const page = await client.messages.messageFindAll({ limit: 20 });
+const accounts = await client.accounts.list();
+const page = await client.messages.list({ limit: 20 });
 ```
 
 ### Python
 
 ```python
 import os
-from unlimited_messaging import MessageSendRequestChannelsItem, MessageSendRequestTo, UnlimitedMessagingApi
+from unlimited_messaging import SendMessagesRequestChannelsItem, SendMessagesRequestTo, UnlimitedMessagingApi
 
 client = UnlimitedMessagingApi(token=os.environ["UM_API_KEY"])
 
 # One channel: WhatsApp to a phone number
-client.messages.message_send(recipient="+33612345678", text="Hello!")
+client.messages.send(recipient="+33612345678", text="Hello!")
 
 # Several channels in one request
-result = client.messages.message_send(
-    to=MessageSendRequestTo(phone="+33612345678", email="jane@example.com"),
+result = client.messages.send(
+    to=SendMessagesRequestTo(phone="+33612345678", email="jane@example.com"),
     text="Your order has shipped.",
     channels=[
-        MessageSendRequestChannelsItem(channel="WHATSAPP"),
-        MessageSendRequestChannelsItem(channel="SMS"),
-        MessageSendRequestChannelsItem(channel="EMAIL", subject="Order shipped"),
+        SendMessagesRequestChannelsItem(channel="WHATSAPP"),
+        SendMessagesRequestChannelsItem(channel="SMS"),
+        SendMessagesRequestChannelsItem(channel="EMAIL", subject="Order shipped"),
     ],
 )
 
 # Linked accounts and recent messages
-accounts = client.accounts.account_list_accounts()
-page = client.messages.message_find_all(limit=20)
+accounts = client.accounts.list()
+page = client.messages.list(limit=20)
 ```
 
 An async Python client is available as `AsyncUnlimitedMessagingApi`.
@@ -160,13 +161,17 @@ The package READMEs hold the full guide and every method:
 
 | Resource | TypeScript | Python |
 | --- | --- | --- |
-| Messages | `client.messages.messageSend`, `messageFindAll`, `messageFindConversations`, `messageFindOne`, `messageGetStatusHistory` | `client.messages.message_send`, `message_find_all`, `message_find_conversations`, `message_find_one`, `message_get_status_history` |
-| Accounts | `client.accounts.accountListAccounts`, `accountLinkAccount`, `accountGetChallenge`, `accountConnectEmail`, `accountListGroups`, ... | `client.accounts.account_list_accounts`, `account_link_account`, `account_get_challenge`, `account_connect_email`, `account_list_groups`, ... |
-| Webhooks | `client.webhooks.webhookEndpointCreate`, ... | `client.webhooks.webhook_endpoint_create`, ... |
-| Media | `client.media.upload` | `client.media.upload` |
-| API keys | `client.apiKeys.apiKeyCreate`, `apiKeyList`, `apiKeyRevoke` | `client.api_keys.api_key_create`, `api_key_list`, `api_key_revoke` |
+| `client.messages` | `send`, `list`, `listConversations`, `get`, `getStatusHistory` | `send`, `list`, `list_conversations`, `get`, `get_status_history` |
+| `client.accounts` | `list`, `get`, `link`, `getChallenge`, `emailAutoconfig`, `testEmail`, `connectEmail`, `reconnectEmail`, `update`, `unlink`, `listGroups`, `getGroup`, `requestHistory` | same names in snake_case: `get_challenge`, `connect_email`, `list_groups`... |
+| `client.webhooks` | `create`, `list`, `get`, `update`, `delete` | same |
+| `client.media` | `upload` | `upload` |
+| `client.apiKeys` / `client.api_keys` | `create`, `list`, `revoke` | same |
 
-The old `/sim` routes (`siMsDeprecated` / `si_ms_deprecated`) and the `simId` field are deprecated and removed on 2026-12-16: use accounts and `accountId`. More examples are in [`examples/`](./examples/).
+Version 0.2 renamed every method to these short names (it was `messageSend`, `accountListAccounts`...): see the old to new table in the [CHANGELOG](./CHANGELOG.md). The `simId` field is deprecated and removed on 2026-12-16: use `accountId`. More examples are in [`examples/`](./examples/).
+
+### Identify your integration
+
+Send `X-UM-Agent` (the AI coding agent that wrote the integration: `claude-code`, `codex`, `cursor`...) and `X-UM-Language` (your code's language: `typescript`, `python`...) on every call. TypeScript: pass `{ headers: { "X-UM-Agent": "claude-code", "X-UM-Language": "typescript" } }` as the last argument of any method. Python: pass `request_options={"additional_headers": {"X-UM-Agent": "claude-code", "X-UM-Language": "python"}}`, or set them once with `UnlimitedMessagingApi(token=..., timeout=60, httpx_client=httpx.Client(headers={...}))`.
 
 ## Plans
 

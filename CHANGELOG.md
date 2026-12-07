@@ -2,6 +2,50 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.1] - 2026-12-07
+
+**Breaking: short method names.** Every SDK method now has a short name, the same in TypeScript and Python (snake_case in Python): `client.messages.send(...)` instead of `client.messages.messageSend(...)`, `client.accounts.list()` instead of `client.accounts.accountListAccounts()`. The API itself, the parameters and the responses do not change: only the method and type names in the SDKs do.
+
+To upgrade, rename the calls with the table below.
+
+| TypeScript before | TypeScript now | Python before | Python now |
+| --- | --- | --- | --- |
+| `messages.messageSend` | `messages.send` | `messages.message_send` | `messages.send` |
+| `messages.messageFindAll` | `messages.list` | `messages.message_find_all` | `messages.list` |
+| `messages.messageFindConversations` | `messages.listConversations` | `messages.message_find_conversations` | `messages.list_conversations` |
+| `messages.messageFindOne` | `messages.get` | `messages.message_find_one` | `messages.get` |
+| `messages.messageGetStatusHistory` | `messages.getStatusHistory` | `messages.message_get_status_history` | `messages.get_status_history` |
+| `accounts.accountListAccounts` | `accounts.list` | `accounts.account_list_accounts` | `accounts.list` |
+| `accounts.accountGetAccount` | `accounts.get` | `accounts.account_get_account` | `accounts.get` |
+| `accounts.accountLinkAccount` | `accounts.link` | `accounts.account_link_account` | `accounts.link` |
+| `accounts.accountGetChallenge` | `accounts.getChallenge` | `accounts.account_get_challenge` | `accounts.get_challenge` |
+| `accounts.accountEmailAutoconfig` | `accounts.emailAutoconfig` | `accounts.account_email_autoconfig` | `accounts.email_autoconfig` |
+| `accounts.accountTestEmail` | `accounts.testEmail` | `accounts.account_test_email` | `accounts.test_email` |
+| `accounts.accountConnectEmail` | `accounts.connectEmail` | `accounts.account_connect_email` | `accounts.connect_email` |
+| `accounts.accountReconnectEmail` | `accounts.reconnectEmail` | `accounts.account_reconnect_email` | `accounts.reconnect_email` |
+| `accounts.accountUpdateAccount` | `accounts.update` | `accounts.account_update_account` | `accounts.update` |
+| `accounts.accountUnlinkAccount` | `accounts.unlink` | `accounts.account_unlink_account` | `accounts.unlink` |
+| `accounts.accountListGroups` | `accounts.listGroups` | `accounts.account_list_groups` | `accounts.list_groups` |
+| `accounts.accountGetGroup` | `accounts.getGroup` | `accounts.account_get_group` | `accounts.get_group` |
+| `accounts.accountRequestHistory` | `accounts.requestHistory` | `accounts.account_request_history` | `accounts.request_history` |
+| `accounts.accountGetQrCode` | `accounts.getQrCode` | `accounts.account_get_qr_code` | `accounts.get_qr_code` |
+| `webhooks.webhookEndpointCreate` | `webhooks.create` | `webhooks.webhook_endpoint_create` | `webhooks.create` |
+| `webhooks.webhookEndpointList` | `webhooks.list` | `webhooks.webhook_endpoint_list` | `webhooks.list` |
+| `webhooks.webhookEndpointFindOne` | `webhooks.get` | `webhooks.webhook_endpoint_find_one` | `webhooks.get` |
+| `webhooks.webhookEndpointUpdate` | `webhooks.update` | `webhooks.webhook_endpoint_update` | `webhooks.update` |
+| `webhooks.webhookEndpointDelete` | `webhooks.delete` | `webhooks.webhook_endpoint_delete` | `webhooks.delete` |
+| `apiKeys.apiKeyCreate` | `apiKeys.create` | `api_keys.api_key_create` | `api_keys.create` |
+| `apiKeys.apiKeyList` | `apiKeys.list` | `api_keys.api_key_list` | `api_keys.list` |
+| `apiKeys.apiKeyRevoke` | `apiKeys.revoke` | `api_keys.api_key_revoke` | `api_keys.revoke` |
+| `media.upload` | `media.upload` (unchanged) | `media.upload` | `media.upload` (unchanged) |
+
+Also in this release:
+
+- **Type names follow the method names**: `{Method}{Resource}Request...` / `...Response...`. For example `MessageSendRequestTo` is now `SendMessagesRequestTo`, `MessageSendRequestChannelsItem` is now `SendMessagesRequestChannelsItem`, `AccountConnectEmailRequestImap` is now `ConnectEmailAccountsRequestImap`, `AccountListAccountsResponseItem` is now `ListAccountsResponseItem`, `MessageFindAllResponse` is now `ListMessagesResponse` and `WebhookEndpointCreateResponse` is now `CreateWebhooksResponse`. In TypeScript the request types under the `UnlimitedMessagingApi` namespace are renamed the same way (`MessageSendRequest` is now `SendMessagesRequest`).
+- **Removed `client.siMsDeprecated` / `client.si_ms_deprecated`**, the old `/sim` routes, which the API removes on 2026-12-16. Use `client.accounts` instead.
+- **TypeScript: the package can be imported from native ES modules** (`import { UnlimitedMessagingApiClient } from "@unlimited-messaging/sdk"` in a `"type": "module"` project); it used to fail with `ERR_PACKAGE_PATH_NOT_EXPORTED` outside a bundler or `tsx`.
+- **Identify your integration (optional)**: the API now reads `X-UM-Agent` (the AI coding agent that wrote the integration, e.g. `claude-code`) and `X-UM-Language` (your code's language). Pass them per call with `{ headers: {...} }` in TypeScript or `request_options={"additional_headers": {...}}` in Python; see the package READMEs.
+
 ## [0.1.44] - 2026-12-07
 
 SDK update.

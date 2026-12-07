@@ -1,0 +1,140 @@
+# Short, stable SDK method names, identical in TypeScript (camelCase) and
+# Python (snake_case, derived automatically by Fern).
+#
+# Without this file Fern names methods after the private API's operationIds
+# (client.messages.messageSend, client.accounts.accountListAccounts...).
+# openapi.yaml is synced from the private repository and must not be edited
+# by hand, so the names are set here and merged over it at generation time.
+#
+# Every operation in openapi.yaml must appear below: scripts/check-overrides.py
+# fails the release when one is missing, so a new endpoint is never published
+# under an operationId-derived name by accident.
+paths:
+  /message:
+    get:
+      x-fern-sdk-group-name: messages
+      x-fern-sdk-method-name: list
+    post:
+      x-fern-sdk-group-name: messages
+      x-fern-sdk-method-name: send
+  /message/conversations:
+    get:
+      x-fern-sdk-group-name: messages
+      x-fern-sdk-method-name: listConversations
+  /message/{id}:
+    get:
+      x-fern-sdk-group-name: messages
+      x-fern-sdk-method-name: get
+  /message/{id}/status-history:
+    get:
+      x-fern-sdk-group-name: messages
+      x-fern-sdk-method-name: getStatusHistory
+
+  /account:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: list
+  /account/link:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: link
+  /account/email/autoconfig:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: emailAutoconfig
+  /account/email/test:
+    post:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: testEmail
+  /account/email:
+    post:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: connectEmail
+  /account/{accountId}/email:
+    put:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: reconnectEmail
+  /account/{accountId}/challenge:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: getChallenge
+  /account/{accountId}/qrcode:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: getQrCode
+  /account/{accountId}/history:
+    post:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: requestHistory
+  /account/{accountId}/groups:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: listGroups
+  /account/{accountId}/groups/{groupId}:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: getGroup
+  /account/{accountId}:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: unlink
+
+  /webhooks:
+    post:
+      x-fern-sdk-group-name: webhooks
+      x-fern-sdk-method-name: create
+    get:
+      x-fern-sdk-group-name: webhooks
+      x-fern-sdk-method-name: list
+  /webhooks/{id}:
+    get:
+      x-fern-sdk-group-name: webhooks
+      x-fern-sdk-method-name: get
+    patch:
+      x-fern-sdk-group-name: webhooks
+      x-fern-sdk-method-name: update
+    delete:
+      x-fern-sdk-group-name: webhooks
+      x-fern-sdk-method-name: delete
+
+  /api-keys:
+    post:
+      x-fern-sdk-group-name: apiKeys
+      x-fern-sdk-method-name: create
+    get:
+      x-fern-sdk-group-name: apiKeys
+      x-fern-sdk-method-name: list
+  /api-keys/{id}:
+    delete:
+      x-fern-sdk-group-name: apiKeys
+      x-fern-sdk-method-name: revoke
+
+  /media:
+    post:
+      x-fern-sdk-group-name: media
+      x-fern-sdk-method-name: upload
+
+  # Deprecated /sim routes, removed from the API on 2026-12-16: kept out of the
+  # SDK, replaced by the accounts methods above.
+  /sim:
+    get:
+      x-fern-ignore: true
+  /sim/link:
+    get:
+      x-fern-ignore: true
+  /sim/{simId}/qrcode:
+    get:
+      x-fern-ignore: true
+  /sim/{simId}:
+    get:
+      x-fern-ignore: true
+    patch:
+      x-fern-ignore: true
+    delete:
+      x-fern-ignore: true

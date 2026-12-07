@@ -1,4 +1,4 @@
-export { type WebhookEndpointCreateRequest } from "./WebhookEndpointCreateRequest";
-export { type WebhookEndpointFindOneRequest } from "./WebhookEndpointFindOneRequest";
-export { type WebhookEndpointDeleteRequest } from "./WebhookEndpointDeleteRequest";
-export { type WebhookEndpointUpdateRequest } from "./WebhookEndpointUpdateRequest";
+export { type CreateWebhooksRequest } from "./CreateWebhooksRequest";
+export { type GetWebhooksRequest } from "./GetWebhooksRequest";
+export { type DeleteWebhooksRequest } from "./DeleteWebhooksRequest";
+export { type UpdateWebhooksRequest } from "./UpdateWebhooksRequest";

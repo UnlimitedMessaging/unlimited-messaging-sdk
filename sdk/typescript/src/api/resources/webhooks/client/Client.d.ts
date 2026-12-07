@@ -339,16 +339,16 @@ export declare class Webhooks {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointList()
+     *     await client.webhooks.list()
      */
-    webhookEndpointList(requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.WebhookEndpointListResponse>;
-    private __webhookEndpointList;
+    list(requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListWebhooksResponse>;
+    private __list;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
      *
      * Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. Requires the Max plan.
      *
-     * @param {UnlimitedMessagingApi.WebhookEndpointCreateRequest} request
+     * @param {UnlimitedMessagingApi.CreateWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -356,20 +356,20 @@ export declare class Webhooks {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointCreate({
+     *     await client.webhooks.create({
      *         url: "url",
      *         eventTypes: ["message.received"]
      *     })
      */
-    webhookEndpointCreate(request: UnlimitedMessagingApi.WebhookEndpointCreateRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.WebhookEndpointCreateResponse>;
-    private __webhookEndpointCreate;
+    create(request: UnlimitedMessagingApi.CreateWebhooksRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.CreateWebhooksResponse>;
+    private __create;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
      *
      * No description provided
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.WebhookEndpointFindOneRequest} request
+     * @param {UnlimitedMessagingApi.GetWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -377,17 +377,17 @@ export declare class Webhooks {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointFindOne("id")
+     *     await client.webhooks.get("id")
      */
-    webhookEndpointFindOne(id: string, request?: UnlimitedMessagingApi.WebhookEndpointFindOneRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.WebhookEndpointFindOneResponse>;
-    private __webhookEndpointFindOne;
+    get(id: string, request?: UnlimitedMessagingApi.GetWebhooksRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetWebhooksResponse>;
+    private __get;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
      *
      * Permanently deletes the endpoint and its delivery history.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.WebhookEndpointDeleteRequest} request
+     * @param {UnlimitedMessagingApi.DeleteWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -395,17 +395,17 @@ export declare class Webhooks {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointDelete("id")
+     *     await client.webhooks.delete("id")
      */
-    webhookEndpointDelete(id: string, request?: UnlimitedMessagingApi.WebhookEndpointDeleteRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<void>;
-    private __webhookEndpointDelete;
+    delete(id: string, request?: UnlimitedMessagingApi.DeleteWebhooksRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<void>;
+    private __delete;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
      *
      * Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.WebhookEndpointUpdateRequest} request
+     * @param {UnlimitedMessagingApi.UpdateWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -414,9 +414,9 @@ export declare class Webhooks {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointUpdate("id")
+     *     await client.webhooks.update("id")
      */
-    webhookEndpointUpdate(id: string, request?: UnlimitedMessagingApi.WebhookEndpointUpdateRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.WebhookEndpointUpdateResponse>;
-    private __webhookEndpointUpdate;
+    update(id: string, request?: UnlimitedMessagingApi.UpdateWebhooksRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.UpdateWebhooksResponse>;
+    private __update;
     protected _getAuthorizationHeader(): Promise<string>;
 }

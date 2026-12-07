@@ -6,7 +6,7 @@ import typing
 from .utilities import validate_response
 
 
-async def test_api_key_list(
+async def test_list_(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = [
@@ -36,14 +36,14 @@ async def test_api_key_list(
             }
         },
     )
-    response = client.api_keys.api_key_list()
+    response = client.api_keys.list()
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.api_keys.api_key_list()
+    async_response = await async_client.api_keys.list()
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_api_key_create(
+async def test_create(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -68,23 +68,23 @@ async def test_api_key_create(
         "updatedAt": "datetime",
         "key": None,
     }
-    response = client.api_keys.api_key_create(name="name")
+    response = client.api_keys.create(name="name")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.api_keys.api_key_create(name="name")
+    async_response = await async_client.api_keys.create(name="name")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_api_key_revoke(
+async def test_revoke(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     # Type ignore to avoid mypy complaining about the function not being meant to return a value
     assert (
-        client.api_keys.api_key_revoke(id="id")  # type: ignore[func-returns-value]
+        client.api_keys.revoke(id="id")  # type: ignore[func-returns-value]
         is None
     )
 
     assert (
-        await async_client.api_keys.api_key_revoke(id="id")  # type: ignore[func-returns-value]
+        await async_client.api_keys.revoke(id="id")  # type: ignore[func-returns-value]
         is None
     )

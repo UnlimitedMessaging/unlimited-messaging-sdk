@@ -1,2 +1,2 @@
-export * as apiKeyList from "./apiKeyList";
+export * as list from "./list";
 export * from "./requests";

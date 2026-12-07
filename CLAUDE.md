@@ -31,6 +31,8 @@ Private API repo (NestJS)
 | `openapi.yaml`                    | OpenAPI 3.0 spec, auto-synced from the private API                                                            |
 | `fern/generators.yml`             | Fern config: `sdk` group (local output to sdk/) and `production` group (unused, publishing is done directly) |
 | `fern/fern.config.json`           | Fern org + CLI version                                                                                        |
+| `fern/openapi-overrides.yml`      | Short SDK method names (`messages.send`, `accounts.list`...) merged over `openapi.yaml` at generation time   |
+| `scripts/check-overrides.py`      | Fails when an operation in `openapi.yaml` has no entry in the overrides file (run in CI before generation)  |
 | `sdk/typescript/src/`             | Generated TypeScript SDK source (compiled JS + .d.ts), deleted/recreated by Fern                             |
 | `sdk/typescript/package.json`     | npm package config, survives Fern regen (outside `src/`)                                                     |
 | `sdk/typescript/README.md`        | npm package README, survives Fern regen (outside `src/`)                                                     |
@@ -48,6 +50,22 @@ Private API repo (NestJS)
 - API base URL: https://api.unlimitedmessaging.app
 - Auth: Bearer token (an API key from the dashboard), passed as `token`; no need to pass a base URL, it defaults to the production API
 
+## SDK method names
+
+Fern would name methods after the private API's operationIds (`messages.messageSend`, `accounts.accountListAccounts`). `openapi.yaml` is synced from the private repo and never edited here, so `fern/openapi-overrides.yml` (referenced from `fern/generators.yml` under `api.specs[].overrides`) sets `x-fern-sdk-group-name` and `x-fern-sdk-method-name` for every operation, or `x-fern-ignore: true` to keep one out of the SDKs. The names are short and identical in both languages (camelCase in TypeScript, snake_case in Python, derived by Fern):
+
+| Resource | Methods |
+| --- | --- |
+| `messages` | `send`, `list`, `listConversations`, `get`, `getStatusHistory` |
+| `accounts` | `list`, `get`, `link`, `getChallenge`, `emailAutoconfig`, `testEmail`, `connectEmail`, `reconnectEmail`, `update`, `unlink`, `listGroups`, `getGroup`, `requestHistory`, `getQrCode` (deprecated) |
+| `webhooks` | `create`, `list`, `get`, `update`, `delete` |
+| `apiKeys` | `create`, `list`, `revoke` |
+| `media` | `upload` |
+
+Generated type names follow the method names (`SendMessagesRequestTo`, `ListAccountsResponseItem`...).
+
+**When the private repo adds an endpoint**, the synced `openapi.yaml` PR fails `check-overrides.yml` (and `release.yml` would too) until the new operation gets an entry in `fern/openapi-overrides.yml`. Pick a short verb consistent with the table above, add it to the package READMEs, and remove entries for operations that disappeared (the check reports those as well). The deprecated `/sim` routes are ignored (`x-fern-ignore`) and their entries can go once the spec drops them.
+
 ## SDK packages
 
 | Language   | Package                          | Import                                                  |
@@ -62,7 +80,8 @@ Requires Docker (for Fern).
 ```bash
 # 1. Regenerate SDKs from openapi.yaml
 make generate
-# This runs: echo "Yes" | fern generate --group sdk --local
+# This runs scripts/check-overrides.py, then the Fern CLI pinned in
+# fern/fern.config.json: fern generate --group sdk --local --force
 # Fern only deletes sdk/typescript/src/ and sdk/python/unlimited_messaging/
 # package.json, README.md, pyproject.toml all survive outside those dirs
 
@@ -92,7 +111,7 @@ To include major versions: `fern generator upgrade --include-major`
 
 When it releases:
 
-1. If `openapi.yaml` changed (or manual run): `fern generate --group sdk --local --force` regenerates `sdk/typescript/src/` and `sdk/python/unlimited_messaging/`
+1. `scripts/check-overrides.py` checks every operation has a short SDK name; then, if `openapi.yaml` or `fern/` changed (or manual run): `fern generate --group sdk --local --force` regenerates `sdk/typescript/src/` and `sdk/python/unlimited_messaging/`
 2. `_version.sh` computes the next version, max(local manifests, published registries) with the patch bumped, and writes it into both manifests: versions are bumped automatically, never by hand
 3. Publishes `@unlimited-messaging/sdk` to npm and `unlimited-messaging` to PyPI
 4. Commits `sdk/` and the version with `[skip ci]`, creates the GitHub release, updates `CHANGELOG.md`

@@ -42,6 +42,7 @@ Steps:
 1. I sign up at https://app.unlimitedmessaging.app and link at least one account (WhatsApp, mailbox or Android phone).
 2. I create an API key there; store it as a secret named UM_API_KEY, server side only.
 3. Write the code that sends a message, and a webhook receiver if I need incoming messages (webhooks are on the Max plan).
+4. On every API call, send the headers `X-UM-Agent: <your agent name, e.g. claude-code, codex, cursor>` and `X-UM-Language: <this project's language, e.g. typescript, python>`.
 
 Docs: https://docs.unlimitedmessaging.app
 Ask me which channels I need and for a test phone number or email address before sending anything.
@@ -77,7 +78,7 @@ const client = new UnlimitedMessagingApiClient({
 });
 
 // WhatsApp to a phone number (E.164)
-const message = await client.messages.messageSend({
+const message = await client.messages.send({
   recipient: "+33612345678",
   text: "Hello from Unlimited Messaging!",
 });
@@ -94,7 +95,7 @@ The client targets `https://api.unlimitedmessaging.app` by default; `baseUrl` po
 Set `to` and `channels`: one message is created per channel, all sharing the returned `dispatchId`. A channel entry can override `text`, `html` and `subject`.
 
 ```typescript
-const result = await client.messages.messageSend({
+const result = await client.messages.send({
   to: { phone: "+33612345678", email: "jane@example.com" },
   text: "Your order #1042 has shipped.",
   channels: [
@@ -115,7 +116,7 @@ for (const m of result.messages) {
 The channel follows from the recipient: an email address sends an email from your connected mailbox. An email needs a `subject`.
 
 ```typescript
-await client.messages.messageSend({
+await client.messages.send({
   recipient: "jane@example.com",
   subject: "Your invoice",
   html: "<p>Hello Jane, your invoice is ready.</p>",
@@ -128,7 +129,7 @@ await client.messages.messageSend({
 SMS goes out from your Android phone running the Unlimited Messaging app.
 
 ```typescript
-await client.messages.messageSend({
+await client.messages.send({
   to: { phone: "+33612345678" },
   text: "Your code is 4821",
   channels: [{ channel: "SMS" }],
@@ -140,7 +141,7 @@ await client.messages.messageSend({
 Without `accountId`, your only active account on that channel is used. With several, pass the one to send from (per channel too, as `channels[].accountId`).
 
 ```typescript
-await client.messages.messageSend({
+await client.messages.send({
   recipient: "+33612345678",
   text: "Sent from my second number",
   accountId: "your-account-id",
@@ -150,7 +151,7 @@ await client.messages.messageSend({
 ### List your accounts
 
 ```typescript
-const accounts = await client.accounts.accountListAccounts();
+const accounts = await client.accounts.list();
 
 for (const account of accounts) {
   console.log(account.id, account.channel, account.status, account.phone ?? account.name);
@@ -160,26 +161,26 @@ for (const account of accounts) {
 ### Link a WhatsApp number
 
 ```typescript
-const { accountId } = await client.accounts.accountLinkAccount();
+const { accountId } = await client.accounts.link();
 
 // Poll about every second and render `data` as a QR code, to scan in
 // WhatsApp > Settings > Linked devices. It rotates about every 20 seconds.
-const { challenge } = await client.accounts.accountGetChallenge(accountId);
+const { challenge } = await client.accounts.getChallenge(accountId);
 if (challenge?.kind === "qr") {
   console.log(challenge.data);
 }
 
 // Once scanned, the challenge becomes null and the account is ACTIVE.
-const account = await client.accounts.accountGetAccount(accountId);
+const account = await client.accounts.get(accountId);
 console.log(account.status);
 ```
 
 ### Connect a mailbox
 
 ```typescript
-const settings = await client.accounts.accountEmailAutoconfig({ email: "me@example.com" });
+const settings = await client.accounts.emailAutoconfig({ email: "me@example.com" });
 
-const mailbox = await client.accounts.accountConnectEmail({
+const mailbox = await client.accounts.connectEmail({
   address: "me@example.com",
   password: process.env.MAIL_APP_PASSWORD!, // Gmail, iCloud and Yahoo need an app password
   imap: settings.imap,
@@ -192,7 +193,7 @@ console.log(mailbox.id, mailbox.status); // ACTIVE right away
 ### Read messages and conversations
 
 ```typescript
-const page = await client.messages.messageFindAll({
+const page = await client.messages.list({
   channel: "WHATSAPP",
   direction: "IN",
   limit: 20,
@@ -204,28 +205,28 @@ for (const msg of page.data) {
 }
 
 // Conversations, most recent first
-const conversations = await client.messages.messageFindConversations({ limit: 20 });
+const conversations = await client.messages.listConversations({ limit: 20 });
 for (const c of conversations.data) {
   console.log(c.conversationId, c.contactName ?? c.interlocutor, c.messageCount);
 }
 
 // One conversation, in order
-const thread = await client.messages.messageFindAll({
+const thread = await client.messages.list({
   conversationId: conversations.data[0].conversationId,
   sort: "asc",
 });
 
 // One message and its status history
-const one = await client.messages.messageFindOne("message-id");
-const history = await client.messages.messageGetStatusHistory("message-id");
+const one = await client.messages.get("message-id");
+const history = await client.messages.getStatusHistory("message-id");
 ```
 
 ### WhatsApp groups
 
 ```typescript
-const groups = await client.accounts.accountListGroups("your-account-id");
+const groups = await client.accounts.listGroups("your-account-id");
 
-await client.messages.messageSend({
+await client.messages.send({
   recipient: groups.data[0].id,
   text: "Hello group!",
 });
@@ -234,7 +235,7 @@ await client.messages.messageSend({
 ### Webhooks (Max plan)
 
 ```typescript
-const endpoint = await client.webhooks.webhookEndpointCreate({
+const endpoint = await client.webhooks.create({
   url: "https://example.com/webhooks/unlimited-messaging",
   eventTypes: ["message.received", "message.status"],
 });
@@ -249,7 +250,7 @@ import fs from "node:fs";
 
 const media = await client.media.upload(fs.createReadStream("invoice.pdf"));
 
-await client.messages.messageSend({
+await client.messages.send({
   recipient: "+33612345678",
   text: "Here is your invoice",
   attachments: [{ url: media.url, filename: "invoice.pdf" }],
@@ -259,11 +260,22 @@ await client.messages.messageSend({
 ### API keys
 
 ```typescript
-const key = await client.apiKeys.apiKeyCreate({ name: "production server" });
+const key = await client.apiKeys.create({ name: "production server" });
 console.log(key.key); // shown once, store it
 
-const keys = await client.apiKeys.apiKeyList();
-await client.apiKeys.apiKeyRevoke(key.id);
+const keys = await client.apiKeys.list();
+await client.apiKeys.revoke(key.id);
+```
+
+### Identify your integration
+
+Send `X-UM-Agent` (the AI coding agent that wrote the integration: `claude-code`, `codex`, `cursor`...) and `X-UM-Language` (your code's language: `typescript`, `javascript`...) on every call. Every method takes a per-request `headers` option:
+
+```typescript
+const umHeaders = { headers: { "X-UM-Agent": "claude-code", "X-UM-Language": "typescript" } };
+
+await client.messages.send({ recipient: "+33612345678", text: "Hello" }, umHeaders);
+const accounts = await client.accounts.list(umHeaders);
 ```
 
 ### Errors, timeouts and retries
@@ -272,7 +284,7 @@ await client.apiKeys.apiKeyRevoke(key.id);
 import { UnlimitedMessagingApiError } from "@unlimited-messaging/sdk";
 
 try {
-  await client.messages.messageSend(
+  await client.messages.send(
     { recipient: "+33612345678", text: "Hello" },
     { timeoutInSeconds: 30, maxRetries: 2 },
   );
@@ -287,13 +299,15 @@ try {
 
 | Resource | Methods |
 | --- | --- |
-| `client.messages` | `messageSend`, `messageFindAll`, `messageFindConversations`, `messageFindOne`, `messageGetStatusHistory` |
-| `client.accounts` | `accountListAccounts`, `accountGetAccount`, `accountLinkAccount`, `accountGetChallenge`, `accountEmailAutoconfig`, `accountTestEmail`, `accountConnectEmail`, `accountReconnectEmail`, `accountUpdateAccount`, `accountUnlinkAccount`, `accountListGroups`, `accountGetGroup`, `accountRequestHistory` |
-| `client.webhooks` | `webhookEndpointCreate`, `webhookEndpointList`, `webhookEndpointFindOne`, `webhookEndpointUpdate`, `webhookEndpointDelete` |
+| `client.messages` | `send`, `list`, `listConversations`, `get`, `getStatusHistory` |
+| `client.accounts` | `list`, `get`, `link`, `getChallenge`, `emailAutoconfig`, `testEmail`, `connectEmail`, `reconnectEmail`, `update`, `unlink`, `listGroups`, `getGroup`, `requestHistory`, `getQrCode` (deprecated) |
+| `client.webhooks` | `create`, `list`, `get`, `update`, `delete` |
 | `client.media` | `upload` |
-| `client.apiKeys` | `apiKeyCreate`, `apiKeyList`, `apiKeyRevoke` |
+| `client.apiKeys` | `create`, `list`, `revoke` |
 
-Deprecated, removed on 2026-12-16: `client.siMsDeprecated` (the old `/sim` routes, use `client.accounts`), `accountGetQrCode` (use `accountGetChallenge`) and the `simId` field (use `accountId`, or `messagingAccountId` when listing messages).
+Upgrading from 0.1.x: version 0.2 renamed every method to the short names above (`messageSend` is now `send`, `accountListAccounts` is now `list`...) and removed the deprecated `client.siMsDeprecated`. The [CHANGELOG](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/CHANGELOG.md) has the full old to new table.
+
+Deprecated, removed on 2026-12-16: `getQrCode` (use `getChallenge`) and the `simId` field (use `accountId`, or `messagingAccountId` when listing messages).
 
 Every parameter and response field is typed and documented in the package. Full spec: [openapi.yaml](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/openapi.yaml).
 

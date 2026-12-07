@@ -67,7 +67,7 @@ class Messages {
      *
      * Returns a paginated list of messages for the authenticated user. Filters: `messagingAccountId`, `channel`, `status`, `direction`, `conversationId` (one whole conversation, whatever the format of its id: take it from GET /message/conversations), `interlocutor` (everything exchanged with one contact), `after` / `before` (ISO 8601 dates), `isGroup`, `hasMedia`, and free-text `search` (content, subject, interlocutor, sender name). Results are ordered by the time each message was sent, most recent first, or chronologically with `sort=asc`. Use `page` (default 1) and `limit` (1-100, default 20) to paginate. `simId` is a deprecated alias for `messagingAccountId`, removed 2026-12-16.
      *
-     * @param {UnlimitedMessagingApi.MessageFindAllRequest} request
+     * @param {UnlimitedMessagingApi.ListMessagesRequest} request
      * @param {Messages.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -75,12 +75,12 @@ class Messages {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.messages.messageFindAll()
+     *     await client.messages.list()
      */
-    messageFindAll(request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__messageFindAll(request, requestOptions));
+    list(request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__list(request, requestOptions));
     }
-    __messageFindAll() {
+    __list() {
         return __awaiter(this, arguments, void 0, function* (request = {}, requestOptions) {
             var _a, _b;
             const { page, limit, channel, status, direction, messagingAccountId, simId, search, conversationId, interlocutor, after, before, isGroup, hasMedia, sort, } = request;
@@ -92,17 +92,17 @@ class Messages {
                 _queryParams["limit"] = limit.toString();
             }
             if (channel != null) {
-                _queryParams["channel"] = serializers.MessageFindAllRequestChannel.jsonOrThrow(channel, {
+                _queryParams["channel"] = serializers.ListMessagesRequestChannel.jsonOrThrow(channel, {
                     unrecognizedObjectKeys: "strip",
                 });
             }
             if (status != null) {
-                _queryParams["status"] = serializers.MessageFindAllRequestStatus.jsonOrThrow(status, {
+                _queryParams["status"] = serializers.ListMessagesRequestStatus.jsonOrThrow(status, {
                     unrecognizedObjectKeys: "strip",
                 });
             }
             if (direction != null) {
-                _queryParams["direction"] = serializers.MessageFindAllRequestDirection.jsonOrThrow(direction, {
+                _queryParams["direction"] = serializers.ListMessagesRequestDirection.jsonOrThrow(direction, {
                     unrecognizedObjectKeys: "strip",
                 });
             }
@@ -134,7 +134,7 @@ class Messages {
                 _queryParams["hasMedia"] = hasMedia.toString();
             }
             if (sort != null) {
-                _queryParams["sort"] = serializers.MessageFindAllRequestSort.jsonOrThrow(sort, {
+                _queryParams["sort"] = serializers.ListMessagesRequestSort.jsonOrThrow(sort, {
                     unrecognizedObjectKeys: "strip",
                 });
             }
@@ -152,7 +152,7 @@ class Messages {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.MessageFindAllResponse.parseOrThrow(_response.body, {
+                    data: serializers.ListMessagesResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -213,7 +213,7 @@ class Messages {
      *
      * Watermark: on the paid plans (Medium, Max) nothing is ever added to your messages. On the Free plan, a text message (WhatsApp, SMS) or an email ends with a "Sent with UnlimitedMessaging.app" line; media and product messages never do. The line is part of the stored message: `content` (and an email's `contentHtml`) is exactly what was sent, and `watermarked` says whether it was added.
      *
-     * @param {UnlimitedMessagingApi.MessageSendRequest} request
+     * @param {UnlimitedMessagingApi.SendMessagesRequest} request
      * @param {Messages.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -224,12 +224,12 @@ class Messages {
      * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.messages.messageSend()
+     *     await client.messages.send()
      */
-    messageSend(request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__messageSend(request, requestOptions));
+    send(request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__send(request, requestOptions));
     }
-    __messageSend() {
+    __send() {
         return __awaiter(this, arguments, void 0, function* (request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -238,7 +238,7 @@ class Messages {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.MessageSendRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.SendMessagesRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -246,7 +246,7 @@ class Messages {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.MessageSendResponse.parseOrThrow(_response.body, {
+                    data: serializers.SendMessagesResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -299,7 +299,7 @@ class Messages {
      *
      * Returns the conversations (threads) of the authenticated user, the most recently active first: for each one its `conversationId`, the contact (`interlocutor`, and `contactName` when the channel gave one), whether it is a group, how many messages it holds and its last message. Pass a `conversationId` to GET /message to read that conversation. Filters: `messagingAccountId`, `channel`, `isGroup`, `after` / `before` (ISO 8601 dates: counts and the last message then cover that period) and `search` (contact name, interlocutor, conversation id). Use `page` (default 1) and `limit` (1-100, default 20) to paginate.
      *
-     * @param {UnlimitedMessagingApi.MessageFindConversationsRequest} request
+     * @param {UnlimitedMessagingApi.ListConversationsMessagesRequest} request
      * @param {Messages.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -307,12 +307,12 @@ class Messages {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.messages.messageFindConversations()
+     *     await client.messages.listConversations()
      */
-    messageFindConversations(request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__messageFindConversations(request, requestOptions));
+    listConversations(request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__listConversations(request, requestOptions));
     }
-    __messageFindConversations() {
+    __listConversations() {
         return __awaiter(this, arguments, void 0, function* (request = {}, requestOptions) {
             var _a, _b;
             const { page, limit, channel, messagingAccountId, search, isGroup, after, before } = request;
@@ -324,7 +324,7 @@ class Messages {
                 _queryParams["limit"] = limit.toString();
             }
             if (channel != null) {
-                _queryParams["channel"] = serializers.MessageFindConversationsRequestChannel.jsonOrThrow(channel, {
+                _queryParams["channel"] = serializers.ListConversationsMessagesRequestChannel.jsonOrThrow(channel, {
                     unrecognizedObjectKeys: "strip",
                 });
             }
@@ -357,7 +357,7 @@ class Messages {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.MessageFindConversationsResponse.parseOrThrow(_response.body, {
+                    data: serializers.ListConversationsMessagesResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -405,7 +405,7 @@ class Messages {
      * Returns a single message by its unique identifier. Returns 404 if the message is not found or does not belong to the authenticated user.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.MessageFindOneRequest} request
+     * @param {UnlimitedMessagingApi.GetMessagesRequest} request
      * @param {Messages.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -413,12 +413,12 @@ class Messages {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.messages.messageFindOne("id")
+     *     await client.messages.get("id")
      */
-    messageFindOne(id, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__messageFindOne(id, request, requestOptions));
+    get(id, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__get(id, request, requestOptions));
     }
-    __messageFindOne(id_1) {
+    __get(id_1) {
         return __awaiter(this, arguments, void 0, function* (id, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -434,7 +434,7 @@ class Messages {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.MessageFindOneResponse.parseOrThrow(_response.body, {
+                    data: serializers.GetMessagesResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -482,7 +482,7 @@ class Messages {
      * Returns the status steps of a message owned by the authenticated user, per channel. A message sent through UnlimitedMessaging has one step per status it moved to (PENDING, SENDING, SENT, DELIVERED, READ...); acknowledgements that arrive out of order are not steps. A message received, or written on the account's own device and mirrored, has a single step: its current status. Returns 404 if the message is not found or does not belong to the authenticated user.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.MessageGetStatusHistoryRequest} request
+     * @param {UnlimitedMessagingApi.GetStatusHistoryMessagesRequest} request
      * @param {Messages.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -490,12 +490,12 @@ class Messages {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.messages.messageGetStatusHistory("id")
+     *     await client.messages.getStatusHistory("id")
      */
-    messageGetStatusHistory(id, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__messageGetStatusHistory(id, request, requestOptions));
+    getStatusHistory(id, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__getStatusHistory(id, request, requestOptions));
     }
-    __messageGetStatusHistory(id_1) {
+    __getStatusHistory(id_1) {
         return __awaiter(this, arguments, void 0, function* (id, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -511,7 +511,7 @@ class Messages {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.MessageGetStatusHistoryResponse.parseOrThrow(_response.body, {
+                    data: serializers.GetStatusHistoryMessagesResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,

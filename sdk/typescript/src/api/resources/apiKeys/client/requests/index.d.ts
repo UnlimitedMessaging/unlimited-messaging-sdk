@@ -1,2 +1,2 @@
-export { type ApiKeyCreateRequest } from "./ApiKeyCreateRequest";
-export { type ApiKeyRevokeRequest } from "./ApiKeyRevokeRequest";
+export { type CreateApiKeysRequest } from "./CreateApiKeysRequest";
+export { type RevokeApiKeysRequest } from "./RevokeApiKeysRequest";

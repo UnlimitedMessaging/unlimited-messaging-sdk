@@ -97,7 +97,7 @@ class Media {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.MediaUploadResponse.parseOrThrow(_response.body, {
+                    data: serializers.UploadMediaResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,

@@ -1,1 +1,0 @@
-export { SimLegacyUpdateSimRequest } from "./SimLegacyUpdateSimRequest";

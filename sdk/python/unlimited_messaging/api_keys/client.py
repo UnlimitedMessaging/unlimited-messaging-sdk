@@ -3,14 +3,14 @@
 import typing
 from ..core.client_wrapper import SyncClientWrapper
 from ..core.request_options import RequestOptions
-from .types.api_key_list_response_item import ApiKeyListResponseItem
+from .types.list_api_keys_response_item import ListApiKeysResponseItem
 from ..core.pydantic_utilities import parse_obj_as
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.forbidden_error import ForbiddenError
 from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
 import datetime as dt
-from .types.api_key_create_response import ApiKeyCreateResponse
+from .types.create_api_keys_response import CreateApiKeysResponse
 from ..errors.bad_request_error import BadRequestError
 from ..core.jsonable_encoder import jsonable_encoder
 from ..errors.not_found_error import NotFoundError
@@ -24,9 +24,9 @@ class ApiKeysClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    def api_key_list(
+    def list(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> typing.List[ApiKeyListResponseItem]:
+    ) -> typing.List[ListApiKeysResponseItem]:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -39,7 +39,7 @@ class ApiKeysClient:
 
         Returns
         -------
-        typing.List[ApiKeyListResponseItem]
+        typing.List[ListApiKeysResponseItem]
 
 
         Examples
@@ -49,7 +49,7 @@ class ApiKeysClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.api_keys.api_key_list()
+        client.api_keys.list()
         """
         _response = self._client_wrapper.httpx_client.request(
             "api-keys",
@@ -59,9 +59,9 @@ class ApiKeysClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    typing.List[ApiKeyListResponseItem],
+                    typing.List[ListApiKeysResponseItem],
                     parse_obj_as(
-                        type_=typing.List[ApiKeyListResponseItem],  # type: ignore
+                        type_=typing.List[ListApiKeysResponseItem],  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -90,13 +90,13 @@ class ApiKeysClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def api_key_create(
+    def create(
         self,
         *,
         name: str,
         expires_at: typing.Optional[dt.datetime] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> ApiKeyCreateResponse:
+    ) -> CreateApiKeysResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -113,7 +113,7 @@ class ApiKeysClient:
 
         Returns
         -------
-        ApiKeyCreateResponse
+        CreateApiKeysResponse
 
 
         Examples
@@ -123,7 +123,7 @@ class ApiKeysClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.api_keys.api_key_create(
+        client.api_keys.create(
             name="name",
         )
         """
@@ -140,9 +140,9 @@ class ApiKeysClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    ApiKeyCreateResponse,
+                    CreateApiKeysResponse,
                     parse_obj_as(
-                        type_=ApiKeyCreateResponse,  # type: ignore
+                        type_=CreateApiKeysResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -181,7 +181,7 @@ class ApiKeysClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def api_key_revoke(
+    def revoke(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
@@ -207,7 +207,7 @@ class ApiKeysClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.api_keys.api_key_revoke(
+        client.api_keys.revoke(
             id="id",
         )
         """
@@ -259,9 +259,9 @@ class AsyncApiKeysClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    async def api_key_list(
+    async def list(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> typing.List[ApiKeyListResponseItem]:
+    ) -> typing.List[ListApiKeysResponseItem]:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -274,7 +274,7 @@ class AsyncApiKeysClient:
 
         Returns
         -------
-        typing.List[ApiKeyListResponseItem]
+        typing.List[ListApiKeysResponseItem]
 
 
         Examples
@@ -289,7 +289,7 @@ class AsyncApiKeysClient:
 
 
         async def main() -> None:
-            await client.api_keys.api_key_list()
+            await client.api_keys.list()
 
 
         asyncio.run(main())
@@ -302,9 +302,9 @@ class AsyncApiKeysClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    typing.List[ApiKeyListResponseItem],
+                    typing.List[ListApiKeysResponseItem],
                     parse_obj_as(
-                        type_=typing.List[ApiKeyListResponseItem],  # type: ignore
+                        type_=typing.List[ListApiKeysResponseItem],  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -333,13 +333,13 @@ class AsyncApiKeysClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def api_key_create(
+    async def create(
         self,
         *,
         name: str,
         expires_at: typing.Optional[dt.datetime] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> ApiKeyCreateResponse:
+    ) -> CreateApiKeysResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -356,7 +356,7 @@ class AsyncApiKeysClient:
 
         Returns
         -------
-        ApiKeyCreateResponse
+        CreateApiKeysResponse
 
 
         Examples
@@ -371,7 +371,7 @@ class AsyncApiKeysClient:
 
 
         async def main() -> None:
-            await client.api_keys.api_key_create(
+            await client.api_keys.create(
                 name="name",
             )
 
@@ -391,9 +391,9 @@ class AsyncApiKeysClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    ApiKeyCreateResponse,
+                    CreateApiKeysResponse,
                     parse_obj_as(
-                        type_=ApiKeyCreateResponse,  # type: ignore
+                        type_=CreateApiKeysResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -432,7 +432,7 @@ class AsyncApiKeysClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def api_key_revoke(
+    async def revoke(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
@@ -463,7 +463,7 @@ class AsyncApiKeysClient:
 
 
         async def main() -> None:
-            await client.api_keys.api_key_revoke(
+            await client.api_keys.revoke(
                 id="id",
             )
 

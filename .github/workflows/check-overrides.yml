@@ -1,0 +1,20 @@
+name: Check SDK method names
+
+# Runs on the openapi.yaml sync PRs from the private API: a new operation with
+# no short name in fern/openapi-overrides.yml fails here, before the merge,
+# instead of failing the release on main.
+on:
+  pull_request:
+    paths:
+      - openapi.yaml
+      - fern/**
+      - scripts/check-overrides.py
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/check-overrides.py
