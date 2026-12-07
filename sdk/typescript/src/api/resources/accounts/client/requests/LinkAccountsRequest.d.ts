@@ -16,7 +16,7 @@ export interface LinkAccountsRequest {
      */
     new?: boolean;
     /**
-     * Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Beta (whatsmeow) accounts only. Defaults to false.
+     * Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false.
      */
     syncHistory?: boolean;
     /**

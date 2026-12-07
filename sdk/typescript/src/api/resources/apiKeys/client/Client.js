@@ -55,6 +55,9 @@ const UnlimitedMessagingApi = __importStar(require("../../../index"));
 const url_join_1 = __importDefault(require("url-join"));
 const serializers = __importStar(require("../../../../serialization/index"));
 const errors = __importStar(require("../../../../errors/index"));
+/**
+ * Create, list and revoke the API keys that authenticate your requests.
+ */
 class ApiKeys {
     constructor(_options) {
         this._options = _options;
@@ -62,7 +65,7 @@ class ApiKeys {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
      *
-     * Returns all active API keys for the authenticated user. The raw key value is never returned — only metadata (id, name, prefix, dates).
+     * Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
      *
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -134,7 +137,7 @@ class ApiKeys {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
      *
-     * Generates a new API key for the authenticated user. The raw `key` value is only returned once — store it securely.
+     * Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
      *
      * @param {UnlimitedMessagingApi.CreateApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.

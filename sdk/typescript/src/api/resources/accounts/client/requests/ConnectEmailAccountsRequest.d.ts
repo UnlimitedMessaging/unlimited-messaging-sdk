@@ -34,7 +34,7 @@ export interface ConnectEmailAccountsRequest {
     appendSent?: boolean;
     /** Display name of the account. Defaults to the address. */
     name?: string;
-    /** The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}. */
+    /** The sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}. */
     senderName?: string;
     /** Your own reference for this account (e.g. your customer id), stored on it and returned with it. Can be changed later with PATCH /account/{accountId}. */
     externalRef?: string;

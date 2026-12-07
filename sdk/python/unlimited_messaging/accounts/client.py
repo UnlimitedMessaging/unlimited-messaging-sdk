@@ -140,7 +140,7 @@ class AccountsClient:
             Always start a new linking attempt, even if one is already pending. Other pending attempts are left alone.
 
         sync_history : typing.Optional[bool]
-            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Beta (whatsmeow) accounts only. Defaults to false.
+            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer organization id), stored on it. Only a pending attempt made with the same reference is resumed, so two of your customers linking at the same time each get their own account.
@@ -492,7 +492,7 @@ class AccountsClient:
             Display name of the account. Defaults to the address.
 
         sender_name : typing.Optional[str]
-            The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
+            The sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer id), stored on it and returned with it. Can be changed later with PATCH /account/{accountId}.
@@ -923,7 +923,7 @@ class AccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a beta (whatsmeow) WhatsApp account (`422`).
+        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
 
         Parameters
         ----------
@@ -1048,7 +1048,7 @@ class AccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Returns every WhatsApp group the account is a member of, with its id, name and member count. Beta (whatsmeow) WhatsApp accounts only for now: other accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
+        Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
 
         Parameters
         ----------
@@ -1152,7 +1152,7 @@ class AccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. Beta (whatsmeow) WhatsApp accounts only for now.
+        Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
 
         Parameters
         ----------
@@ -1341,7 +1341,7 @@ class AccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Disconnects and permanently deactivates a linked account. The associated WhatsApp session is terminated.
+        Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
 
         Parameters
         ----------
@@ -1441,7 +1441,7 @@ class AccountsClient:
             Your own reference for this account. `null` clears it.
 
         sender_name : typing.Optional[str]
-            Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters). `null` sends from the bare address.
+            Email accounts only: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters). `null` sends from the bare address.
 
         sync_history : typing.Optional[bool]
             Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that.
@@ -1657,7 +1657,7 @@ class AsyncAccountsClient:
             Always start a new linking attempt, even if one is already pending. Other pending attempts are left alone.
 
         sync_history : typing.Optional[bool]
-            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Beta (whatsmeow) accounts only. Defaults to false.
+            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer organization id), stored on it. Only a pending attempt made with the same reference is resumed, so two of your customers linking at the same time each get their own account.
@@ -2033,7 +2033,7 @@ class AsyncAccountsClient:
             Display name of the account. Defaults to the address.
 
         sender_name : typing.Optional[str]
-            The sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
+            The sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. Defaults to `name` when one is given, else none (the bare address). Can be changed later with PATCH /account/{accountId}.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer id), stored on it and returned with it. Can be changed later with PATCH /account/{accountId}.
@@ -2496,7 +2496,7 @@ class AsyncAccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a beta (whatsmeow) WhatsApp account (`422`).
+        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
 
         Parameters
         ----------
@@ -2629,7 +2629,7 @@ class AsyncAccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Returns every WhatsApp group the account is a member of, with its id, name and member count. Beta (whatsmeow) WhatsApp accounts only for now: other accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
+        Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
 
         Parameters
         ----------
@@ -2741,7 +2741,7 @@ class AsyncAccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. Beta (whatsmeow) WhatsApp accounts only for now.
+        Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
 
         Parameters
         ----------
@@ -2946,7 +2946,7 @@ class AsyncAccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Disconnects and permanently deactivates a linked account. The associated WhatsApp session is terminated.
+        Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
 
         Parameters
         ----------
@@ -3054,7 +3054,7 @@ class AsyncAccountsClient:
             Your own reference for this account. `null` clears it.
 
         sender_name : typing.Optional[str]
-            Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters). `null` sends from the bare address.
+            Email accounts only: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters). `null` sends from the bare address.
 
         sync_history : typing.Optional[bool]
             Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that.

@@ -279,7 +279,7 @@ const errors = __importStar(require("../../../../errors/index"));
  *
  * #### group.updated
  *
- * A group the account is in changed (beta accounts). `data` holds `group.id`, `by` (who made the
+ * A WhatsApp group the account is in changed. `data` holds `group.id`, `by` (who made the
  * change, when the channel says), `at`, `name`, `topic`, and the members `added`, `removed`,
  * `promoted` and `demoted` (+E164, or an id when the number is hidden). A field that did not change is
  * null or empty.
@@ -332,7 +332,7 @@ const errors = __importStar(require("../../../../errors/index"));
  *
  * ### History
  *
- * Link an account with `syncHistory=true` (`GET /account/link`, beta accounts) to receive its past
+ * Link an account with `syncHistory=true` (`GET /account/link`, WhatsApp accounts) to receive its past
  * conversations: the phone uploads its history once linked, and each part of it reaches you as
  * `message.history` batches of up to 100 messages, each shaped like `message.received` (with
  * `direction: "OUT"` for the account's own) plus its own `conversation`. `syncType` says which

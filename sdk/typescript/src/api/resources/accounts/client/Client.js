@@ -817,7 +817,7 @@ class Accounts {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
-     * Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a beta (whatsmeow) WhatsApp account (`422`).
+     * Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
      *
      * @param {string} accountId
      * @param {UnlimitedMessagingApi.RequestHistoryAccountsRequest} request
@@ -906,7 +906,7 @@ class Accounts {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
-     * Returns every WhatsApp group the account is a member of, with its id, name and member count. Beta (whatsmeow) WhatsApp accounts only for now: other accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
+     * Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
      *
      * @param {string} accountId
      * @param {UnlimitedMessagingApi.ListGroupsAccountsRequest} request
@@ -989,7 +989,7 @@ class Accounts {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
-     * Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. Beta (whatsmeow) WhatsApp accounts only for now.
+     * Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
      *
      * @param {string} accountId
      * @param {string} groupId
@@ -1150,7 +1150,7 @@ class Accounts {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
-     * Disconnects and permanently deactivates a linked account. The associated WhatsApp session is terminated.
+     * Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
      *
      * @param {string} accountId
      * @param {UnlimitedMessagingApi.UnlinkAccountsRequest} request

@@ -10,7 +10,7 @@ export interface UpdateAccountsRequest {
     name?: string;
     /** Your own reference for this account. `null` clears it. */
     externalRef?: string | null;
-    /** Email accounts only: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters). `null` sends from the bare address. */
+    /** Email accounts only: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters). `null` sends from the bare address. */
     senderName?: string | null;
     /** Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that. */
     syncHistory?: boolean;

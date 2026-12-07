@@ -234,7 +234,7 @@ class MessagesClient:
 
         **Email sender name:** the recipient sees `"<fromName>" <address>`. `fromName` names this message's sender; without it, the account's `senderName` (set with PATCH /account/{accountId}) is used, and without either the bare address. Ignored on other channels.
 
-        **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp beta accounts and email accounts).
+        **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp and email accounts).
 
         WhatsApp text is limited to 1 600 characters. `simId` is a deprecated alias for `accountId`, removed 2026-12-16.
 
@@ -252,7 +252,7 @@ class MessagesClient:
         subject : typing.Optional[str]
 
         from_name : typing.Optional[str]
-            Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
+            Email only: the sender name the recipient sees next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
         attachments : typing.Optional[typing.Sequence[SendMessagesRequestAttachmentsItem]]
 
@@ -881,7 +881,7 @@ class AsyncMessagesClient:
 
         **Email sender name:** the recipient sees `"<fromName>" <address>`. `fromName` names this message's sender; without it, the account's `senderName` (set with PATCH /account/{accountId}) is used, and without either the bare address. Ignored on other channels.
 
-        **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp beta accounts and email accounts).
+        **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp and email accounts).
 
         WhatsApp text is limited to 1 600 characters. `simId` is a deprecated alias for `accountId`, removed 2026-12-16.
 
@@ -899,7 +899,7 @@ class AsyncMessagesClient:
         subject : typing.Optional[str]
 
         from_name : typing.Optional[str]
-            Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
+            Email only: the sender name the recipient sees next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
         attachments : typing.Optional[typing.Sequence[SendMessagesRequestAttachmentsItem]]
 

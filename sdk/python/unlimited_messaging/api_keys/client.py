@@ -30,7 +30,7 @@ class ApiKeysClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
-        Returns all active API keys for the authenticated user. The raw key value is never returned — only metadata (id, name, prefix, dates).
+        Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
 
         Parameters
         ----------
@@ -100,7 +100,7 @@ class ApiKeysClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
-        Generates a new API key for the authenticated user. The raw `key` value is only returned once — store it securely.
+        Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
 
         Parameters
         ----------
@@ -265,7 +265,7 @@ class AsyncApiKeysClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
-        Returns all active API keys for the authenticated user. The raw key value is never returned — only metadata (id, name, prefix, dates).
+        Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
 
         Parameters
         ----------
@@ -343,7 +343,7 @@ class AsyncApiKeysClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
-        Generates a new API key for the authenticated user. The raw `key` value is only returned once — store it securely.
+        Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
 
         Parameters
         ----------

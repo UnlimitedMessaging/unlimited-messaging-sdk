@@ -14,7 +14,7 @@ export interface ReconnectEmailAccountsResponse {
     name: string | null;
     /** Your own reference for this account, as set at linking or with PATCH. */
     externalRef: string | null;
-    /** Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels. */
+    /** Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels. */
     senderName: string | null;
     blockedUntil: Date | null;
     /** Whether fetching a stored media also requires authenticating as its owner. */

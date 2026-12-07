@@ -38,7 +38,7 @@ class GetAccountsResponse(UniversalBaseModel):
 
     sender_name: typing.Optional[str] = pydantic.Field(alias="senderName", default=None)
     """
-    Email accounts: the sender name recipients see next to the address, as in `"BREEM Team" <contact@breem.app>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.
+    Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.
     """
 
     blocked_until: typing.Optional[dt.datetime] = pydantic.Field(

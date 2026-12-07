@@ -22,13 +22,16 @@ export declare namespace ApiKeys {
         headers?: Record<string, string>;
     }
 }
+/**
+ * Create, list and revoke the API keys that authenticate your requests.
+ */
 export declare class ApiKeys {
     protected readonly _options: ApiKeys.Options;
     constructor(_options: ApiKeys.Options);
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
      *
-     * Returns all active API keys for the authenticated user. The raw key value is never returned — only metadata (id, name, prefix, dates).
+     * Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
      *
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
      *
@@ -43,7 +46,7 @@ export declare class ApiKeys {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
      *
-     * Generates a new API key for the authenticated user. The raw `key` value is only returned once — store it securely.
+     * Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
      *
      * @param {UnlimitedMessagingApi.CreateApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
