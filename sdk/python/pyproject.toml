@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "unlimited-messaging"
 version = "0.1.43"
-description = "Python SDK for the Unlimited Messaging API — send and receive WhatsApp messages programmatically"
+description = "Python SDK for the Unlimited Messaging API: send and receive WhatsApp, email and SMS from your own number, mailbox and Android phone, in one request. Free plan with unlimited messages."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
@@ -14,12 +14,21 @@ authors = [
 ]
 keywords = [
     "whatsapp",
-    "messaging",
+    "email",
     "sms",
+    "messaging",
+    "multi-channel",
+    "whatsapp-api",
+    "email-api",
+    "sms-api",
+    "sms-gateway",
+    "imap",
+    "smtp",
+    "webhooks",
+    "notifications",
     "api",
     "sdk",
     "client",
-    "whatsapp-api",
     "send-message",
     "unlimited-messaging",
 ]
@@ -35,6 +44,8 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Communications :: Chat",
+    "Topic :: Communications :: Email",
+    "Topic :: Communications :: Telephony",
     "Topic :: Software Development :: Libraries :: Python Modules",
     "Typing :: Typed",
 ]
