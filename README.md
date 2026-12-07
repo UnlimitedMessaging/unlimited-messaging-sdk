@@ -35,6 +35,17 @@
 
 <!-- um-header:end -->
 
+[![npm version](https://img.shields.io/npm/v/@unlimited-messaging/sdk?style=flat-square&label=npm&color=cb0000)](https://www.npmjs.com/package/@unlimited-messaging/sdk)
+[![npm downloads](https://img.shields.io/npm/dm/@unlimited-messaging/sdk?style=flat-square&label=npm%20downloads&color=cb0000)](https://www.npmjs.com/package/@unlimited-messaging/sdk)
+[![PyPI version](https://img.shields.io/pypi/v/unlimited-messaging?style=flat-square&label=pypi&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/unlimited-messaging?style=flat-square&label=pypi%20downloads&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
+[![Python versions](https://img.shields.io/pypi/pyversions/unlimited-messaging?style=flat-square&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
+[![Bundle size](https://img.shields.io/bundlephobia/minzip/@unlimited-messaging/sdk?style=flat-square&label=gzipped)](https://bundlephobia.com/package/@unlimited-messaging/sdk)
+[![CI](https://img.shields.io/github/actions/workflow/status/UnlimitedMessaging/unlimited-messaging-sdk/release.yml?branch=main&style=flat-square&label=CI)](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/actions/workflows/release.yml)
+[![License](https://img.shields.io/github/license/UnlimitedMessaging/unlimited-messaging-sdk?style=flat-square)](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/UnlimitedMessaging/unlimited-messaging-sdk/badge)](https://scorecard.dev/viewer/?uri=github.com/UnlimitedMessaging/unlimited-messaging-sdk)
+[![Socket](https://socket.dev/api/badge/npm/package/@unlimited-messaging/sdk)](https://socket.dev/npm/package/@unlimited-messaging/sdk)
+
 ## About this repository
 
 Official TypeScript and Python clients for the [Unlimited Messaging](https://unlimitedmessaging.app?utm_source=github&utm_medium=readme&utm_campaign=sdk) API, generated from [`openapi.yaml`](./openapi.yaml), plus the source of the [WordPress plugin](./sdk/wordpress). The [n8n community node](https://github.com/UnlimitedMessaging/n8n-nodes-unlimited-messaging) has its own repository. Prefer to work from an AI assistant? Use the hosted [MCP server](https://github.com/UnlimitedMessaging/unlimited-messaging-mcp) at `https://mcp.unlimitedmessaging.app`.
@@ -46,15 +57,6 @@ Unlimited Messaging sends and receives from your own accounts, up to three chann
 - **SMS**: your own Android phone and its SIM card, through the [free open source app](https://github.com/UnlimitedMessaging/unlimited-messaging-android).
 
 The **Free plan** costs EUR 0, needs no credit card and has unlimited messages.
-
-[![npm version](https://img.shields.io/npm/v/@unlimited-messaging/sdk?style=flat-square&label=npm&color=cb0000)](https://www.npmjs.com/package/@unlimited-messaging/sdk)
-[![npm downloads](https://img.shields.io/npm/dm/@unlimited-messaging/sdk?style=flat-square&label=npm%20downloads&color=cb0000)](https://www.npmjs.com/package/@unlimited-messaging/sdk)
-[![PyPI version](https://img.shields.io/pypi/v/unlimited-messaging?style=flat-square&label=pypi&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
-[![PyPI downloads](https://img.shields.io/pypi/dm/unlimited-messaging?style=flat-square&label=pypi%20downloads&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
-[![Bundle size](https://img.shields.io/bundlephobia/minzip/@unlimited-messaging/sdk?style=flat-square&label=gzipped)](https://bundlephobia.com/package/@unlimited-messaging/sdk)
-[![CI](https://img.shields.io/github/actions/workflow/status/unlimitedmessaging/unlimited-messaging-sdk/release.yml?style=flat-square&label=CI)](https://github.com/unlimitedmessaging/unlimited-messaging-sdk/actions/workflows/release.yml)
-[![License](https://img.shields.io/github/license/unlimitedmessaging/unlimited-messaging-sdk?style=flat-square)](https://github.com/unlimitedmessaging/unlimited-messaging-sdk/blob/main/LICENSE)
-[![Socket](https://socket.dev/api/badge/npm/package/@unlimited-messaging/sdk)](https://socket.dev/npm/package/@unlimited-messaging/sdk)
 
 ## AI prompt
 

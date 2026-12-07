@@ -21,7 +21,7 @@ Private API repo (NestJS)
   → GitHub Action triggers:
       1. fern generate --group sdk --local  → regenerates sdk/, commits
       2. npm publish                         → publishes TypeScript to npm
-      3. twine upload                        → publishes Python to PyPI
+      3. pypa/gh-action-pypi-publish         → publishes Python to PyPI (Trusted Publishing, attestations)
 ```
 
 ## Key files
@@ -118,12 +118,16 @@ When it releases:
 
 npm and PyPI only show a new description, keywords or README once a new version is published.
 
-No Fern cloud auth needed: publishing is done directly with npm/twine.
+No Fern cloud auth needed: publishing is done directly with npm and `pypa/gh-action-pypi-publish`.
+
+PyPI uses Trusted Publishing: the `unlimited-messaging` project on pypi.org trusts `release.yml` of this repository (OIDC, `id-token: write`), so no token is involved and every file gets a PEP 740 provenance attestation. Renaming `release.yml` breaks PyPI publishing until the trusted publisher is updated on pypi.org.
+
+The Python package ships `unlimited_messaging/py.typed` (PEP 561). Fern does not emit it and deletes it on each generation, so `release.yml`, `_build-python.sh` and `make generate` recreate it, and `pyproject.toml` declares it as package data.
 
 Secrets required in GitHub Settings → Secrets:
 
 - `NPM_TOKEN`, granular access token with read+write on `@unlimited-messaging/sdk` and "bypass 2FA" enabled. **Expires periodically**, if CI publish fails with 403, regenerate it on npmjs.com → Account Settings → Access Tokens, then update the secret in GitHub Settings → Secrets.
-- `PYPI_TOKEN`, PyPI token with upload permission on `unlimited-messaging`
+- `PYPI_TOKEN`, no longer used by `release.yml` (PyPI Trusted Publishing); only the unused Fern `production` group in `fern/generators.yml` still names it
 
 ## Package READMEs
 

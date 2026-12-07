@@ -66,3 +66,9 @@ Changelog = "https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/relea
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["unlimited_messaging*"]
+
+# PEP 561: the package ships inline type hints (the "Typing :: Typed"
+# classifier). Fern recreates unlimited_messaging/ on each generation; the
+# release build and `make generate` put py.typed back.
+[tool.setuptools.package-data]
+unlimited_messaging = ["py.typed"]
