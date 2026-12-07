@@ -35,10 +35,17 @@
 
 <!-- um-header:end -->
 
-
 ## About this repository
 
 Official TypeScript and Python clients for the [Unlimited Messaging](https://unlimitedmessaging.app?utm_source=github&utm_medium=readme&utm_campaign=sdk) API, generated from [`openapi.yaml`](./openapi.yaml), plus the source of the [WordPress plugin](./sdk/wordpress). The [n8n community node](https://github.com/UnlimitedMessaging/n8n-nodes-unlimited-messaging) has its own repository. Prefer to work from an AI assistant? Use the hosted [MCP server](https://github.com/UnlimitedMessaging/unlimited-messaging-mcp) at `https://mcp.unlimitedmessaging.app`.
+
+Unlimited Messaging sends and receives from your own accounts, up to three channels in one `POST /message` request:
+
+- **WhatsApp**: your own number, linked by QR code like WhatsApp Web.
+- **Email**: your own mailbox, connected over IMAP/SMTP.
+- **SMS**: your own Android phone and its SIM card, through the [free open source app](https://github.com/UnlimitedMessaging/unlimited-messaging-android).
+
+The **Free plan** costs EUR 0, needs no credit card and has unlimited messages.
 
 [![npm version](https://img.shields.io/npm/v/@unlimited-messaging/sdk?style=flat-square&label=npm&color=cb0000)](https://www.npmjs.com/package/@unlimited-messaging/sdk)
 [![npm downloads](https://img.shields.io/npm/dm/@unlimited-messaging/sdk?style=flat-square&label=npm%20downloads&color=cb0000)](https://www.npmjs.com/package/@unlimited-messaging/sdk)
@@ -49,133 +56,125 @@ Official TypeScript and Python clients for the [Unlimited Messaging](https://unl
 [![License](https://img.shields.io/github/license/unlimitedmessaging/unlimited-messaging-sdk?style=flat-square)](https://github.com/unlimitedmessaging/unlimited-messaging-sdk/blob/main/LICENSE)
 [![Socket](https://socket.dev/api/badge/npm/package/@unlimited-messaging/sdk)](https://socket.dev/npm/package/@unlimited-messaging/sdk)
 
+## AI prompt
+
+Paste this into Claude Code, Cursor, Codex, Lovable or any coding assistant to get started:
+
+~~~text
+Add Unlimited Messaging (https://unlimitedmessaging.app) to this project so it can send and receive WhatsApp, email and SMS.
+
+What it is: one API that sends from my own accounts, my WhatsApp number (linked by QR code), my mailbox (IMAP/SMTP) and my Android phone (SMS through the free open source app). The Free plan has unlimited messages and needs no credit card.
+
+Pick the integration that fits this project:
+- SDK: TypeScript `npm install @unlimited-messaging/sdk`, Python `pip install unlimited-messaging`.
+- REST API: POST https://api.unlimitedmessaging.app/message with `Authorization: Bearer <UM_API_KEY>`, up to three channels (WHATSAPP, EMAIL, SMS) in one request.
+- MCP server: https://mcp.unlimitedmessaging.app (OAuth 2.1), to send and read messages straight from an AI assistant.
+- No code: the n8n node or the WordPress / WooCommerce plugin.
+
+Steps:
+1. I sign up at https://app.unlimitedmessaging.app and link at least one account (WhatsApp, mailbox or Android phone).
+2. I create an API key there; store it as a secret named UM_API_KEY, server side only.
+3. Write the code that sends a message, and a webhook receiver if I need incoming messages (webhooks are on the Max plan).
+
+Docs: https://docs.unlimitedmessaging.app
+Ask me which channels I need and for a test phone number or email address before sending anything.
+~~~
+
+## Features
+
+- **Multi-channel send in one request**: WhatsApp, email and SMS to one contact, each with its own status.
+- **Read messages and conversations** with filters (channel, account, direction, status, contact, dates, groups, media, text search).
+- **Accounts**: list linked accounts, link a WhatsApp number by QR code, connect a mailbox over IMAP/SMTP, update or unlink.
+- **WhatsApp groups**: list an account's groups and send to a group id.
+- **Webhooks** and **media upload** (Max plan).
+- **API keys**: create, list and revoke.
+
 ## Installation
 
-### TypeScript / Node.js package
-
 ```bash
-npm install @unlimited-messaging/sdk
-```
-
-### Python package
-
-```bash
-pip install unlimited-messaging
+npm install @unlimited-messaging/sdk   # TypeScript / Node.js
+pip install unlimited-messaging        # Python
 ```
 
 ## Quick start
+
+Sign up at [app.unlimitedmessaging.app](https://app.unlimitedmessaging.app?utm_source=github&utm_medium=readme&utm_campaign=sdk), link an account, and create an API key on the [API page](https://app.unlimitedmessaging.app/api?utm_source=github&utm_medium=readme&utm_campaign=sdk). Every request sends it as `Authorization: Bearer <key>`; the SDKs take it as `token`.
 
 ### TypeScript
 
 ```typescript
 import { UnlimitedMessagingApiClient } from "@unlimited-messaging/sdk";
 
-const client = new UnlimitedMessagingApiClient({
-  token: process.env.API_TOKEN,
+const client = new UnlimitedMessagingApiClient({ token: process.env.UM_API_KEY! });
+
+// One channel: WhatsApp to a phone number
+await client.messages.messageSend({ recipient: "+33612345678", text: "Hello!" });
+
+// Several channels in one request
+const result = await client.messages.messageSend({
+  to: { phone: "+33612345678", email: "jane@example.com" },
+  text: "Your order has shipped.",
+  channels: [{ channel: "WHATSAPP" }, { channel: "SMS" }, { channel: "EMAIL", subject: "Order shipped" }],
 });
 
-// Send a message
-const message = await client.message.send({
-  recipient: "+33612345678",
-  text: "Hello!",
-});
-
-console.log(message.id, message.status);
-
-// List messages
-const result = await client.message.findAll({
-  page: 1,
-  limit: 20,
-});
-
-console.log(`${result.total} messages`);
-
-// List linked SIMs
-const sims = await client.sim.getLinkedSims();
+// Linked accounts and recent messages
+const accounts = await client.accounts.accountListAccounts();
+const page = await client.messages.messageFindAll({ limit: 20 });
 ```
 
 ### Python
 
 ```python
 import os
-from unlimited_messaging import UnlimitedMessagingApi
+from unlimited_messaging import MessageSendRequestChannelsItem, MessageSendRequestTo, UnlimitedMessagingApi
 
-client = UnlimitedMessagingApi(
-    token=os.environ["API_TOKEN"],
+client = UnlimitedMessagingApi(token=os.environ["UM_API_KEY"])
+
+# One channel: WhatsApp to a phone number
+client.messages.message_send(recipient="+33612345678", text="Hello!")
+
+# Several channels in one request
+result = client.messages.message_send(
+    to=MessageSendRequestTo(phone="+33612345678", email="jane@example.com"),
+    text="Your order has shipped.",
+    channels=[
+        MessageSendRequestChannelsItem(channel="WHATSAPP"),
+        MessageSendRequestChannelsItem(channel="SMS"),
+        MessageSendRequestChannelsItem(channel="EMAIL", subject="Order shipped"),
+    ],
 )
 
-# Send a message
-message = client.message.send(
-    recipient="+33612345678",
-    text="Hello!",
-)
-
-print(message.id, message.status)
-
-# List messages
-result = client.message.find_all(page=1, limit=20)
-print(f"{result.total} messages")
-
-# List linked SIMs
-sims = client.sim.get_linked_sims()
+# Linked accounts and recent messages
+accounts = client.accounts.account_list_accounts()
+page = client.messages.message_find_all(limit=20)
 ```
 
-## Authentication
+An async Python client is available as `AsyncUnlimitedMessagingApi`.
 
-All endpoints require a Bearer token. Pass it as the `token` option when initialising the client. You can generate a token from your [dashboard](https://app.unlimitedmessaging.app/api?utm_source=github&utm_medium=readme&utm_campaign=sdk).
+## SDK reference
 
-## API reference
+The package READMEs hold the full guide and every method:
 
-The full API spec is in [`openapi.yaml`](./openapi.yaml). More examples are available in [`examples/`](./examples/).
+- TypeScript: [`sdk/typescript/README.md`](./sdk/typescript/README.md)
+- Python: [`sdk/python/README.md`](./sdk/python/README.md)
 
-### Messages
+| Resource | TypeScript | Python |
+| --- | --- | --- |
+| Messages | `client.messages.messageSend`, `messageFindAll`, `messageFindConversations`, `messageFindOne`, `messageGetStatusHistory` | `client.messages.message_send`, `message_find_all`, `message_find_conversations`, `message_find_one`, `message_get_status_history` |
+| Accounts | `client.accounts.accountListAccounts`, `accountLinkAccount`, `accountGetChallenge`, `accountConnectEmail`, `accountListGroups`, ... | `client.accounts.account_list_accounts`, `account_link_account`, `account_get_challenge`, `account_connect_email`, `account_list_groups`, ... |
+| Webhooks | `client.webhooks.webhookEndpointCreate`, ... | `client.webhooks.webhook_endpoint_create`, ... |
+| Media | `client.media.upload` | `client.media.upload` |
+| API keys | `client.apiKeys.apiKeyCreate`, `apiKeyList`, `apiKeyRevoke` | `client.api_keys.api_key_create`, `api_key_list`, `api_key_revoke` |
 
-| Method                                 | Description                               |
-| -------------------------------------- | ----------------------------------------- |
-| `message.send` / `message.send`        | Send a WhatsApp message                   |
-| `message.findAll` / `message.find_all` | List messages with pagination and filters |
-| `message.findOne` / `message.find_one` | Get a single message by ID                |
+The old `/sim` routes (`siMsDeprecated` / `si_ms_deprecated`) and the `simId` field are deprecated and removed on 2026-12-16: use accounts and `accountId`. More examples are in [`examples/`](./examples/).
 
-#### Send options
+## Plans
 
-| Field       | Type   | Required | Description                      |
-| ----------- | ------ | -------- | -------------------------------- |
-| `recipient` | string | yes      | Phone number (E.164 format)      |
-| `text`      | string | yes      | Message content (max 1600 chars) |
-| `simId`     | string | no       | Force a specific SIM             |
-
-#### List filters
-
-| Field    | Type   | Description                                                              |
-| -------- | ------ | ------------------------------------------------------------------------ |
-| `page`   | number | Page number (default: 1)                                                 |
-| `limit`  | number | Results per page, max 100 (default: 20)                                  |
-| `status` | string | Filter by status: `PENDING` `SENDING` `SENT` `DELIVERED` `READ` `FAILED` |
-| `simId`  | string | Filter by SIM                                                            |
-| `search` | string | Search in content                                                        |
-
-### SIMs
-
-| Method                                      | Description                 |
-| ------------------------------------------- | --------------------------- |
-| `sim.getLinkedSims` / `sim.get_linked_sims` | Get the list of linked SIMs |
-
-## Async support (Python)
-
-```python
-import asyncio
-from unlimited_messaging import AsyncUnlimitedMessagingApi
-
-client = AsyncUnlimitedMessagingApi(token="...")
-
-async def main():
-    message = await client.message.send(
-        recipient="+33612345678",
-        text="Hello async!",
-    )
-
-asyncio.run(main())
-```
+| Plan | Price | Includes |
+| --- | --- | --- |
+| Free | EUR 0, no credit card | Unlimited messages, email, SMS and multi-channel sending. Messages end with a "Sent with UnlimitedMessaging.app" line. |
+| Medium | EUR 13 / month | Everything in Free, with no added line. |
+| Max | EUR 19 / month | Everything in Medium, plus webhooks, media and attachments, voice transcription. |
 
 ## Local development
 
@@ -189,8 +188,8 @@ make generate
 make install
 
 # Run examples
-API_TOKEN=your_token python3 examples/python/src/send_message.py
-API_TOKEN=your_token npx tsx examples/typescript/src/send-message.ts
+UM_API_KEY=your_api_key python3 examples/python/src/send_message.py
+UM_API_KEY=your_api_key npx tsx examples/typescript/src/send-message.ts
 ```
 
 ## Links
@@ -201,6 +200,7 @@ API_TOKEN=your_token npx tsx examples/typescript/src/send-message.ts
 - API: [api.unlimitedmessaging.app](https://api.unlimitedmessaging.app)
 - npm: [@unlimited-messaging/sdk](https://www.npmjs.com/package/@unlimited-messaging/sdk)
 - PyPI: [unlimited-messaging](https://pypi.org/project/unlimited-messaging/)
-- MCP server: [https://mcp.unlimitedmessaging.app](https://github.com/UnlimitedMessaging/unlimited-messaging-mcp)
+- MCP server: [https://mcp.unlimitedmessaging.app](https://github.com/UnlimitedMessaging/unlimited-messaging-mcp) (Streamable HTTP, OAuth 2.1; Claude, ChatGPT, Cursor, VS Code)
 - n8n node: [n8n-nodes-unlimited-messaging](https://github.com/UnlimitedMessaging/n8n-nodes-unlimited-messaging) (own repository, [npm](https://www.npmjs.com/package/n8n-nodes-unlimited-messaging))
-- WordPress plugin: [sdk/wordpress](./sdk/wordpress) (wordpress.org listing pending review)
+- WordPress plugin: [wordpress.org/plugins/unlimitedmessaging-app](https://wordpress.org/plugins/unlimitedmessaging-app/) (source in [sdk/wordpress](./sdk/wordpress))
+- Android app (SMS): [unlimited-messaging-android](https://github.com/UnlimitedMessaging/unlimited-messaging-android)
