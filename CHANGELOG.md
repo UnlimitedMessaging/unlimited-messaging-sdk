@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.2] - 2026-12-07
+
+* Updated media upload flow to use `attachments` in `POST /message` instead of `mediaUrl`.
+* Added support for sending messages via SMS in addition to WhatsApp and email.
+
 ## [0.2.1] - 2026-12-07
 
 **Breaking: short method names.** Every SDK method now has a short name, the same in TypeScript and Python (snake_case in Python): `client.messages.send(...)` instead of `client.messages.messageSend(...)`, `client.accounts.list()` instead of `client.accounts.accountListAccounts()`. The API itself, the parameters and the responses do not change: only the method and type names in the SDKs do.
