@@ -27,7 +27,7 @@ jobs:
       packages: ${{ steps.summary.outputs.packages }}
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           # Full history and tags: the release notes diff the spec against the
           # last release, not against the previous commit.
