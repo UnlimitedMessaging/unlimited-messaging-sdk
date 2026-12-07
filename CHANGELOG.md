@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.3] - 2026-12-07
+
+SDK update.
+
 ## [0.2.2] - 2026-12-07
 
 * Updated media upload flow to use `attachments` in `POST /message` instead of `mediaUrl`.
