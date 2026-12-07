@@ -134,7 +134,7 @@ jobs:
               "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$GEMINI_API_KEY" \
               -H "Content-Type: application/json" \
               --data "$(jq -n --arg diff "$OPENAPI_DIFF" '{
-                contents: [{parts: [{text: ("You write release notes for a WhatsApp messaging SDK. Analyze this OpenAPI spec diff and write ONLY what actually changed: new endpoints, removed endpoints, changed parameters, new or removed response fields, renamed methods. If nothing changed in a category, do not mention it. Output only markdown bullet points, no intro sentence, no \"nothing changed\" statements.\n\nDiff:\n" + $diff)}]}],
+                contents: [{parts: [{text: ("You write release notes for a messaging SDK (WhatsApp, email and SMS). Analyze this OpenAPI spec diff and write ONLY what actually changed: new endpoints, removed endpoints, changed parameters, new or removed response fields, renamed methods. If nothing changed in a category, do not mention it. Output only markdown bullet points, no intro sentence, no \"nothing changed\" statements.\n\nDiff:\n" + $diff)}]}],
                 generationConfig: {}
               }')" | jq -r '.candidates[0].content.parts[0].text' 2>/dev/null) || NOTES=""
           fi
