@@ -1,6 +1,12 @@
 # unlimited-messaging
 
-Official Python client for the [Unlimited Messaging](https://unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python) API — send and receive WhatsApp messages programmatically.
+Official Python client for the [Unlimited Messaging](https://unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python) API: send and receive **WhatsApp, email and SMS** from your own accounts, in one request.
+
+- **WhatsApp**: your own number, linked by QR code like WhatsApp Web.
+- **Email**: your own mailbox, connected over IMAP/SMTP (Gmail, Outlook, iCloud, any provider).
+- **SMS**: your own Android phone and its SIM card, through the [free open source app](https://github.com/UnlimitedMessaging/unlimited-messaging-android).
+
+The **Free plan** costs EUR 0, needs no credit card and has unlimited messages.
 
 [![PyPI version](https://img.shields.io/pypi/v/unlimited-messaging?style=flat-square&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/unlimited-messaging?style=flat-square&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
@@ -10,10 +16,46 @@ Official Python client for the [Unlimited Messaging](https://unlimitedmessaging.
 [![CI](https://img.shields.io/github/actions/workflow/status/unlimitedmessaging/unlimited-messaging-sdk/release.yml?style=flat-square&label=CI)](https://github.com/unlimitedmessaging/unlimited-messaging-sdk/actions/workflows/release.yml)
 
 - **Website:** [unlimitedmessaging.app](https://unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
+- **Sign up / dashboard:** [app.unlimitedmessaging.app](https://app.unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
 - **Docs:** [docs.unlimitedmessaging.app](https://docs.unlimitedmessaging.app)
-- **API reference:** [api.unlimitedmessaging.app](https://api.unlimitedmessaging.app)
-- **GitHub:** [unlimitedmessaging/unlimited-messaging-sdk](https://github.com/unlimitedmessaging/unlimited-messaging-sdk)
-- **PyPI:** [unlimited-messaging](https://pypi.org/project/unlimited-messaging/)
+- **API:** [api.unlimitedmessaging.app](https://api.unlimitedmessaging.app)
+- **GitHub:** [UnlimitedMessaging/unlimited-messaging-sdk](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk)
+- **TypeScript SDK:** [@unlimited-messaging/sdk on npm](https://www.npmjs.com/package/@unlimited-messaging/sdk)
+
+## AI prompt
+
+Paste this into Claude Code, Cursor, Codex, Lovable or any coding assistant to get started:
+
+~~~text
+Add Unlimited Messaging (https://unlimitedmessaging.app) to this project so it can send and receive WhatsApp, email and SMS.
+
+What it is: one API that sends from my own accounts, my WhatsApp number (linked by QR code), my mailbox (IMAP/SMTP) and my Android phone (SMS through the free open source app). The Free plan has unlimited messages and needs no credit card.
+
+Pick the integration that fits this project:
+- SDK: TypeScript `npm install @unlimited-messaging/sdk`, Python `pip install unlimited-messaging`.
+- REST API: POST https://api.unlimitedmessaging.app/message with `Authorization: Bearer <UM_API_KEY>`, up to three channels (WHATSAPP, EMAIL, SMS) in one request.
+- MCP server: https://mcp.unlimitedmessaging.app (OAuth 2.1), to send and read messages straight from an AI assistant.
+- No code: the n8n node or the WordPress / WooCommerce plugin.
+
+Steps:
+1. I sign up at https://app.unlimitedmessaging.app and link at least one account (WhatsApp, mailbox or Android phone).
+2. I create an API key there; store it as a secret named UM_API_KEY, server side only.
+3. Write the code that sends a message, and a webhook receiver if I need incoming messages (webhooks are on the Max plan).
+
+Docs: https://docs.unlimitedmessaging.app
+Ask me which channels I need and for a test phone number or email address before sending anything.
+~~~
+
+## Features
+
+- **Multi-channel send in one request**: WhatsApp, email and SMS (up to three channels) to one contact, each with its own status.
+- **Read messages and conversations**: sent and received messages with filters (channel, account, direction, status, contact, dates, groups, media, text search), and conversation threads.
+- **Accounts**: list your linked accounts, link a WhatsApp number by QR code, connect a mailbox over IMAP/SMTP, update or unlink an account.
+- **WhatsApp groups**: list the groups an account belongs to and send to a group id.
+- **Webhooks** (Max plan): receive incoming messages, status updates, reactions and account events on your own URL.
+- **Media upload** (Max plan): upload a file and send it as an attachment.
+- **API keys**: create, list and revoke keys from code.
+- Sync and async clients, typed (Pydantic) responses, retries and timeouts built in.
 
 ## Installation
 
@@ -23,84 +65,228 @@ pip install unlimited-messaging
 
 ## Quick start
 
+1. Sign up at [app.unlimitedmessaging.app](https://app.unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python) and link at least one account: your WhatsApp number, your mailbox or your Android phone.
+2. Create an API key on the [API page](https://app.unlimitedmessaging.app/api?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python) of the dashboard and keep it server side, e.g. in `UM_API_KEY`.
+
 ```python
 import os
 from unlimited_messaging import UnlimitedMessagingApi
 
-client = UnlimitedMessagingApi(
-    token=os.environ["API_TOKEN"],
-)
+client = UnlimitedMessagingApi(token=os.environ["UM_API_KEY"])
 
-# Send a WhatsApp message
-message = client.message.send(
+# WhatsApp to a phone number (E.164)
+message = client.messages.message_send(
     recipient="+33612345678",
-    text="Hello!",
+    text="Hello from Unlimited Messaging!",
 )
 
-print(message.id, message.status)
+print(message.id, message.channel, message.status)
 ```
 
-## Authentication
-
-Get your API token from the [dashboard](https://app.unlimitedmessaging.app/api?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python) and pass it as the `token` argument.
-
-```python
-client = UnlimitedMessagingApi(token="your_api_token")
-```
+The client targets `https://api.unlimitedmessaging.app` by default; `base_url` points it somewhere else.
 
 ## Examples
 
-### Send a message
+### Send on several channels at once
+
+Set `to` and `channels`: one message is created per channel, all sharing the returned `dispatch_id`. A channel entry can override `text`, `html` and `subject`.
 
 ```python
-message = client.message.send(
+from unlimited_messaging import MessageSendRequestChannelsItem, MessageSendRequestTo
+
+result = client.messages.message_send(
+    to=MessageSendRequestTo(phone="+33612345678", email="jane@example.com"),
+    text="Your order #1042 has shipped.",
+    channels=[
+        MessageSendRequestChannelsItem(channel="WHATSAPP"),
+        MessageSendRequestChannelsItem(channel="SMS"),
+        MessageSendRequestChannelsItem(channel="EMAIL", subject="Your order has shipped"),
+    ],
+)
+
+print(result.dispatch_id)
+for m in result.messages:
+    print(m.channel, m.status)
+```
+
+### Send an email
+
+The channel follows from the recipient: an email address sends an email from your connected mailbox. An email needs a `subject`.
+
+```python
+client.messages.message_send(
+    recipient="jane@example.com",
+    subject="Your invoice",
+    html="<p>Hello Jane, your invoice is ready.</p>",
+    from_name="ACME Billing",
+)
+```
+
+### Send an SMS
+
+SMS goes out from your Android phone running the Unlimited Messaging app.
+
+```python
+client.messages.message_send(
+    to=MessageSendRequestTo(phone="+33612345678"),
+    text="Your code is 4821",
+    channels=[MessageSendRequestChannelsItem(channel="SMS")],
+)
+```
+
+### Choose the account
+
+Without `account_id`, your only active account on that channel is used. With several, pass the one to send from (per channel too, as `MessageSendRequestChannelsItem(account_id=...)`).
+
+```python
+client.messages.message_send(
     recipient="+33612345678",
-    text="Hello from the SDK!",
-    sim_id="optional-sim-id",  # force a specific SIM
+    text="Sent from my second number",
+    account_id="your-account-id",
 )
 ```
 
-### List messages
+### List your accounts
 
 ```python
-result = client.message.find_all(
-    page=1,
-    limit=20,
-    status="DELIVERED",   # PENDING | SENDING | SENT | DELIVERED | READ | FAILED
-    search="keyword",
+accounts = client.accounts.account_list_accounts()
+
+for account in accounts:
+    print(account.id, account.channel, account.status, account.phone or account.name)
+```
+
+### Link a WhatsApp number
+
+```python
+linked = client.accounts.account_link_account()
+
+# Poll about every second and render `data` as a QR code, to scan in
+# WhatsApp > Settings > Linked devices. It rotates about every 20 seconds.
+challenge = client.accounts.account_get_challenge(linked.account_id).challenge
+if challenge is not None and challenge.kind == "qr":
+    print(challenge.data)
+
+# Once scanned, the challenge becomes None and the account is ACTIVE.
+account = client.accounts.account_get_account(linked.account_id)
+print(account.status)
+```
+
+### Connect a mailbox
+
+```python
+from unlimited_messaging import AccountConnectEmailRequestImap, AccountConnectEmailRequestSmtp
+
+settings = client.accounts.account_email_autoconfig(email="me@example.com")
+
+mailbox = client.accounts.account_connect_email(
+    address="me@example.com",
+    password=os.environ["MAIL_APP_PASSWORD"],  # Gmail, iCloud and Yahoo need an app password
+    imap=AccountConnectEmailRequestImap(
+        host=settings.imap.host, port=settings.imap.port, security=settings.imap.security
+    ),
+    smtp=AccountConnectEmailRequestSmtp(
+        host=settings.smtp.host, port=settings.smtp.port, security=settings.smtp.security
+    ),
 )
 
-print(f"{result.total} messages")
-for msg in result.data:
-    print(msg.id, msg.status, msg.text)
+print(mailbox.id, mailbox.status)  # ACTIVE right away
 ```
 
-### Get a single message
+### Read messages and conversations
 
 ```python
-msg = client.message.find_one("message-id")
-print(msg.id, msg.status, msg.text)
+page = client.messages.message_find_all(channel="WHATSAPP", direction="IN", limit=20)
+
+print(f"{page.total} messages")
+for msg in page.data:
+    print(msg.channel, msg.interlocutor, msg.status, msg.content)
+
+# Conversations, most recent first
+conversations = client.messages.message_find_conversations(limit=20)
+for c in conversations.data:
+    print(c.conversation_id, c.contact_name or c.interlocutor, c.message_count)
+
+# One conversation, in order
+thread = client.messages.message_find_all(
+    conversation_id=conversations.data[0].conversation_id,
+    sort="asc",
+)
+
+# One message and its status history
+one = client.messages.message_find_one("message-id")
+history = client.messages.message_get_status_history("message-id")
 ```
 
-### List linked SIMs
+### WhatsApp groups
 
 ```python
-sims = client.sim.get_linked_sims()
+groups = client.accounts.account_list_groups("your-account-id")
 
-for sim in sims:
-    print(sim.id, sim.phone_number)
+client.messages.message_send(recipient=groups.data[0].id, text="Hello group!")
 ```
 
-## Async support
+### Webhooks (Max plan)
+
+```python
+endpoint = client.webhooks.webhook_endpoint_create(
+    url="https://example.com/webhooks/unlimited-messaging",
+    event_types=["message.received", "message.status"],
+)
+
+print(endpoint.secret)  # shown once, store it
+```
+
+### Upload media and send it (Max plan)
+
+```python
+from unlimited_messaging import MessageSendRequestAttachmentsItem
+
+with open("invoice.pdf", "rb") as f:
+    media = client.media.upload(file=("invoice.pdf", f, "application/pdf"))
+
+client.messages.message_send(
+    recipient="+33612345678",
+    text="Here is your invoice",
+    attachments=[MessageSendRequestAttachmentsItem(url=media.url, filename="invoice.pdf")],
+)
+```
+
+### API keys
+
+```python
+key = client.api_keys.api_key_create(name="production server")
+print(key.key)  # shown once, store it
+
+keys = client.api_keys.api_key_list()
+client.api_keys.api_key_revoke(key.id)
+```
+
+### Errors, timeouts and retries
+
+```python
+from unlimited_messaging.core.api_error import ApiError
+
+try:
+    client.messages.message_send(
+        recipient="+33612345678",
+        text="Hello",
+        request_options={"timeout_in_seconds": 30, "max_retries": 2},
+    )
+except ApiError as err:
+    print(err.status_code, err.body)
+```
+
+### Async
 
 ```python
 import asyncio
+import os
 from unlimited_messaging import AsyncUnlimitedMessagingApi
 
-client = AsyncUnlimitedMessagingApi(token="your_api_token")
+client = AsyncUnlimitedMessagingApi(token=os.environ["UM_API_KEY"])
 
 async def main():
-    message = await client.message.send(
+    message = await client.messages.message_send(
         recipient="+33612345678",
         text="Hello async!",
     )
@@ -111,12 +297,31 @@ asyncio.run(main())
 
 ## API reference
 
-| Method                | Description                               |
-| --------------------- | ----------------------------------------- |
-| `message.send`        | Send a WhatsApp message                   |
-| `message.find_all`    | List messages with pagination and filters |
-| `message.find_one`    | Get a single message by ID                |
-| `sim.get_linked_sims` | List linked SIMs                          |
+| Resource | Methods |
+| --- | --- |
+| `client.messages` | `message_send`, `message_find_all`, `message_find_conversations`, `message_find_one`, `message_get_status_history` |
+| `client.accounts` | `account_list_accounts`, `account_get_account`, `account_link_account`, `account_get_challenge`, `account_email_autoconfig`, `account_test_email`, `account_connect_email`, `account_reconnect_email`, `account_update_account`, `account_unlink_account`, `account_list_groups`, `account_get_group`, `account_request_history` |
+| `client.webhooks` | `webhook_endpoint_create`, `webhook_endpoint_list`, `webhook_endpoint_find_one`, `webhook_endpoint_update`, `webhook_endpoint_delete` |
+| `client.media` | `upload` |
+| `client.api_keys` | `api_key_create`, `api_key_list`, `api_key_revoke` |
 
-Official documentation: [docs.unlimitedmessaging.app](https://docs.unlimitedmessaging.app)
-Full OpenAPI spec: [openapi.yaml](https://github.com/unlimitedmessaging/unlimited-messaging-sdk/blob/main/openapi.yaml)
+Deprecated, removed on 2026-12-16: `client.si_ms_deprecated` (the old `/sim` routes, use `client.accounts`), `account_get_qr_code` (use `account_get_challenge`) and the `sim_id` argument (use `account_id`, or `messaging_account_id` when listing messages).
+
+Every parameter and response field is typed and documented in the package. Full spec: [openapi.yaml](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/openapi.yaml).
+
+## Plans
+
+| Plan | Price | Includes |
+| --- | --- | --- |
+| Free | EUR 0, no credit card | Unlimited messages, email, SMS and multi-channel sending. Messages end with a "Sent with UnlimitedMessaging.app" line. |
+| Medium | EUR 13 / month | Everything in Free, with no added line. |
+| Max | EUR 19 / month | Everything in Medium, plus webhooks, media and attachments, voice transcription. |
+
+See [pricing](https://unlimitedmessaging.app/pricing?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python).
+
+## Other ways to use Unlimited Messaging
+
+- [MCP server](https://mcp.unlimitedmessaging.app) (Streamable HTTP, OAuth 2.1): send and read messages from Claude, ChatGPT, Cursor or VS Code.
+- [n8n node](https://github.com/UnlimitedMessaging/n8n-nodes-unlimited-messaging): WhatsApp, email and SMS in n8n workflows, no code.
+- [WordPress / WooCommerce plugin](https://wordpress.org/plugins/unlimitedmessaging-app/): order notifications and form alerts.
+- [Android app](https://github.com/UnlimitedMessaging/unlimited-messaging-android): send and receive SMS from your own phone.
