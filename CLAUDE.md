@@ -127,7 +127,6 @@ The Python package ships `unlimited_messaging/py.typed` (PEP 561). Fern does not
 Secrets required in GitHub Settings → Secrets:
 
 - `NPM_TOKEN`, granular access token with read+write on `@unlimited-messaging/sdk` and "bypass 2FA" enabled. **Expires periodically**, if CI publish fails with 403, regenerate it on npmjs.com → Account Settings → Access Tokens, then update the secret in GitHub Settings → Secrets.
-- `PYPI_TOKEN`, no longer used by `release.yml` (PyPI Trusted Publishing); only the unused Fern `production` group in `fern/generators.yml` still names it
 
 ## Package READMEs
 
