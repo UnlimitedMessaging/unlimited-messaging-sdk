@@ -1,9 +1,9 @@
-# Unlimited Messaging SDK — Claude Context
+# Unlimited Messaging SDK - Claude Context
 
 ## What this repo is
 
 Public SDK repository for the [Unlimited Messaging](https://unlimitedmessaging.app) API.
-It exposes a TypeScript (npm) and a Python (pip) client generated automatically from the OpenAPI spec.
+It exposes a TypeScript (npm) and a Python (pip) client generated automatically from the OpenAPI spec, for sending and receiving WhatsApp, email and SMS from the user's own accounts.
 
 The private NestJS API lives in a separate private repo. This repo only holds:
 - the OpenAPI spec (source of truth pushed here via PR from the private repo)
@@ -29,14 +29,14 @@ Private API repo (NestJS)
 | File                              | Role                                                                                                          |
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `openapi.yaml`                    | OpenAPI 3.0 spec, auto-synced from the private API                                                            |
-| `fern/generators.yml`             | Fern config: `sdk` group (local output to sdk/) and `production` group (unused — publishing is done directly) |
+| `fern/generators.yml`             | Fern config: `sdk` group (local output to sdk/) and `production` group (unused, publishing is done directly) |
 | `fern/fern.config.json`           | Fern org + CLI version                                                                                        |
-| `sdk/typescript/src/`             | Generated TypeScript SDK source (compiled JS + .d.ts) — deleted/recreated by Fern                             |
-| `sdk/typescript/package.json`     | npm package config — survives Fern regen (outside `src/`)                                                     |
-| `sdk/typescript/README.md`        | npm package README — survives Fern regen (outside `src/`)                                                     |
-| `sdk/python/unlimited_messaging/` | Generated Python SDK source — deleted/recreated by Fern                                                       |
-| `sdk/python/pyproject.toml`       | Python package config — survives Fern regen (outside `unlimited_messaging/`)                                  |
-| `sdk/python/README.md`            | PyPI package README — survives Fern regen (outside `unlimited_messaging/`)                                    |
+| `sdk/typescript/src/`             | Generated TypeScript SDK source (compiled JS + .d.ts), deleted/recreated by Fern                             |
+| `sdk/typescript/package.json`     | npm package config, survives Fern regen (outside `src/`)                                                     |
+| `sdk/typescript/README.md`        | npm package README, survives Fern regen (outside `src/`)                                                     |
+| `sdk/python/unlimited_messaging/` | Generated Python SDK source, deleted/recreated by Fern                                                       |
+| `sdk/python/pyproject.toml`       | Python package config, survives Fern regen (outside `unlimited_messaging/`)                                  |
+| `sdk/python/README.md`            | PyPI package README, survives Fern regen (outside `unlimited_messaging/`)                                    |
 | `examples/typescript/`            | TypeScript usage examples (tsx runner)                                                                        |
 | `examples/python/`                | Python usage examples                                                                                         |
 | `Makefile`                        | Local dev commands: `make generate`, `make install`                                                           |
@@ -46,14 +46,14 @@ Private API repo (NestJS)
 
 - Site: https://unlimitedmessaging.app
 - API base URL: https://api.unlimitedmessaging.app
-- Auth: Bearer token (JWT) — no need to pass base_url, it defaults to the production API
+- Auth: Bearer token (an API key from the dashboard), passed as `token`; no need to pass a base URL, it defaults to the production API
 
 ## SDK packages
 
 | Language   | Package                          | Import                                                  |
 | ---------- | -------------------------------- | ------------------------------------------------------- |
 | TypeScript | `@unlimited-messaging/sdk` (npm) | `UnlimitedMessagingApiClient`                           |
-| Python     | `unlimited-messaging` (PyPI)     | `from unlimited_messaging import UnlimitedMessagingApi` |
+| Python     | `unlimited-messaging` (PyPI)     | `from unlimited_messaging import UnlimitedMessagingApi` (async: `AsyncUnlimitedMessagingApi`) |
 
 ## Local development
 
@@ -72,8 +72,8 @@ make install
 # And: cd examples/typescript && npm install
 
 # 3. Run examples
-API_TOKEN=your_token python3 examples/python/src/send_message.py
-API_TOKEN=your_token npx tsx examples/typescript/src/send-message.ts
+UM_API_KEY=your_api_key python3 examples/python/src/send_message.py
+UM_API_KEY=your_api_key npx tsx examples/typescript/src/send-message.ts
 ```
 
 ## Fern generator versions
@@ -88,24 +88,23 @@ To include major versions: `fern generator upgrade --include-major`
 
 ## CI workflow
 
-Triggered on every push to `main`. Publishing is **version-driven** — CI compares the version in each package file against the currently published version on npm/PyPI and publishes only if they differ. Nothing is auto-bumped.
+`release.yml` runs on every push to `main` (and on a manual run). It releases when `openapi.yaml` changed, when a hand-written file under `sdk/` changed (outside `sdk/wordpress/`, e.g. a package README, `package.json` or `pyproject.toml`), or on a manual run. A change only to the root `README.md`, `examples/`, `CLAUDE.md` or `.github/` does not release.
 
-For each of the three packages:
+When it releases:
 
-- If `local version != published version` → build and publish
-- If `local version == published version` → skip
+1. If `openapi.yaml` changed (or manual run): `fern generate --group sdk --local --force` regenerates `sdk/typescript/src/` and `sdk/python/unlimited_messaging/`
+2. `_version.sh` computes the next version, max(local manifests, published registries) with the patch bumped, and writes it into both manifests: versions are bumped automatically, never by hand
+3. Publishes `@unlimited-messaging/sdk` to npm and `unlimited-messaging` to PyPI
+4. Commits `sdk/` and the version with `[skip ci]`, creates the GitHub release, updates `CHANGELOG.md`
 
-Additionally, if `openapi.yaml` changed:
+npm and PyPI only show a new description, keywords or README once a new version is published.
 
-1. Runs `fern generate --group sdk --local` — regenerates `sdk/typescript/src/` and `sdk/python/unlimited_messaging/`
-2. Commits `sdk/` with `[skip ci]` to avoid loops
-
-No Fern cloud auth needed — publishing is done directly with npm/twine.
+No Fern cloud auth needed: publishing is done directly with npm/twine.
 
 Secrets required in GitHub Settings → Secrets:
 
-- `NPM_TOKEN` — granular access token with read+write on `@unlimited-messaging/sdk` and "bypass 2FA" enabled. **Expires periodically** — if CI publish fails with 403, regenerate it on npmjs.com → Account Settings → Access Tokens, then update the secret in GitHub Settings → Secrets.
-- `PYPI_TOKEN` — PyPI token with upload permission on `unlimited-messaging`
+- `NPM_TOKEN`, granular access token with read+write on `@unlimited-messaging/sdk` and "bypass 2FA" enabled. **Expires periodically**, if CI publish fails with 403, regenerate it on npmjs.com → Account Settings → Access Tokens, then update the secret in GitHub Settings → Secrets.
+- `PYPI_TOKEN`, PyPI token with upload permission on `unlimited-messaging`
 
 ## Package READMEs
 
@@ -114,11 +113,11 @@ Each package has its own README displayed on npm and PyPI:
 - `sdk/typescript/README.md` → shown on [npmjs.com/@unlimited-messaging/sdk](https://www.npmjs.com/package/@unlimited-messaging/sdk)
 - `sdk/python/README.md` → shown on [pypi.org/project/unlimited-messaging](https://pypi.org/project/unlimited-messaging/)
 
-**Always keep these files up to date** when adding new endpoints, changing method names, or updating examples. These are the public-facing docs for SDK users — the root `README.md` is for the GitHub repo only.
+**Always keep these files up to date** when adding new endpoints, changing method names, or updating examples. These are the public-facing docs for SDK users, the root `README.md` is for the GitHub repo only.
 
 ## SDK versioning
 
-Publishing is version-driven — bump the version manually to trigger a release. Use `/publish` for the full workflow guide.
+Both packages share one version, computed and written by `.github/workflows/_version.sh` at release time. See `.github/workflows/README.md` and `/publish`.
 
 | Package    | File                          | Field                       |
 | ---------- | ----------------------------- | --------------------------- |

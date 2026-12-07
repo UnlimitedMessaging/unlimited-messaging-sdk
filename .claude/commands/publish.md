@@ -1,41 +1,22 @@
 # Publish a new SDK version
 
-All three packages follow the **same logic**:
+Both packages (`@unlimited-messaging/sdk` on npm, `unlimited-messaging` on PyPI) share **one version** and are released together by `.github/workflows/release.yml` on push to `main`.
 
-1. If `openapi.yaml` changed → CI auto-bumps the patch version and publishes all 3
-2. If local version ≠ remote → CI publishes (manual release for any or all packages)
-3. If local version == remote and openapi didn't change → skipped
+## What triggers a release
 
----
+- `openapi.yaml` changed (Fern regenerates the SDKs first)
+- a hand-written file under `sdk/` changed, outside `sdk/wordpress/` (package READMEs, `package.json`, `pyproject.toml`)
+- a manual run (**Actions > Release SDKs > Run workflow**)
 
-## To publish a new version manually
+A change only to the root `README.md`, `examples/`, `CLAUDE.md` or `.github/` does not release. The WordPress plugin has its own release (`wordpress.yml`), and the n8n node is released from its own repository, n8n-nodes-unlimited-messaging.
 
-Edit the version in the relevant file, then push to `main`. CI handles the rest.
+## How the version is chosen
 
-| Package | File to edit | Field |
-|---|---|---|
-| TypeScript SDK (`@unlimited-messaging/sdk`) | `sdk/typescript/package.json` | `"version"` |
-| Python SDK (`unlimited-messaging`) | `sdk/python/pyproject.toml` | `version` under `[project]` |
+`_version.sh` takes the highest of the local manifests and the published registries, bumps the patch, and writes it into both manifests (`sdk/typescript/package.json`, `sdk/python/pyproject.toml`). Never bump the patch by hand.
 
-Use [semver](https://semver.org): `MAJOR.MINOR.PATCH`
+For a minor or major release, set the new base in both manifests (e.g. `0.2.0`): the release then publishes `0.2.1`, since the patch is always bumped on top of the highest version.
 
-- **patch** (0.1.2 → 0.1.3): bug fix, no API change
-- **minor** (0.1.x → 0.2.0): new endpoint or feature, backwards-compatible
-- **major** (0.x.x → 1.0.0): breaking change
-
-You can bump one or both in the same commit. The n8n node is released from its own repository, n8n-nodes-unlimited-messaging.
-
----
-
-## What CI does on push to `main`
-
-For each of the 2 packages independently:
-
-- If `openapi.yaml` changed → auto-bump to `max(local_patch, remote_patch) + 1` and publish. The `max` prevents conflicts when two CI runs fire simultaneously (e.g. two openapi PRs merged back-to-back — the second run reads the patch already published by the first and increments past it).
-- If local version ≠ remote (manual bump) → publish as-is.
-- If local version == remote and openapi unchanged → skip.
-
----
+npm and PyPI only show a new description, keywords or README once a new version is published.
 
 ## Checking current versions
 

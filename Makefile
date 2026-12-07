@@ -3,7 +3,6 @@
 # Regenerate SDKs from openapi.yaml (requires Docker)
 generate:
 	echo "Yes" | fern generate --group sdk --local
-	cp scripts/typescript-package.json sdk/typescript/package.json
 
 # Install all SDKs locally for testing
 install: install-py install-ts
