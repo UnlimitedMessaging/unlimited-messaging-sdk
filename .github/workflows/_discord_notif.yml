@@ -16,6 +16,10 @@ on:
         type: string
         default: ''
 
+# Least privilege by default: a job that needs more asks for it.
+permissions:
+  contents: read
+
 jobs:
   send-notification:
     runs-on: ubuntu-latest

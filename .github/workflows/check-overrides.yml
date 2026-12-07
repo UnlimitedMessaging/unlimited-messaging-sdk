@@ -10,11 +10,15 @@ on:
       - fern/**
       - scripts/check-overrides.py
 
+# Least privilege by default: a job that needs more asks for it.
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: |
-          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml==6.0.4
           python3 scripts/check-overrides.py

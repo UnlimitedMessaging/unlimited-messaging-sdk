@@ -18,7 +18,7 @@ touch unlimited_messaging/py.typed
 
 VERSION=$(python3 -c "import re; print(re.search(r'version = \"(.+?)\"', open('pyproject.toml').read()).group(1))")
 
-pip install build --quiet
+pip install --quiet build==1.6.1
 
 echo "Building unlimited-messaging@$VERSION..."
 # Stale artifacts from an earlier version would otherwise be uploaded too.

@@ -33,23 +33,27 @@ concurrency:
   group: wordpress-${{ github.ref }}
   cancel-in-progress: false
 
+# Least privilege by default: a job that needs more asks for it.
+permissions:
+  contents: read
+
 jobs:
   check:
     name: Contract and Plugin Check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Contract with openapi.yaml
         run: |
-          pip install --quiet pyyaml
+          pip install --quiet pyyaml==6.0.4
           python3 sdk/wordpress/bin/check-contract.py openapi.yaml
 
       - name: PHP syntax
         run: find sdk/wordpress/unlimitedmessaging-app -name '*.php' -print0 | xargs -0 -n1 php -l
 
       - name: Plugin Check (wordpress.org)
-        uses: wordpress/plugin-check-action@v1
+        uses: wordpress/plugin-check-action@10857da14b6c2246d15402b3e69f777edcf8c12e # v1.1.9
         with:
           build-dir: sdk/wordpress/unlimitedmessaging-app
           slug: unlimitedmessaging-app
@@ -60,7 +64,7 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Decide
         id: decide
@@ -90,7 +94,7 @@ jobs:
 
       - name: Deploy
         if: steps.decide.outputs.deploy == 'true'
-        uses: 10up/action-wordpress-plugin-deploy@stable
+        uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # 2.3.0
         env:
           SVN_USERNAME: ${{ secrets.WPORG_SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WPORG_SVN_PASSWORD }}
