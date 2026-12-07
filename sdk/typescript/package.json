@@ -1,6 +1,6 @@
 {
   "name": "@unlimited-messaging/sdk",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "TypeScript / Node.js SDK for the Unlimited Messaging API: send and receive WhatsApp, email and SMS from your own number, mailbox and Android phone, in one request. Free plan with unlimited messages.",
   "main": "src/index.js",
   "types": "src/index.d.ts",
