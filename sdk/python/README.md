@@ -41,6 +41,7 @@ Steps:
 1. I sign up at https://app.unlimitedmessaging.app and link at least one account (WhatsApp, mailbox or Android phone).
 2. I create an API key there; store it as a secret named UM_API_KEY, server side only.
 3. Write the code that sends a message, and a webhook receiver if I need incoming messages (webhooks are on the Max plan).
+4. On every API call, send the headers `X-UM-Agent: <your agent name, e.g. claude-code, codex, cursor>` and `X-UM-Language: <this project's language, e.g. typescript, python>`.
 
 Docs: https://docs.unlimitedmessaging.app
 Ask me which channels I need and for a test phone number or email address before sending anything.
@@ -75,7 +76,7 @@ from unlimited_messaging import UnlimitedMessagingApi
 client = UnlimitedMessagingApi(token=os.environ["UM_API_KEY"])
 
 # WhatsApp to a phone number (E.164)
-message = client.messages.message_send(
+message = client.messages.send(
     recipient="+33612345678",
     text="Hello from Unlimited Messaging!",
 )
@@ -92,15 +93,15 @@ The client targets `https://api.unlimitedmessaging.app` by default; `base_url` p
 Set `to` and `channels`: one message is created per channel, all sharing the returned `dispatch_id`. A channel entry can override `text`, `html` and `subject`.
 
 ```python
-from unlimited_messaging import MessageSendRequestChannelsItem, MessageSendRequestTo
+from unlimited_messaging import SendMessagesRequestChannelsItem, SendMessagesRequestTo
 
-result = client.messages.message_send(
-    to=MessageSendRequestTo(phone="+33612345678", email="jane@example.com"),
+result = client.messages.send(
+    to=SendMessagesRequestTo(phone="+33612345678", email="jane@example.com"),
     text="Your order #1042 has shipped.",
     channels=[
-        MessageSendRequestChannelsItem(channel="WHATSAPP"),
-        MessageSendRequestChannelsItem(channel="SMS"),
-        MessageSendRequestChannelsItem(channel="EMAIL", subject="Your order has shipped"),
+        SendMessagesRequestChannelsItem(channel="WHATSAPP"),
+        SendMessagesRequestChannelsItem(channel="SMS"),
+        SendMessagesRequestChannelsItem(channel="EMAIL", subject="Your order has shipped"),
     ],
 )
 
@@ -114,7 +115,7 @@ for m in result.messages:
 The channel follows from the recipient: an email address sends an email from your connected mailbox. An email needs a `subject`.
 
 ```python
-client.messages.message_send(
+client.messages.send(
     recipient="jane@example.com",
     subject="Your invoice",
     html="<p>Hello Jane, your invoice is ready.</p>",
@@ -127,19 +128,19 @@ client.messages.message_send(
 SMS goes out from your Android phone running the Unlimited Messaging app.
 
 ```python
-client.messages.message_send(
-    to=MessageSendRequestTo(phone="+33612345678"),
+client.messages.send(
+    to=SendMessagesRequestTo(phone="+33612345678"),
     text="Your code is 4821",
-    channels=[MessageSendRequestChannelsItem(channel="SMS")],
+    channels=[SendMessagesRequestChannelsItem(channel="SMS")],
 )
 ```
 
 ### Choose the account
 
-Without `account_id`, your only active account on that channel is used. With several, pass the one to send from (per channel too, as `MessageSendRequestChannelsItem(account_id=...)`).
+Without `account_id`, your only active account on that channel is used. With several, pass the one to send from (per channel too, as `SendMessagesRequestChannelsItem(account_id=...)`).
 
 ```python
-client.messages.message_send(
+client.messages.send(
     recipient="+33612345678",
     text="Sent from my second number",
     account_id="your-account-id",
@@ -149,7 +150,7 @@ client.messages.message_send(
 ### List your accounts
 
 ```python
-accounts = client.accounts.account_list_accounts()
+accounts = client.accounts.list()
 
 for account in accounts:
     print(account.id, account.channel, account.status, account.phone or account.name)
@@ -158,33 +159,33 @@ for account in accounts:
 ### Link a WhatsApp number
 
 ```python
-linked = client.accounts.account_link_account()
+linked = client.accounts.link()
 
 # Poll about every second and render `data` as a QR code, to scan in
 # WhatsApp > Settings > Linked devices. It rotates about every 20 seconds.
-challenge = client.accounts.account_get_challenge(linked.account_id).challenge
+challenge = client.accounts.get_challenge(linked.account_id).challenge
 if challenge is not None and challenge.kind == "qr":
     print(challenge.data)
 
 # Once scanned, the challenge becomes None and the account is ACTIVE.
-account = client.accounts.account_get_account(linked.account_id)
+account = client.accounts.get(linked.account_id)
 print(account.status)
 ```
 
 ### Connect a mailbox
 
 ```python
-from unlimited_messaging import AccountConnectEmailRequestImap, AccountConnectEmailRequestSmtp
+from unlimited_messaging import ConnectEmailAccountsRequestImap, ConnectEmailAccountsRequestSmtp
 
-settings = client.accounts.account_email_autoconfig(email="me@example.com")
+settings = client.accounts.email_autoconfig(email="me@example.com")
 
-mailbox = client.accounts.account_connect_email(
+mailbox = client.accounts.connect_email(
     address="me@example.com",
     password=os.environ["MAIL_APP_PASSWORD"],  # Gmail, iCloud and Yahoo need an app password
-    imap=AccountConnectEmailRequestImap(
+    imap=ConnectEmailAccountsRequestImap(
         host=settings.imap.host, port=settings.imap.port, security=settings.imap.security
     ),
-    smtp=AccountConnectEmailRequestSmtp(
+    smtp=ConnectEmailAccountsRequestSmtp(
         host=settings.smtp.host, port=settings.smtp.port, security=settings.smtp.security
     ),
 )
@@ -195,40 +196,40 @@ print(mailbox.id, mailbox.status)  # ACTIVE right away
 ### Read messages and conversations
 
 ```python
-page = client.messages.message_find_all(channel="WHATSAPP", direction="IN", limit=20)
+page = client.messages.list(channel="WHATSAPP", direction="IN", limit=20)
 
 print(f"{page.total} messages")
 for msg in page.data:
     print(msg.channel, msg.interlocutor, msg.status, msg.content)
 
 # Conversations, most recent first
-conversations = client.messages.message_find_conversations(limit=20)
+conversations = client.messages.list_conversations(limit=20)
 for c in conversations.data:
     print(c.conversation_id, c.contact_name or c.interlocutor, c.message_count)
 
 # One conversation, in order
-thread = client.messages.message_find_all(
+thread = client.messages.list(
     conversation_id=conversations.data[0].conversation_id,
     sort="asc",
 )
 
 # One message and its status history
-one = client.messages.message_find_one("message-id")
-history = client.messages.message_get_status_history("message-id")
+one = client.messages.get("message-id")
+history = client.messages.get_status_history("message-id")
 ```
 
 ### WhatsApp groups
 
 ```python
-groups = client.accounts.account_list_groups("your-account-id")
+groups = client.accounts.list_groups("your-account-id")
 
-client.messages.message_send(recipient=groups.data[0].id, text="Hello group!")
+client.messages.send(recipient=groups.data[0].id, text="Hello group!")
 ```
 
 ### Webhooks (Max plan)
 
 ```python
-endpoint = client.webhooks.webhook_endpoint_create(
+endpoint = client.webhooks.create(
     url="https://example.com/webhooks/unlimited-messaging",
     event_types=["message.received", "message.status"],
 )
@@ -239,26 +240,52 @@ print(endpoint.secret)  # shown once, store it
 ### Upload media and send it (Max plan)
 
 ```python
-from unlimited_messaging import MessageSendRequestAttachmentsItem
+from unlimited_messaging import SendMessagesRequestAttachmentsItem
 
 with open("invoice.pdf", "rb") as f:
     media = client.media.upload(file=("invoice.pdf", f, "application/pdf"))
 
-client.messages.message_send(
+client.messages.send(
     recipient="+33612345678",
     text="Here is your invoice",
-    attachments=[MessageSendRequestAttachmentsItem(url=media.url, filename="invoice.pdf")],
+    attachments=[SendMessagesRequestAttachmentsItem(url=media.url, filename="invoice.pdf")],
 )
 ```
 
 ### API keys
 
 ```python
-key = client.api_keys.api_key_create(name="production server")
+key = client.api_keys.create(name="production server")
 print(key.key)  # shown once, store it
 
-keys = client.api_keys.api_key_list()
-client.api_keys.api_key_revoke(key.id)
+keys = client.api_keys.list()
+client.api_keys.revoke(key.id)
+```
+
+### Identify your integration
+
+Send `X-UM-Agent` (the AI coding agent that wrote the integration: `claude-code`, `codex`, `cursor`...) and `X-UM-Language` (your code's language: `python`) on every call. Every method takes `request_options`:
+
+```python
+UM_HEADERS = {"X-UM-Agent": "claude-code", "X-UM-Language": "python"}
+
+client.messages.send(
+    recipient="+33612345678",
+    text="Hello",
+    request_options={"additional_headers": UM_HEADERS},
+)
+```
+
+To set them once for every call, give the client your own `httpx` client carrying them:
+
+```python
+import httpx
+
+client = UnlimitedMessagingApi(
+    token=os.environ["UM_API_KEY"],
+    timeout=60,
+    httpx_client=httpx.Client(headers=UM_HEADERS),
+)
 ```
 
 ### Errors, timeouts and retries
@@ -267,7 +294,7 @@ client.api_keys.api_key_revoke(key.id)
 from unlimited_messaging.core.api_error import ApiError
 
 try:
-    client.messages.message_send(
+    client.messages.send(
         recipient="+33612345678",
         text="Hello",
         request_options={"timeout_in_seconds": 30, "max_retries": 2},
@@ -286,7 +313,7 @@ from unlimited_messaging import AsyncUnlimitedMessagingApi
 client = AsyncUnlimitedMessagingApi(token=os.environ["UM_API_KEY"])
 
 async def main():
-    message = await client.messages.message_send(
+    message = await client.messages.send(
         recipient="+33612345678",
         text="Hello async!",
     )
@@ -299,13 +326,15 @@ asyncio.run(main())
 
 | Resource | Methods |
 | --- | --- |
-| `client.messages` | `message_send`, `message_find_all`, `message_find_conversations`, `message_find_one`, `message_get_status_history` |
-| `client.accounts` | `account_list_accounts`, `account_get_account`, `account_link_account`, `account_get_challenge`, `account_email_autoconfig`, `account_test_email`, `account_connect_email`, `account_reconnect_email`, `account_update_account`, `account_unlink_account`, `account_list_groups`, `account_get_group`, `account_request_history` |
-| `client.webhooks` | `webhook_endpoint_create`, `webhook_endpoint_list`, `webhook_endpoint_find_one`, `webhook_endpoint_update`, `webhook_endpoint_delete` |
+| `client.messages` | `send`, `list`, `list_conversations`, `get`, `get_status_history` |
+| `client.accounts` | `list`, `get`, `link`, `get_challenge`, `email_autoconfig`, `test_email`, `connect_email`, `reconnect_email`, `update`, `unlink`, `list_groups`, `get_group`, `request_history`, `get_qr_code` (deprecated) |
+| `client.webhooks` | `create`, `list`, `get`, `update`, `delete` |
 | `client.media` | `upload` |
-| `client.api_keys` | `api_key_create`, `api_key_list`, `api_key_revoke` |
+| `client.api_keys` | `create`, `list`, `revoke` |
 
-Deprecated, removed on 2026-12-16: `client.si_ms_deprecated` (the old `/sim` routes, use `client.accounts`), `account_get_qr_code` (use `account_get_challenge`) and the `sim_id` argument (use `account_id`, or `messaging_account_id` when listing messages).
+Upgrading from 0.1.x: version 0.2 renamed every method to the short names above (`message_send` is now `send`, `account_list_accounts` is now `list`...) and removed the deprecated `client.si_ms_deprecated`. The [CHANGELOG](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/CHANGELOG.md) has the full old to new table.
+
+Deprecated, removed on 2026-12-16: `get_qr_code` (use `get_challenge`) and the `sim_id` argument (use `account_id`, or `messaging_account_id` when listing messages).
 
 Every parameter and response field is typed and documented in the package. Full spec: [openapi.yaml](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/openapi.yaml).
 

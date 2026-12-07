@@ -2,37 +2,39 @@
 
 import typing
 from ..core.client_wrapper import SyncClientWrapper
-from .types.message_find_all_request_channel import MessageFindAllRequestChannel
-from .types.message_find_all_request_status import MessageFindAllRequestStatus
-from .types.message_find_all_request_direction import MessageFindAllRequestDirection
-from .types.message_find_all_request_sort import MessageFindAllRequestSort
+from .types.list_messages_request_channel import ListMessagesRequestChannel
+from .types.list_messages_request_status import ListMessagesRequestStatus
+from .types.list_messages_request_direction import ListMessagesRequestDirection
+from .types.list_messages_request_sort import ListMessagesRequestSort
 from ..core.request_options import RequestOptions
-from .types.message_find_all_response import MessageFindAllResponse
+from .types.list_messages_response import ListMessagesResponse
 from ..core.pydantic_utilities import parse_obj_as
 from ..errors.bad_request_error import BadRequestError
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.forbidden_error import ForbiddenError
 from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
-from .types.message_send_request_attachments_item import (
-    MessageSendRequestAttachmentsItem,
+from .types.send_messages_request_attachments_item import (
+    SendMessagesRequestAttachmentsItem,
 )
-from .types.message_send_request_to import MessageSendRequestTo
-from .types.message_send_request_channels_item import MessageSendRequestChannelsItem
-from .types.message_send_request_media_type import MessageSendRequestMediaType
-from .types.message_send_request_priority import MessageSendRequestPriority
-from .types.message_send_request_product_data import MessageSendRequestProductData
-from .types.message_send_response import MessageSendResponse
+from .types.send_messages_request_to import SendMessagesRequestTo
+from .types.send_messages_request_channels_item import SendMessagesRequestChannelsItem
+from .types.send_messages_request_media_type import SendMessagesRequestMediaType
+from .types.send_messages_request_priority import SendMessagesRequestPriority
+from .types.send_messages_request_product_data import SendMessagesRequestProductData
+from .types.send_messages_response import SendMessagesResponse
 from ..errors.not_found_error import NotFoundError
 from ..errors.conflict_error import ConflictError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
-from .types.message_find_conversations_request_channel import (
-    MessageFindConversationsRequestChannel,
+from .types.list_conversations_messages_request_channel import (
+    ListConversationsMessagesRequestChannel,
 )
-from .types.message_find_conversations_response import MessageFindConversationsResponse
-from .types.message_find_one_response import MessageFindOneResponse
+from .types.list_conversations_messages_response import (
+    ListConversationsMessagesResponse,
+)
+from .types.get_messages_response import GetMessagesResponse
 from ..core.jsonable_encoder import jsonable_encoder
-from .types.message_get_status_history_response import MessageGetStatusHistoryResponse
+from .types.get_status_history_messages_response import GetStatusHistoryMessagesResponse
 from ..core.client_wrapper import AsyncClientWrapper
 
 # this is used as the default value for optional parameters
@@ -43,14 +45,14 @@ class MessagesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    def message_find_all(
+    def list(
         self,
         *,
         page: typing.Optional[int] = None,
         limit: typing.Optional[int] = None,
-        channel: typing.Optional[MessageFindAllRequestChannel] = None,
-        status: typing.Optional[MessageFindAllRequestStatus] = None,
-        direction: typing.Optional[MessageFindAllRequestDirection] = None,
+        channel: typing.Optional[ListMessagesRequestChannel] = None,
+        status: typing.Optional[ListMessagesRequestStatus] = None,
+        direction: typing.Optional[ListMessagesRequestDirection] = None,
         messaging_account_id: typing.Optional[str] = None,
         sim_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
@@ -60,9 +62,9 @@ class MessagesClient:
         before: typing.Optional[str] = None,
         is_group: typing.Optional[bool] = None,
         has_media: typing.Optional[bool] = None,
-        sort: typing.Optional[MessageFindAllRequestSort] = None,
+        sort: typing.Optional[ListMessagesRequestSort] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MessageFindAllResponse:
+    ) -> ListMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -74,11 +76,11 @@ class MessagesClient:
 
         limit : typing.Optional[int]
 
-        channel : typing.Optional[MessageFindAllRequestChannel]
+        channel : typing.Optional[ListMessagesRequestChannel]
 
-        status : typing.Optional[MessageFindAllRequestStatus]
+        status : typing.Optional[ListMessagesRequestStatus]
 
-        direction : typing.Optional[MessageFindAllRequestDirection]
+        direction : typing.Optional[ListMessagesRequestDirection]
             IN for received messages, OUT for sent ones.
 
         messaging_account_id : typing.Optional[str]
@@ -106,7 +108,7 @@ class MessagesClient:
         has_media : typing.Optional[bool]
             true for messages with a file (photo, voice note, document...), false for text only.
 
-        sort : typing.Optional[MessageFindAllRequestSort]
+        sort : typing.Optional[ListMessagesRequestSort]
             By the time the message was sent: desc (most recent first, the default) or asc (chronological, to read a conversation in order).
 
         request_options : typing.Optional[RequestOptions]
@@ -114,7 +116,7 @@ class MessagesClient:
 
         Returns
         -------
-        MessageFindAllResponse
+        ListMessagesResponse
 
 
         Examples
@@ -124,7 +126,7 @@ class MessagesClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.messages.message_find_all()
+        client.messages.list()
         """
         _response = self._client_wrapper.httpx_client.request(
             "message",
@@ -151,9 +153,9 @@ class MessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageFindAllResponse,
+                    ListMessagesResponse,
                     parse_obj_as(
-                        type_=MessageFindAllResponse,  # type: ignore
+                        type_=ListMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -192,7 +194,7 @@ class MessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def message_send(
+    def send(
         self,
         *,
         recipient: typing.Optional[str] = OMIT,
@@ -201,24 +203,24 @@ class MessagesClient:
         subject: typing.Optional[str] = OMIT,
         from_name: typing.Optional[str] = OMIT,
         attachments: typing.Optional[
-            typing.Sequence[MessageSendRequestAttachmentsItem]
+            typing.Sequence[SendMessagesRequestAttachmentsItem]
         ] = OMIT,
-        to: typing.Optional[MessageSendRequestTo] = OMIT,
+        to: typing.Optional[SendMessagesRequestTo] = OMIT,
         channels: typing.Optional[
-            typing.Sequence[MessageSendRequestChannelsItem]
+            typing.Sequence[SendMessagesRequestChannelsItem]
         ] = OMIT,
         media_url: typing.Optional[str] = OMIT,
-        media_type: typing.Optional[MessageSendRequestMediaType] = OMIT,
+        media_type: typing.Optional[SendMessagesRequestMediaType] = OMIT,
         mime_type: typing.Optional[str] = OMIT,
         filename: typing.Optional[str] = OMIT,
-        priority: typing.Optional[MessageSendRequestPriority] = OMIT,
+        priority: typing.Optional[SendMessagesRequestPriority] = OMIT,
         compress: typing.Optional[bool] = OMIT,
-        product_data: typing.Optional[MessageSendRequestProductData] = OMIT,
+        product_data: typing.Optional[SendMessagesRequestProductData] = OMIT,
         account_id: typing.Optional[str] = OMIT,
         sim_id: typing.Optional[str] = OMIT,
         reply_to_message_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MessageSendResponse:
+    ) -> SendMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -252,16 +254,16 @@ class MessagesClient:
         from_name : typing.Optional[str]
             Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
-        attachments : typing.Optional[typing.Sequence[MessageSendRequestAttachmentsItem]]
+        attachments : typing.Optional[typing.Sequence[SendMessagesRequestAttachmentsItem]]
 
-        to : typing.Optional[MessageSendRequestTo]
+        to : typing.Optional[SendMessagesRequestTo]
 
-        channels : typing.Optional[typing.Sequence[MessageSendRequestChannelsItem]]
+        channels : typing.Optional[typing.Sequence[SendMessagesRequestChannelsItem]]
 
         media_url : typing.Optional[str]
             Deprecated: use `attachments` instead.
 
-        media_type : typing.Optional[MessageSendRequestMediaType]
+        media_type : typing.Optional[SendMessagesRequestMediaType]
             Deprecated: use `attachments` instead (the type is derived from the MIME type).
 
         mime_type : typing.Optional[str]
@@ -270,13 +272,13 @@ class MessagesClient:
         filename : typing.Optional[str]
             Deprecated: use `attachments[].filename` instead.
 
-        priority : typing.Optional[MessageSendRequestPriority]
+        priority : typing.Optional[SendMessagesRequestPriority]
             `transactional` (an invoice, a reminder) is sent before any `normal` message already waiting in the queue, so a bulk send does not delay it. The pause between two sends of an account still applies. Defaults to `normal`.
 
         compress : typing.Optional[bool]
             Images are always delivered to WhatsApp as uploaded. The copy UnlimitedMessaging keeps (what `mediaUrl` serves back) is resized and converted to WebP by default; set `false` to keep it byte-for-byte, e.g. for images with fine text. PNGs under 1 MB are always kept as is.
 
-        product_data : typing.Optional[MessageSendRequestProductData]
+        product_data : typing.Optional[SendMessagesRequestProductData]
 
         account_id : typing.Optional[str]
 
@@ -289,7 +291,7 @@ class MessagesClient:
 
         Returns
         -------
-        MessageSendResponse
+        SendMessagesResponse
 
 
         Examples
@@ -299,7 +301,7 @@ class MessagesClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.messages.message_send()
+        client.messages.send()
         """
         _response = self._client_wrapper.httpx_client.request(
             "message",
@@ -330,9 +332,9 @@ class MessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageSendResponse,
+                    SendMessagesResponse,
                     parse_obj_as(
-                        type_=MessageSendResponse,  # type: ignore
+                        type_=SendMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -401,19 +403,19 @@ class MessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def message_find_conversations(
+    def list_conversations(
         self,
         *,
         page: typing.Optional[int] = None,
         limit: typing.Optional[int] = None,
-        channel: typing.Optional[MessageFindConversationsRequestChannel] = None,
+        channel: typing.Optional[ListConversationsMessagesRequestChannel] = None,
         messaging_account_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         is_group: typing.Optional[bool] = None,
         after: typing.Optional[str] = None,
         before: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MessageFindConversationsResponse:
+    ) -> ListConversationsMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -425,7 +427,7 @@ class MessagesClient:
 
         limit : typing.Optional[int]
 
-        channel : typing.Optional[MessageFindConversationsRequestChannel]
+        channel : typing.Optional[ListConversationsMessagesRequestChannel]
 
         messaging_account_id : typing.Optional[str]
 
@@ -446,7 +448,7 @@ class MessagesClient:
 
         Returns
         -------
-        MessageFindConversationsResponse
+        ListConversationsMessagesResponse
 
 
         Examples
@@ -456,7 +458,7 @@ class MessagesClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.messages.message_find_conversations()
+        client.messages.list_conversations()
         """
         _response = self._client_wrapper.httpx_client.request(
             "message/conversations",
@@ -476,9 +478,9 @@ class MessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageFindConversationsResponse,
+                    ListConversationsMessagesResponse,
                     parse_obj_as(
-                        type_=MessageFindConversationsResponse,  # type: ignore
+                        type_=ListConversationsMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -517,9 +519,9 @@ class MessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def message_find_one(
+    def get(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> MessageFindOneResponse:
+    ) -> GetMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -534,7 +536,7 @@ class MessagesClient:
 
         Returns
         -------
-        MessageFindOneResponse
+        GetMessagesResponse
 
 
         Examples
@@ -544,7 +546,7 @@ class MessagesClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.messages.message_find_one(
+        client.messages.get(
             id="id",
         )
         """
@@ -556,9 +558,9 @@ class MessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageFindOneResponse,
+                    GetMessagesResponse,
                     parse_obj_as(
-                        type_=MessageFindOneResponse,  # type: ignore
+                        type_=GetMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -597,9 +599,9 @@ class MessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def message_get_status_history(
+    def get_status_history(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> MessageGetStatusHistoryResponse:
+    ) -> GetStatusHistoryMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -614,7 +616,7 @@ class MessagesClient:
 
         Returns
         -------
-        MessageGetStatusHistoryResponse
+        GetStatusHistoryMessagesResponse
 
 
         Examples
@@ -624,7 +626,7 @@ class MessagesClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.messages.message_get_status_history(
+        client.messages.get_status_history(
             id="id",
         )
         """
@@ -636,9 +638,9 @@ class MessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageGetStatusHistoryResponse,
+                    GetStatusHistoryMessagesResponse,
                     parse_obj_as(
-                        type_=MessageGetStatusHistoryResponse,  # type: ignore
+                        type_=GetStatusHistoryMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -682,14 +684,14 @@ class AsyncMessagesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    async def message_find_all(
+    async def list(
         self,
         *,
         page: typing.Optional[int] = None,
         limit: typing.Optional[int] = None,
-        channel: typing.Optional[MessageFindAllRequestChannel] = None,
-        status: typing.Optional[MessageFindAllRequestStatus] = None,
-        direction: typing.Optional[MessageFindAllRequestDirection] = None,
+        channel: typing.Optional[ListMessagesRequestChannel] = None,
+        status: typing.Optional[ListMessagesRequestStatus] = None,
+        direction: typing.Optional[ListMessagesRequestDirection] = None,
         messaging_account_id: typing.Optional[str] = None,
         sim_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
@@ -699,9 +701,9 @@ class AsyncMessagesClient:
         before: typing.Optional[str] = None,
         is_group: typing.Optional[bool] = None,
         has_media: typing.Optional[bool] = None,
-        sort: typing.Optional[MessageFindAllRequestSort] = None,
+        sort: typing.Optional[ListMessagesRequestSort] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MessageFindAllResponse:
+    ) -> ListMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -713,11 +715,11 @@ class AsyncMessagesClient:
 
         limit : typing.Optional[int]
 
-        channel : typing.Optional[MessageFindAllRequestChannel]
+        channel : typing.Optional[ListMessagesRequestChannel]
 
-        status : typing.Optional[MessageFindAllRequestStatus]
+        status : typing.Optional[ListMessagesRequestStatus]
 
-        direction : typing.Optional[MessageFindAllRequestDirection]
+        direction : typing.Optional[ListMessagesRequestDirection]
             IN for received messages, OUT for sent ones.
 
         messaging_account_id : typing.Optional[str]
@@ -745,7 +747,7 @@ class AsyncMessagesClient:
         has_media : typing.Optional[bool]
             true for messages with a file (photo, voice note, document...), false for text only.
 
-        sort : typing.Optional[MessageFindAllRequestSort]
+        sort : typing.Optional[ListMessagesRequestSort]
             By the time the message was sent: desc (most recent first, the default) or asc (chronological, to read a conversation in order).
 
         request_options : typing.Optional[RequestOptions]
@@ -753,7 +755,7 @@ class AsyncMessagesClient:
 
         Returns
         -------
-        MessageFindAllResponse
+        ListMessagesResponse
 
 
         Examples
@@ -768,7 +770,7 @@ class AsyncMessagesClient:
 
 
         async def main() -> None:
-            await client.messages.message_find_all()
+            await client.messages.list()
 
 
         asyncio.run(main())
@@ -798,9 +800,9 @@ class AsyncMessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageFindAllResponse,
+                    ListMessagesResponse,
                     parse_obj_as(
-                        type_=MessageFindAllResponse,  # type: ignore
+                        type_=ListMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -839,7 +841,7 @@ class AsyncMessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def message_send(
+    async def send(
         self,
         *,
         recipient: typing.Optional[str] = OMIT,
@@ -848,24 +850,24 @@ class AsyncMessagesClient:
         subject: typing.Optional[str] = OMIT,
         from_name: typing.Optional[str] = OMIT,
         attachments: typing.Optional[
-            typing.Sequence[MessageSendRequestAttachmentsItem]
+            typing.Sequence[SendMessagesRequestAttachmentsItem]
         ] = OMIT,
-        to: typing.Optional[MessageSendRequestTo] = OMIT,
+        to: typing.Optional[SendMessagesRequestTo] = OMIT,
         channels: typing.Optional[
-            typing.Sequence[MessageSendRequestChannelsItem]
+            typing.Sequence[SendMessagesRequestChannelsItem]
         ] = OMIT,
         media_url: typing.Optional[str] = OMIT,
-        media_type: typing.Optional[MessageSendRequestMediaType] = OMIT,
+        media_type: typing.Optional[SendMessagesRequestMediaType] = OMIT,
         mime_type: typing.Optional[str] = OMIT,
         filename: typing.Optional[str] = OMIT,
-        priority: typing.Optional[MessageSendRequestPriority] = OMIT,
+        priority: typing.Optional[SendMessagesRequestPriority] = OMIT,
         compress: typing.Optional[bool] = OMIT,
-        product_data: typing.Optional[MessageSendRequestProductData] = OMIT,
+        product_data: typing.Optional[SendMessagesRequestProductData] = OMIT,
         account_id: typing.Optional[str] = OMIT,
         sim_id: typing.Optional[str] = OMIT,
         reply_to_message_id: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MessageSendResponse:
+    ) -> SendMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -899,16 +901,16 @@ class AsyncMessagesClient:
         from_name : typing.Optional[str]
             Email only: the sender name the recipient sees next to the address, as in `"BREEM Team" <contact@breem.app>` (up to 100 characters, accents allowed). Defaults to the account's `senderName`; without either the email shows the bare address. Ignored on other channels.
 
-        attachments : typing.Optional[typing.Sequence[MessageSendRequestAttachmentsItem]]
+        attachments : typing.Optional[typing.Sequence[SendMessagesRequestAttachmentsItem]]
 
-        to : typing.Optional[MessageSendRequestTo]
+        to : typing.Optional[SendMessagesRequestTo]
 
-        channels : typing.Optional[typing.Sequence[MessageSendRequestChannelsItem]]
+        channels : typing.Optional[typing.Sequence[SendMessagesRequestChannelsItem]]
 
         media_url : typing.Optional[str]
             Deprecated: use `attachments` instead.
 
-        media_type : typing.Optional[MessageSendRequestMediaType]
+        media_type : typing.Optional[SendMessagesRequestMediaType]
             Deprecated: use `attachments` instead (the type is derived from the MIME type).
 
         mime_type : typing.Optional[str]
@@ -917,13 +919,13 @@ class AsyncMessagesClient:
         filename : typing.Optional[str]
             Deprecated: use `attachments[].filename` instead.
 
-        priority : typing.Optional[MessageSendRequestPriority]
+        priority : typing.Optional[SendMessagesRequestPriority]
             `transactional` (an invoice, a reminder) is sent before any `normal` message already waiting in the queue, so a bulk send does not delay it. The pause between two sends of an account still applies. Defaults to `normal`.
 
         compress : typing.Optional[bool]
             Images are always delivered to WhatsApp as uploaded. The copy UnlimitedMessaging keeps (what `mediaUrl` serves back) is resized and converted to WebP by default; set `false` to keep it byte-for-byte, e.g. for images with fine text. PNGs under 1 MB are always kept as is.
 
-        product_data : typing.Optional[MessageSendRequestProductData]
+        product_data : typing.Optional[SendMessagesRequestProductData]
 
         account_id : typing.Optional[str]
 
@@ -936,7 +938,7 @@ class AsyncMessagesClient:
 
         Returns
         -------
-        MessageSendResponse
+        SendMessagesResponse
 
 
         Examples
@@ -951,7 +953,7 @@ class AsyncMessagesClient:
 
 
         async def main() -> None:
-            await client.messages.message_send()
+            await client.messages.send()
 
 
         asyncio.run(main())
@@ -985,9 +987,9 @@ class AsyncMessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageSendResponse,
+                    SendMessagesResponse,
                     parse_obj_as(
-                        type_=MessageSendResponse,  # type: ignore
+                        type_=SendMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1056,19 +1058,19 @@ class AsyncMessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def message_find_conversations(
+    async def list_conversations(
         self,
         *,
         page: typing.Optional[int] = None,
         limit: typing.Optional[int] = None,
-        channel: typing.Optional[MessageFindConversationsRequestChannel] = None,
+        channel: typing.Optional[ListConversationsMessagesRequestChannel] = None,
         messaging_account_id: typing.Optional[str] = None,
         search: typing.Optional[str] = None,
         is_group: typing.Optional[bool] = None,
         after: typing.Optional[str] = None,
         before: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MessageFindConversationsResponse:
+    ) -> ListConversationsMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -1080,7 +1082,7 @@ class AsyncMessagesClient:
 
         limit : typing.Optional[int]
 
-        channel : typing.Optional[MessageFindConversationsRequestChannel]
+        channel : typing.Optional[ListConversationsMessagesRequestChannel]
 
         messaging_account_id : typing.Optional[str]
 
@@ -1101,7 +1103,7 @@ class AsyncMessagesClient:
 
         Returns
         -------
-        MessageFindConversationsResponse
+        ListConversationsMessagesResponse
 
 
         Examples
@@ -1116,7 +1118,7 @@ class AsyncMessagesClient:
 
 
         async def main() -> None:
-            await client.messages.message_find_conversations()
+            await client.messages.list_conversations()
 
 
         asyncio.run(main())
@@ -1139,9 +1141,9 @@ class AsyncMessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageFindConversationsResponse,
+                    ListConversationsMessagesResponse,
                     parse_obj_as(
-                        type_=MessageFindConversationsResponse,  # type: ignore
+                        type_=ListConversationsMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1180,9 +1182,9 @@ class AsyncMessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def message_find_one(
+    async def get(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> MessageFindOneResponse:
+    ) -> GetMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -1197,7 +1199,7 @@ class AsyncMessagesClient:
 
         Returns
         -------
-        MessageFindOneResponse
+        GetMessagesResponse
 
 
         Examples
@@ -1212,7 +1214,7 @@ class AsyncMessagesClient:
 
 
         async def main() -> None:
-            await client.messages.message_find_one(
+            await client.messages.get(
                 id="id",
             )
 
@@ -1227,9 +1229,9 @@ class AsyncMessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageFindOneResponse,
+                    GetMessagesResponse,
                     parse_obj_as(
-                        type_=MessageFindOneResponse,  # type: ignore
+                        type_=GetMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1268,9 +1270,9 @@ class AsyncMessagesClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def message_get_status_history(
+    async def get_status_history(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> MessageGetStatusHistoryResponse:
+    ) -> GetStatusHistoryMessagesResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -1285,7 +1287,7 @@ class AsyncMessagesClient:
 
         Returns
         -------
-        MessageGetStatusHistoryResponse
+        GetStatusHistoryMessagesResponse
 
 
         Examples
@@ -1300,7 +1302,7 @@ class AsyncMessagesClient:
 
 
         async def main() -> None:
-            await client.messages.message_get_status_history(
+            await client.messages.get_status_history(
                 id="id",
             )
 
@@ -1315,9 +1317,9 @@ class AsyncMessagesClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MessageGetStatusHistoryResponse,
+                    GetStatusHistoryMessagesResponse,
                     parse_obj_as(
-                        type_=MessageGetStatusHistoryResponse,  # type: ignore
+                        type_=GetStatusHistoryMessagesResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

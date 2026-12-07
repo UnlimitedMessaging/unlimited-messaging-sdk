@@ -144,12 +144,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.accounts.accountListAccounts()
+     *     await client.accounts.list()
      */
-    accountListAccounts(requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountListAccounts(requestOptions));
+    list(requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
     }
-    __accountListAccounts(requestOptions) {
+    __list(requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -165,7 +165,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.accounts.accountListAccounts.Response.parseOrThrow(_response.body, {
+                    data: serializers.accounts.list.Response.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -210,7 +210,7 @@ class Accounts {
      *
      * Creates a new WHATSAPP account in LINKING status and starts a WhatsApp session. Poll GET /account/{accountId}/challenge every second: it returns `{ kind: "qr", data }`, the string to render as a QR code. The user scans it in WhatsApp > Settings > Linked devices > Link a device. The QR rotates about every 20 seconds, keep polling and re-rendering it. Once scanned the challenge becomes null and GET /account/{accountId} shows status ACTIVE (an `account.status_changed` webhook is also sent). If the attempt expires before it is scanned, call this endpoint again: the pending attempt is resumed. `mode` is kept for backwards compatibility, `stable` and `beta` now use the same connection. A pending attempt is resumed rather than duplicated. When you link numbers on behalf of several customers, pass `externalRef` (your own id for the customer, stored on the account and returned with it) so only that customer's pending attempt is resumed, or `new=true` to always start a fresh one.
      *
-     * @param {UnlimitedMessagingApi.AccountLinkAccountRequest} request
+     * @param {UnlimitedMessagingApi.LinkAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -218,18 +218,18 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountLinkAccount()
+     *     await client.accounts.link()
      */
-    accountLinkAccount(request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountLinkAccount(request, requestOptions));
+    link(request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__link(request, requestOptions));
     }
-    __accountLinkAccount() {
+    __link() {
         return __awaiter(this, arguments, void 0, function* (request = {}, requestOptions) {
             var _a, _b;
             const { mode, new: new_, syncHistory, externalRef } = request;
             const _queryParams = {};
             if (mode != null) {
-                _queryParams["mode"] = serializers.AccountLinkAccountRequestMode.jsonOrThrow(mode, {
+                _queryParams["mode"] = serializers.LinkAccountsRequestMode.jsonOrThrow(mode, {
                     unrecognizedObjectKeys: "strip",
                 });
             }
@@ -256,7 +256,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountLinkAccountResponse.parseOrThrow(_response.body, {
+                    data: serializers.LinkAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -303,7 +303,7 @@ class Accounts {
      *
      * First step of connecting a mailbox: looks up the IMAP and SMTP servers for an address (provider autoconfig, Mozilla ISP database, DNS, probing). Pass the result to POST /account/email/test or POST /account/email along with the password. When `oauthRequired` is true (Outlook.com, Hotmail, Microsoft 365) the mailbox cannot be connected yet.
      *
-     * @param {UnlimitedMessagingApi.AccountEmailAutoconfigRequest} request
+     * @param {UnlimitedMessagingApi.EmailAutoconfigAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -312,14 +312,14 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountEmailAutoconfig({
+     *     await client.accounts.emailAutoconfig({
      *         email: "email"
      *     })
      */
-    accountEmailAutoconfig(request, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountEmailAutoconfig(request, requestOptions));
+    emailAutoconfig(request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__emailAutoconfig(request, requestOptions));
     }
-    __accountEmailAutoconfig(request, requestOptions) {
+    __emailAutoconfig(request, requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const { email } = request;
@@ -339,7 +339,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountEmailAutoconfigResponse.parseOrThrow(_response.body, {
+                    data: serializers.EmailAutoconfigAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -388,7 +388,7 @@ class Accounts {
      *
      * Logs in to the IMAP and SMTP servers and saves nothing. Optional: POST /account/email runs the same test before connecting. Errors (422) carry `context.code`: AUTH_FAILED (wrong password, or an app password is required), OAUTH_REQUIRED (Microsoft 365 / Outlook.com), HOST_UNREACHABLE, TLS_ERROR.
      *
-     * @param {UnlimitedMessagingApi.AccountTestEmailRequest} request
+     * @param {UnlimitedMessagingApi.TestEmailAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -397,7 +397,7 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountTestEmail({
+     *     await client.accounts.testEmail({
      *         address: "address",
      *         password: "password",
      *         imap: {
@@ -412,10 +412,10 @@ class Accounts {
      *         }
      *     })
      */
-    accountTestEmail(request, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountTestEmail(request, requestOptions));
+    testEmail(request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__testEmail(request, requestOptions));
     }
-    __accountTestEmail(request, requestOptions) {
+    __testEmail(request, requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -424,7 +424,7 @@ class Accounts {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.AccountTestEmailRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.TestEmailAccountsRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -432,7 +432,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountTestEmailResponse.parseOrThrow(_response.body, {
+                    data: serializers.TestEmailAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -481,7 +481,7 @@ class Accounts {
      *
      * Tests the credentials and connects the mailbox as an EMAIL account. There is no QR code or challenge: the account is ACTIVE as soon as this returns. Its id is then the `accountId` to send email from with POST /message, and incoming email arrives as `message.received` webhooks. Gmail, iCloud and Yahoo require an app password. Same error codes as POST /account/email/test. A mailbox already connected elsewhere (on another of your accounts or on another user) connects anyway as its own account; connecting an address you already have reuses that account with the new credentials.
      *
-     * @param {UnlimitedMessagingApi.AccountConnectEmailRequest} request
+     * @param {UnlimitedMessagingApi.ConnectEmailAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -491,7 +491,7 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountConnectEmail({
+     *     await client.accounts.connectEmail({
      *         address: "address",
      *         password: "password",
      *         imap: {
@@ -506,10 +506,10 @@ class Accounts {
      *         }
      *     })
      */
-    accountConnectEmail(request, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountConnectEmail(request, requestOptions));
+    connectEmail(request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__connectEmail(request, requestOptions));
     }
-    __accountConnectEmail(request, requestOptions) {
+    __connectEmail(request, requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -518,7 +518,7 @@ class Accounts {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.AccountConnectEmailRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.ConnectEmailAccountsRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -526,7 +526,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountConnectEmailResponse.parseOrThrow(_response.body, {
+                    data: serializers.ConnectEmailAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -578,7 +578,7 @@ class Accounts {
      * For a changed password, or an account whose credentials the mail server refused (status INACTIVE, see the `account.status_changed` webhook). Servers default to the stored ones. The address cannot change: connect a new mailbox instead.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountReconnectEmailRequest} request
+     * @param {UnlimitedMessagingApi.ReconnectEmailAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -588,14 +588,14 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountReconnectEmail("accountId", {
+     *     await client.accounts.reconnectEmail("accountId", {
      *         password: "password"
      *     })
      */
-    accountReconnectEmail(accountId, request, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountReconnectEmail(accountId, request, requestOptions));
+    reconnectEmail(accountId, request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__reconnectEmail(accountId, request, requestOptions));
     }
-    __accountReconnectEmail(accountId, request, requestOptions) {
+    __reconnectEmail(accountId, request, requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -604,7 +604,7 @@ class Accounts {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.AccountReconnectEmailRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.ReconnectEmailAccountsRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -612,7 +612,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountReconnectEmailResponse.parseOrThrow(_response.body, {
+                    data: serializers.ReconnectEmailAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -664,7 +664,7 @@ class Accounts {
      * Returns whatever the account still needs to finish connecting - a QR code, a short code, a redirect, or nothing for a channel that connects from credentials alone. Poll every second while the account is in Linking status. Returns null once there is nothing left to do.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountGetChallengeRequest} request
+     * @param {UnlimitedMessagingApi.GetChallengeAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -672,12 +672,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountGetChallenge("accountId")
+     *     await client.accounts.getChallenge("accountId")
      */
-    accountGetChallenge(accountId, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountGetChallenge(accountId, request, requestOptions));
+    getChallenge(accountId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__getChallenge(accountId, request, requestOptions));
     }
-    __accountGetChallenge(accountId_1) {
+    __getChallenge(accountId_1) {
         return __awaiter(this, arguments, void 0, function* (accountId, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -693,7 +693,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountGetChallengeResponse.parseOrThrow(_response.body, {
+                    data: serializers.GetChallengeAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -743,7 +743,7 @@ class Accounts {
      * Returns the latest QR code for an account in Linking status. Poll every second until a QR code is available, then display it. Returns null if the QR is not yet ready.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountGetQrCodeRequest} request
+     * @param {UnlimitedMessagingApi.GetQrCodeAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -751,12 +751,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountGetQrCode("accountId")
+     *     await client.accounts.getQrCode("accountId")
      */
-    accountGetQrCode(accountId, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountGetQrCode(accountId, request, requestOptions));
+    getQrCode(accountId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__getQrCode(accountId, request, requestOptions));
     }
-    __accountGetQrCode(accountId_1) {
+    __getQrCode(accountId_1) {
         return __awaiter(this, arguments, void 0, function* (accountId, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -772,7 +772,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountGetQrCodeResponse.parseOrThrow(_response.body, {
+                    data: serializers.GetQrCodeAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -820,7 +820,7 @@ class Accounts {
      * Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a beta (whatsmeow) WhatsApp account (`422`).
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountRequestHistoryRequest} request
+     * @param {UnlimitedMessagingApi.RequestHistoryAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -831,14 +831,14 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.accounts.accountRequestHistory("accountId", {
+     *     await client.accounts.requestHistory("accountId", {
      *         externalId: "externalId"
      *     })
      */
-    accountRequestHistory(accountId, request, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountRequestHistory(accountId, request, requestOptions));
+    requestHistory(accountId, request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__requestHistory(accountId, request, requestOptions));
     }
-    __accountRequestHistory(accountId, request, requestOptions) {
+    __requestHistory(accountId, request, requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -847,7 +847,7 @@ class Accounts {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.AccountRequestHistoryRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.RequestHistoryAccountsRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -855,7 +855,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountRequestHistoryResponse.parseOrThrow(_response.body, {
+                    data: serializers.RequestHistoryAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -909,7 +909,7 @@ class Accounts {
      * Returns every WhatsApp group the account is a member of, with its id, name and member count. Beta (whatsmeow) WhatsApp accounts only for now: other accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountListGroupsRequest} request
+     * @param {UnlimitedMessagingApi.ListGroupsAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -919,12 +919,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.accounts.accountListGroups("accountId")
+     *     await client.accounts.listGroups("accountId")
      */
-    accountListGroups(accountId, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountListGroups(accountId, request, requestOptions));
+    listGroups(accountId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__listGroups(accountId, request, requestOptions));
     }
-    __accountListGroups(accountId_1) {
+    __listGroups(accountId_1) {
         return __awaiter(this, arguments, void 0, function* (accountId, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -940,7 +940,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountListGroupsResponse.parseOrThrow(_response.body, {
+                    data: serializers.ListGroupsAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -993,7 +993,7 @@ class Accounts {
      *
      * @param {string} accountId
      * @param {string} groupId
-     * @param {UnlimitedMessagingApi.AccountGetGroupRequest} request
+     * @param {UnlimitedMessagingApi.GetGroupAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -1003,12 +1003,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.accounts.accountGetGroup("accountId", "groupId")
+     *     await client.accounts.getGroup("accountId", "groupId")
      */
-    accountGetGroup(accountId, groupId, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountGetGroup(accountId, groupId, request, requestOptions));
+    getGroup(accountId, groupId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__getGroup(accountId, groupId, request, requestOptions));
     }
-    __accountGetGroup(accountId_1, groupId_1) {
+    __getGroup(accountId_1, groupId_1) {
         return __awaiter(this, arguments, void 0, function* (accountId, groupId, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -1024,7 +1024,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountGetGroupResponse.parseOrThrow(_response.body, {
+                    data: serializers.GetGroupAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -1076,7 +1076,7 @@ class Accounts {
      * Returns the current state of an account including its status. Use this to poll during the linking flow (LINKING -> ACTIVE).
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountGetAccountRequest} request
+     * @param {UnlimitedMessagingApi.GetAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -1084,12 +1084,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountGetAccount("accountId")
+     *     await client.accounts.get("accountId")
      */
-    accountGetAccount(accountId, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountGetAccount(accountId, request, requestOptions));
+    get(accountId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__get(accountId, request, requestOptions));
     }
-    __accountGetAccount(accountId_1) {
+    __get(accountId_1) {
         return __awaiter(this, arguments, void 0, function* (accountId, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -1105,7 +1105,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountGetAccountResponse.parseOrThrow(_response.body, {
+                    data: serializers.GetAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -1153,7 +1153,7 @@ class Accounts {
      * Disconnects and permanently deactivates a linked account. The associated WhatsApp session is terminated.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountUnlinkAccountRequest} request
+     * @param {UnlimitedMessagingApi.UnlinkAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -1161,12 +1161,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountUnlinkAccount("accountId")
+     *     await client.accounts.unlink("accountId")
      */
-    accountUnlinkAccount(accountId, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountUnlinkAccount(accountId, request, requestOptions));
+    unlink(accountId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__unlink(accountId, request, requestOptions));
     }
-    __accountUnlinkAccount(accountId_1) {
+    __unlink(accountId_1) {
         return __awaiter(this, arguments, void 0, function* (accountId, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -1222,7 +1222,7 @@ class Accounts {
      * Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountUpdateAccountRequest} request
+     * @param {UnlimitedMessagingApi.UpdateAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -1231,12 +1231,12 @@ class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountUpdateAccount("accountId")
+     *     await client.accounts.update("accountId")
      */
-    accountUpdateAccount(accountId, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__accountUpdateAccount(accountId, request, requestOptions));
+    update(accountId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__update(accountId, request, requestOptions));
     }
-    __accountUpdateAccount(accountId_1) {
+    __update(accountId_1) {
         return __awaiter(this, arguments, void 0, function* (accountId, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -1245,7 +1245,7 @@ class Accounts {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.AccountUpdateAccountRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.UpdateAccountsRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -1253,7 +1253,7 @@ class Accounts {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.AccountUpdateAccountResponse.parseOrThrow(_response.body, {
+                    data: serializers.UpdateAccountsResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,

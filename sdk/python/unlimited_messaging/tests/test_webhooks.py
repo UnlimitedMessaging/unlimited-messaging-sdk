@@ -6,7 +6,7 @@ import typing
 from .utilities import validate_response
 
 
-async def test_webhook_endpoint_list(
+async def test_list_(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -48,14 +48,14 @@ async def test_webhook_endpoint_list(
             },
         )
     }
-    response = client.webhooks.webhook_endpoint_list()
+    response = client.webhooks.list()
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.webhooks.webhook_endpoint_list()
+    async_response = await async_client.webhooks.list()
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_webhook_endpoint_create(
+async def test_create(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -88,18 +88,16 @@ async def test_webhook_endpoint_create(
         "updatedAt": "datetime",
         "secret": None,
     }
-    response = client.webhooks.webhook_endpoint_create(
-        url="url", event_types=["message.received"]
-    )
+    response = client.webhooks.create(url="url", event_types=["message.received"])
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.webhooks.webhook_endpoint_create(
+    async_response = await async_client.webhooks.create(
         url="url", event_types=["message.received"]
     )
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_webhook_endpoint_find_one(
+async def test_get(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -130,29 +128,29 @@ async def test_webhook_endpoint_find_one(
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
-    response = client.webhooks.webhook_endpoint_find_one(id="id")
+    response = client.webhooks.get(id="id")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.webhooks.webhook_endpoint_find_one(id="id")
+    async_response = await async_client.webhooks.get(id="id")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_webhook_endpoint_delete(
+async def test_delete(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     # Type ignore to avoid mypy complaining about the function not being meant to return a value
     assert (
-        client.webhooks.webhook_endpoint_delete(id="id")  # type: ignore[func-returns-value]
+        client.webhooks.delete(id="id")  # type: ignore[func-returns-value]
         is None
     )
 
     assert (
-        await async_client.webhooks.webhook_endpoint_delete(id="id")  # type: ignore[func-returns-value]
+        await async_client.webhooks.delete(id="id")  # type: ignore[func-returns-value]
         is None
     )
 
 
-async def test_webhook_endpoint_update(
+async def test_update(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -183,8 +181,8 @@ async def test_webhook_endpoint_update(
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
-    response = client.webhooks.webhook_endpoint_update(id="id")
+    response = client.webhooks.update(id="id")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.webhooks.webhook_endpoint_update(id="id")
+    async_response = await async_client.webhooks.update(id="id")
     validate_response(async_response, expected_response, expected_types)

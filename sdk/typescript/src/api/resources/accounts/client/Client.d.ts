@@ -110,16 +110,16 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.accounts.accountListAccounts()
+     *     await client.accounts.list()
      */
-    accountListAccounts(requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountListAccountsResponseItem[]>;
-    private __accountListAccounts;
+    list(requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListAccountsResponseItem[]>;
+    private __list;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Creates a new WHATSAPP account in LINKING status and starts a WhatsApp session. Poll GET /account/{accountId}/challenge every second: it returns `{ kind: "qr", data }`, the string to render as a QR code. The user scans it in WhatsApp > Settings > Linked devices > Link a device. The QR rotates about every 20 seconds, keep polling and re-rendering it. Once scanned the challenge becomes null and GET /account/{accountId} shows status ACTIVE (an `account.status_changed` webhook is also sent). If the attempt expires before it is scanned, call this endpoint again: the pending attempt is resumed. `mode` is kept for backwards compatibility, `stable` and `beta` now use the same connection. A pending attempt is resumed rather than duplicated. When you link numbers on behalf of several customers, pass `externalRef` (your own id for the customer, stored on the account and returned with it) so only that customer's pending attempt is resumed, or `new=true` to always start a fresh one.
      *
-     * @param {UnlimitedMessagingApi.AccountLinkAccountRequest} request
+     * @param {UnlimitedMessagingApi.LinkAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -127,16 +127,16 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountLinkAccount()
+     *     await client.accounts.link()
      */
-    accountLinkAccount(request?: UnlimitedMessagingApi.AccountLinkAccountRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountLinkAccountResponse>;
-    private __accountLinkAccount;
+    link(request?: UnlimitedMessagingApi.LinkAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.LinkAccountsResponse>;
+    private __link;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * First step of connecting a mailbox: looks up the IMAP and SMTP servers for an address (provider autoconfig, Mozilla ISP database, DNS, probing). Pass the result to POST /account/email/test or POST /account/email along with the password. When `oauthRequired` is true (Outlook.com, Hotmail, Microsoft 365) the mailbox cannot be connected yet.
      *
-     * @param {UnlimitedMessagingApi.AccountEmailAutoconfigRequest} request
+     * @param {UnlimitedMessagingApi.EmailAutoconfigAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -145,18 +145,18 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountEmailAutoconfig({
+     *     await client.accounts.emailAutoconfig({
      *         email: "email"
      *     })
      */
-    accountEmailAutoconfig(request: UnlimitedMessagingApi.AccountEmailAutoconfigRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountEmailAutoconfigResponse>;
-    private __accountEmailAutoconfig;
+    emailAutoconfig(request: UnlimitedMessagingApi.EmailAutoconfigAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.EmailAutoconfigAccountsResponse>;
+    private __emailAutoconfig;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Logs in to the IMAP and SMTP servers and saves nothing. Optional: POST /account/email runs the same test before connecting. Errors (422) carry `context.code`: AUTH_FAILED (wrong password, or an app password is required), OAUTH_REQUIRED (Microsoft 365 / Outlook.com), HOST_UNREACHABLE, TLS_ERROR.
      *
-     * @param {UnlimitedMessagingApi.AccountTestEmailRequest} request
+     * @param {UnlimitedMessagingApi.TestEmailAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -165,7 +165,7 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountTestEmail({
+     *     await client.accounts.testEmail({
      *         address: "address",
      *         password: "password",
      *         imap: {
@@ -180,14 +180,14 @@ export declare class Accounts {
      *         }
      *     })
      */
-    accountTestEmail(request: UnlimitedMessagingApi.AccountTestEmailRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountTestEmailResponse>;
-    private __accountTestEmail;
+    testEmail(request: UnlimitedMessagingApi.TestEmailAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.TestEmailAccountsResponse>;
+    private __testEmail;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Tests the credentials and connects the mailbox as an EMAIL account. There is no QR code or challenge: the account is ACTIVE as soon as this returns. Its id is then the `accountId` to send email from with POST /message, and incoming email arrives as `message.received` webhooks. Gmail, iCloud and Yahoo require an app password. Same error codes as POST /account/email/test. A mailbox already connected elsewhere (on another of your accounts or on another user) connects anyway as its own account; connecting an address you already have reuses that account with the new credentials.
      *
-     * @param {UnlimitedMessagingApi.AccountConnectEmailRequest} request
+     * @param {UnlimitedMessagingApi.ConnectEmailAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -197,7 +197,7 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountConnectEmail({
+     *     await client.accounts.connectEmail({
      *         address: "address",
      *         password: "password",
      *         imap: {
@@ -212,15 +212,15 @@ export declare class Accounts {
      *         }
      *     })
      */
-    accountConnectEmail(request: UnlimitedMessagingApi.AccountConnectEmailRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountConnectEmailResponse>;
-    private __accountConnectEmail;
+    connectEmail(request: UnlimitedMessagingApi.ConnectEmailAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ConnectEmailAccountsResponse>;
+    private __connectEmail;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * For a changed password, or an account whose credentials the mail server refused (status INACTIVE, see the `account.status_changed` webhook). Servers default to the stored ones. The address cannot change: connect a new mailbox instead.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountReconnectEmailRequest} request
+     * @param {UnlimitedMessagingApi.ReconnectEmailAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -230,19 +230,19 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
      *
      * @example
-     *     await client.accounts.accountReconnectEmail("accountId", {
+     *     await client.accounts.reconnectEmail("accountId", {
      *         password: "password"
      *     })
      */
-    accountReconnectEmail(accountId: string, request: UnlimitedMessagingApi.AccountReconnectEmailRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountReconnectEmailResponse>;
-    private __accountReconnectEmail;
+    reconnectEmail(accountId: string, request: UnlimitedMessagingApi.ReconnectEmailAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ReconnectEmailAccountsResponse>;
+    private __reconnectEmail;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Returns whatever the account still needs to finish connecting - a QR code, a short code, a redirect, or nothing for a channel that connects from credentials alone. Poll every second while the account is in Linking status. Returns null once there is nothing left to do.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountGetChallengeRequest} request
+     * @param {UnlimitedMessagingApi.GetChallengeAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -250,10 +250,10 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountGetChallenge("accountId")
+     *     await client.accounts.getChallenge("accountId")
      */
-    accountGetChallenge(accountId: string, request?: UnlimitedMessagingApi.AccountGetChallengeRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountGetChallengeResponse>;
-    private __accountGetChallenge;
+    getChallenge(accountId: string, request?: UnlimitedMessagingApi.GetChallengeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetChallengeAccountsResponse>;
+    private __getChallenge;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
@@ -262,7 +262,7 @@ export declare class Accounts {
      * Returns the latest QR code for an account in Linking status. Poll every second until a QR code is available, then display it. Returns null if the QR is not yet ready.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountGetQrCodeRequest} request
+     * @param {UnlimitedMessagingApi.GetQrCodeAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -270,17 +270,17 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountGetQrCode("accountId")
+     *     await client.accounts.getQrCode("accountId")
      */
-    accountGetQrCode(accountId: string, request?: UnlimitedMessagingApi.AccountGetQrCodeRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountGetQrCodeResponse>;
-    private __accountGetQrCode;
+    getQrCode(accountId: string, request?: UnlimitedMessagingApi.GetQrCodeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetQrCodeAccountsResponse>;
+    private __getQrCode;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a beta (whatsmeow) WhatsApp account (`422`).
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountRequestHistoryRequest} request
+     * @param {UnlimitedMessagingApi.RequestHistoryAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -291,19 +291,19 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.accounts.accountRequestHistory("accountId", {
+     *     await client.accounts.requestHistory("accountId", {
      *         externalId: "externalId"
      *     })
      */
-    accountRequestHistory(accountId: string, request: UnlimitedMessagingApi.AccountRequestHistoryRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountRequestHistoryResponse>;
-    private __accountRequestHistory;
+    requestHistory(accountId: string, request: UnlimitedMessagingApi.RequestHistoryAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.RequestHistoryAccountsResponse>;
+    private __requestHistory;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Returns every WhatsApp group the account is a member of, with its id, name and member count. Beta (whatsmeow) WhatsApp accounts only for now: other accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountListGroupsRequest} request
+     * @param {UnlimitedMessagingApi.ListGroupsAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -313,10 +313,10 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.accounts.accountListGroups("accountId")
+     *     await client.accounts.listGroups("accountId")
      */
-    accountListGroups(accountId: string, request?: UnlimitedMessagingApi.AccountListGroupsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountListGroupsResponse>;
-    private __accountListGroups;
+    listGroups(accountId: string, request?: UnlimitedMessagingApi.ListGroupsAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListGroupsAccountsResponse>;
+    private __listGroups;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
@@ -324,7 +324,7 @@ export declare class Accounts {
      *
      * @param {string} accountId
      * @param {string} groupId
-     * @param {UnlimitedMessagingApi.AccountGetGroupRequest} request
+     * @param {UnlimitedMessagingApi.GetGroupAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -334,17 +334,17 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
      *
      * @example
-     *     await client.accounts.accountGetGroup("accountId", "groupId")
+     *     await client.accounts.getGroup("accountId", "groupId")
      */
-    accountGetGroup(accountId: string, groupId: string, request?: UnlimitedMessagingApi.AccountGetGroupRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountGetGroupResponse>;
-    private __accountGetGroup;
+    getGroup(accountId: string, groupId: string, request?: UnlimitedMessagingApi.GetGroupAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetGroupAccountsResponse>;
+    private __getGroup;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Returns the current state of an account including its status. Use this to poll during the linking flow (LINKING -> ACTIVE).
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountGetAccountRequest} request
+     * @param {UnlimitedMessagingApi.GetAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -352,17 +352,17 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountGetAccount("accountId")
+     *     await client.accounts.get("accountId")
      */
-    accountGetAccount(accountId: string, request?: UnlimitedMessagingApi.AccountGetAccountRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountGetAccountResponse>;
-    private __accountGetAccount;
+    get(accountId: string, request?: UnlimitedMessagingApi.GetAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetAccountsResponse>;
+    private __get;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Disconnects and permanently deactivates a linked account. The associated WhatsApp session is terminated.
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountUnlinkAccountRequest} request
+     * @param {UnlimitedMessagingApi.UnlinkAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -370,17 +370,17 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountUnlinkAccount("accountId")
+     *     await client.accounts.unlink("accountId")
      */
-    accountUnlinkAccount(accountId: string, request?: UnlimitedMessagingApi.AccountUnlinkAccountRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<void>;
-    private __accountUnlinkAccount;
+    unlink(accountId: string, request?: UnlimitedMessagingApi.UnlinkAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<void>;
+    private __unlink;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
      * Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
      *
      * @param {string} accountId
-     * @param {UnlimitedMessagingApi.AccountUpdateAccountRequest} request
+     * @param {UnlimitedMessagingApi.UpdateAccountsRequest} request
      * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -389,9 +389,9 @@ export declare class Accounts {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.accounts.accountUpdateAccount("accountId")
+     *     await client.accounts.update("accountId")
      */
-    accountUpdateAccount(accountId: string, request?: UnlimitedMessagingApi.AccountUpdateAccountRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.AccountUpdateAccountResponse>;
-    private __accountUpdateAccount;
+    update(accountId: string, request?: UnlimitedMessagingApi.UpdateAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.UpdateAccountsResponse>;
+    private __update;
     protected _getAuthorizationHeader(): Promise<string>;
 }

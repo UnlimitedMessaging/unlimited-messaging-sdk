@@ -36,16 +36,16 @@ export declare class ApiKeys {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.apiKeys.apiKeyList()
+     *     await client.apiKeys.list()
      */
-    apiKeyList(requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ApiKeyListResponseItem[]>;
-    private __apiKeyList;
+    list(requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListApiKeysResponseItem[]>;
+    private __list;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
      *
      * Generates a new API key for the authenticated user. The raw `key` value is only returned once — store it securely.
      *
-     * @param {UnlimitedMessagingApi.ApiKeyCreateRequest} request
+     * @param {UnlimitedMessagingApi.CreateApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -53,19 +53,19 @@ export declare class ApiKeys {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.apiKeys.apiKeyCreate({
+     *     await client.apiKeys.create({
      *         name: "name"
      *     })
      */
-    apiKeyCreate(request: UnlimitedMessagingApi.ApiKeyCreateRequest, requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ApiKeyCreateResponse>;
-    private __apiKeyCreate;
+    create(request: UnlimitedMessagingApi.CreateApiKeysRequest, requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.CreateApiKeysResponse>;
+    private __create;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
      *
      * Permanently revokes an API key by ID. The key is immediately invalidated and cannot be restored.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.ApiKeyRevokeRequest} request
+     * @param {UnlimitedMessagingApi.RevokeApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -73,9 +73,9 @@ export declare class ApiKeys {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.apiKeys.apiKeyRevoke("id")
+     *     await client.apiKeys.revoke("id")
      */
-    apiKeyRevoke(id: string, request?: UnlimitedMessagingApi.ApiKeyRevokeRequest, requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<void>;
-    private __apiKeyRevoke;
+    revoke(id: string, request?: UnlimitedMessagingApi.RevokeApiKeysRequest, requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<void>;
+    private __revoke;
     protected _getAuthorizationHeader(): Promise<string>;
 }

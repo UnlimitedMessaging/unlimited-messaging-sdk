@@ -1,2 +1,2 @@
-export * from "./ApiKeyListResponseItem";
-export * from "./ApiKeyCreateResponse";
+export * from "./ListApiKeysResponseItem";
+export * from "./CreateApiKeysResponse";

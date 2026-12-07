@@ -1,1 +1,1 @@
-export { MessageSendRequest } from "./MessageSendRequest";
+export { SendMessagesRequest } from "./SendMessagesRequest";

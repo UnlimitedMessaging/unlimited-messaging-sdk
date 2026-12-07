@@ -6,7 +6,7 @@ import typing
 from .utilities import validate_response
 
 
-async def test_message_find_all(
+async def test_list_(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -146,14 +146,14 @@ async def test_message_find_all(
         "limit": "integer",
         "totalPages": "integer",
     }
-    response = client.messages.message_find_all()
+    response = client.messages.list()
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.messages.message_find_all()
+    async_response = await async_client.messages.list()
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_message_send(
+async def test_send(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -399,14 +399,14 @@ async def test_message_send(
             },
         ),
     }
-    response = client.messages.message_send()
+    response = client.messages.send()
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.messages.message_send()
+    async_response = await async_client.messages.send()
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_message_find_conversations(
+async def test_list_conversations(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -468,14 +468,14 @@ async def test_message_find_conversations(
         "limit": "integer",
         "totalPages": "integer",
     }
-    response = client.messages.message_find_conversations()
+    response = client.messages.list_conversations()
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.messages.message_find_conversations()
+    async_response = await async_client.messages.list_conversations()
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_message_find_one(
+async def test_get(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -596,14 +596,14 @@ async def test_message_find_one(
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
-    response = client.messages.message_find_one(id="id")
+    response = client.messages.get(id="id")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.messages.message_find_one(id="id")
+    async_response = await async_client.messages.get(id="id")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_message_get_status_history(
+async def test_get_status_history(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -640,8 +640,8 @@ async def test_message_get_status_history(
             },
         ),
     }
-    response = client.messages.message_get_status_history(id="id")
+    response = client.messages.get_status_history(id="id")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.messages.message_get_status_history(id="id")
+    async_response = await async_client.messages.get_status_history(id="id")
     validate_response(async_response, expected_response, expected_types)

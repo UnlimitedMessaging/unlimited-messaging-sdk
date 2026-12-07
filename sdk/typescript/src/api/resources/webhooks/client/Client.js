@@ -373,12 +373,12 @@ class Webhooks {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointList()
+     *     await client.webhooks.list()
      */
-    webhookEndpointList(requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__webhookEndpointList(requestOptions));
+    list(requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
     }
-    __webhookEndpointList(requestOptions) {
+    __list(requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -394,7 +394,7 @@ class Webhooks {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.WebhookEndpointListResponse.parseOrThrow(_response.body, {
+                    data: serializers.ListWebhooksResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -439,7 +439,7 @@ class Webhooks {
      *
      * Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. Requires the Max plan.
      *
-     * @param {UnlimitedMessagingApi.WebhookEndpointCreateRequest} request
+     * @param {UnlimitedMessagingApi.CreateWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -447,15 +447,15 @@ class Webhooks {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointCreate({
+     *     await client.webhooks.create({
      *         url: "url",
      *         eventTypes: ["message.received"]
      *     })
      */
-    webhookEndpointCreate(request, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__webhookEndpointCreate(request, requestOptions));
+    create(request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
-    __webhookEndpointCreate(request, requestOptions) {
+    __create(request, requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -464,7 +464,7 @@ class Webhooks {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.WebhookEndpointCreateRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.CreateWebhooksRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -472,7 +472,7 @@ class Webhooks {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.WebhookEndpointCreateResponse.parseOrThrow(_response.body, {
+                    data: serializers.CreateWebhooksResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -520,7 +520,7 @@ class Webhooks {
      * No description provided
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.WebhookEndpointFindOneRequest} request
+     * @param {UnlimitedMessagingApi.GetWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -528,12 +528,12 @@ class Webhooks {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointFindOne("id")
+     *     await client.webhooks.get("id")
      */
-    webhookEndpointFindOne(id, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__webhookEndpointFindOne(id, request, requestOptions));
+    get(id, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__get(id, request, requestOptions));
     }
-    __webhookEndpointFindOne(id_1) {
+    __get(id_1) {
         return __awaiter(this, arguments, void 0, function* (id, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -549,7 +549,7 @@ class Webhooks {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.WebhookEndpointFindOneResponse.parseOrThrow(_response.body, {
+                    data: serializers.GetWebhooksResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -597,7 +597,7 @@ class Webhooks {
      * Permanently deletes the endpoint and its delivery history.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.WebhookEndpointDeleteRequest} request
+     * @param {UnlimitedMessagingApi.DeleteWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -605,12 +605,12 @@ class Webhooks {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointDelete("id")
+     *     await client.webhooks.delete("id")
      */
-    webhookEndpointDelete(id, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__webhookEndpointDelete(id, request, requestOptions));
+    delete(id, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__delete(id, request, requestOptions));
     }
-    __webhookEndpointDelete(id_1) {
+    __delete(id_1) {
         return __awaiter(this, arguments, void 0, function* (id, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -666,7 +666,7 @@ class Webhooks {
      * Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.WebhookEndpointUpdateRequest} request
+     * @param {UnlimitedMessagingApi.UpdateWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -675,12 +675,12 @@ class Webhooks {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.webhooks.webhookEndpointUpdate("id")
+     *     await client.webhooks.update("id")
      */
-    webhookEndpointUpdate(id, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__webhookEndpointUpdate(id, request, requestOptions));
+    update(id, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__update(id, request, requestOptions));
     }
-    __webhookEndpointUpdate(id_1) {
+    __update(id_1) {
         return __awaiter(this, arguments, void 0, function* (id, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -689,7 +689,7 @@ class Webhooks {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.WebhookEndpointUpdateRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.UpdateWebhooksRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -697,7 +697,7 @@ class Webhooks {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.WebhookEndpointUpdateResponse.parseOrThrow(_response.body, {
+                    data: serializers.UpdateWebhooksResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,

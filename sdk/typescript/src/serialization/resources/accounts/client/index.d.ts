@@ -1,2 +1,2 @@
-export * as accountListAccounts from "./accountListAccounts";
+export * as list from "./list";
 export * from "./requests";

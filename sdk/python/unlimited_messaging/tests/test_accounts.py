@@ -4,13 +4,13 @@ from unlimited_messaging import UnlimitedMessagingApi
 from unlimited_messaging import AsyncUnlimitedMessagingApi
 import typing
 from .utilities import validate_response
-from unlimited_messaging.accounts import AccountTestEmailRequestImap
-from unlimited_messaging.accounts import AccountTestEmailRequestSmtp
-from unlimited_messaging.accounts import AccountConnectEmailRequestImap
-from unlimited_messaging.accounts import AccountConnectEmailRequestSmtp
+from unlimited_messaging.accounts import TestEmailAccountsRequestImap
+from unlimited_messaging.accounts import TestEmailAccountsRequestSmtp
+from unlimited_messaging.accounts import ConnectEmailAccountsRequestImap
+from unlimited_messaging.accounts import ConnectEmailAccountsRequestSmtp
 
 
-async def test_account_list_accounts(
+async def test_list_(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = [
@@ -62,26 +62,26 @@ async def test_account_list_accounts(
             }
         },
     )
-    response = client.accounts.account_list_accounts()
+    response = client.accounts.list()
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_list_accounts()
+    async_response = await async_client.accounts.list()
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_link_account(
+async def test_link(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {"accountId": "accountId"}
     expected_types: typing.Any = {"accountId": None}
-    response = client.accounts.account_link_account()
+    response = client.accounts.link()
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_link_account()
+    async_response = await async_client.accounts.link()
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_email_autoconfig(
+async def test_email_autoconfig(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -100,36 +100,36 @@ async def test_account_email_autoconfig(
         "appendSent": None,
         "oauthRequired": None,
     }
-    response = client.accounts.account_email_autoconfig(email="email")
+    response = client.accounts.email_autoconfig(email="email")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_email_autoconfig(email="email")
+    async_response = await async_client.accounts.email_autoconfig(email="email")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_test_email(
+async def test_test_email(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {"ok": True, "sentFolder": "sentFolder"}
     expected_types: typing.Any = {"ok": None, "sentFolder": None}
-    response = client.accounts.account_test_email(
+    response = client.accounts.test_email(
         address="address",
         password="password",
-        imap=AccountTestEmailRequestImap(host="host", port=1, security="tls"),
-        smtp=AccountTestEmailRequestSmtp(host="host", port=1, security="tls"),
+        imap=TestEmailAccountsRequestImap(host="host", port=1, security="tls"),
+        smtp=TestEmailAccountsRequestSmtp(host="host", port=1, security="tls"),
     )
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_test_email(
+    async_response = await async_client.accounts.test_email(
         address="address",
         password="password",
-        imap=AccountTestEmailRequestImap(host="host", port=1, security="tls"),
-        smtp=AccountTestEmailRequestSmtp(host="host", port=1, security="tls"),
+        imap=TestEmailAccountsRequestImap(host="host", port=1, security="tls"),
+        smtp=TestEmailAccountsRequestSmtp(host="host", port=1, security="tls"),
     )
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_connect_email(
+async def test_connect_email(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -174,24 +174,24 @@ async def test_account_connect_email(
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
-    response = client.accounts.account_connect_email(
+    response = client.accounts.connect_email(
         address="address",
         password="password",
-        imap=AccountConnectEmailRequestImap(host="host", port=1, security="tls"),
-        smtp=AccountConnectEmailRequestSmtp(host="host", port=1, security="tls"),
+        imap=ConnectEmailAccountsRequestImap(host="host", port=1, security="tls"),
+        smtp=ConnectEmailAccountsRequestSmtp(host="host", port=1, security="tls"),
     )
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_connect_email(
+    async_response = await async_client.accounts.connect_email(
         address="address",
         password="password",
-        imap=AccountConnectEmailRequestImap(host="host", port=1, security="tls"),
-        smtp=AccountConnectEmailRequestSmtp(host="host", port=1, security="tls"),
+        imap=ConnectEmailAccountsRequestImap(host="host", port=1, security="tls"),
+        smtp=ConnectEmailAccountsRequestSmtp(host="host", port=1, security="tls"),
     )
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_reconnect_email(
+async def test_reconnect_email(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -236,64 +236,60 @@ async def test_account_reconnect_email(
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
-    response = client.accounts.account_reconnect_email(
+    response = client.accounts.reconnect_email(
         account_id="accountId", password="password"
     )
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_reconnect_email(
+    async_response = await async_client.accounts.reconnect_email(
         account_id="accountId", password="password"
     )
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_get_challenge(
+async def test_get_challenge(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
         "challenge": {"data": "data", "expiresAt": "2024-01-15T09:30:00Z", "kind": "qr"}
     }
     expected_types: typing.Any = {"challenge": "no_validate"}
-    response = client.accounts.account_get_challenge(account_id="accountId")
+    response = client.accounts.get_challenge(account_id="accountId")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_get_challenge(
-        account_id="accountId"
-    )
+    async_response = await async_client.accounts.get_challenge(account_id="accountId")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_get_qr_code(
+async def test_get_qr_code(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {"qrCode": "qrCode"}
     expected_types: typing.Any = {"qrCode": None}
-    response = client.accounts.account_get_qr_code(account_id="accountId")
+    response = client.accounts.get_qr_code(account_id="accountId")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_get_qr_code(
-        account_id="accountId"
-    )
+    async_response = await async_client.accounts.get_qr_code(account_id="accountId")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_request_history(
+async def test_request_history(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {"requested": True}
     expected_types: typing.Any = {"requested": None}
-    response = client.accounts.account_request_history(
+    response = client.accounts.request_history(
         account_id="accountId", external_id="externalId"
     )
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_request_history(
+    async_response = await async_client.accounts.request_history(
         account_id="accountId", external_id="externalId"
     )
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_list_groups(
+async def test_list_groups(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -302,16 +298,14 @@ async def test_account_list_groups(
     expected_types: typing.Any = {
         "data": ("list", {0: {"id": None, "name": None, "memberCount": "integer"}})
     }
-    response = client.accounts.account_list_groups(account_id="accountId")
+    response = client.accounts.list_groups(account_id="accountId")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_list_groups(
-        account_id="accountId"
-    )
+    async_response = await async_client.accounts.list_groups(account_id="accountId")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_get_group(
+async def test_get_group(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -349,18 +343,16 @@ async def test_account_get_group(
             },
         ),
     }
-    response = client.accounts.account_get_group(
-        account_id="accountId", group_id="groupId"
-    )
+    response = client.accounts.get_group(account_id="accountId", group_id="groupId")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_get_group(
+    async_response = await async_client.accounts.get_group(
         account_id="accountId", group_id="groupId"
     )
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_get_account(
+async def test_get(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -405,31 +397,29 @@ async def test_account_get_account(
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
-    response = client.accounts.account_get_account(account_id="accountId")
+    response = client.accounts.get(account_id="accountId")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_get_account(
-        account_id="accountId"
-    )
+    async_response = await async_client.accounts.get(account_id="accountId")
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_account_unlink_account(
+async def test_unlink(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     # Type ignore to avoid mypy complaining about the function not being meant to return a value
     assert (
-        client.accounts.account_unlink_account(account_id="accountId")  # type: ignore[func-returns-value]
+        client.accounts.unlink(account_id="accountId")  # type: ignore[func-returns-value]
         is None
     )
 
     assert (
-        await async_client.accounts.account_unlink_account(account_id="accountId")  # type: ignore[func-returns-value]
+        await async_client.accounts.unlink(account_id="accountId")  # type: ignore[func-returns-value]
         is None
     )
 
 
-async def test_account_update_account(
+async def test_update(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
     expected_response: typing.Any = {
@@ -474,10 +464,8 @@ async def test_account_update_account(
         "createdAt": "datetime",
         "updatedAt": "datetime",
     }
-    response = client.accounts.account_update_account(account_id="accountId")
+    response = client.accounts.update(account_id="accountId")
     validate_response(response, expected_response, expected_types)
 
-    async_response = await async_client.accounts.account_update_account(
-        account_id="accountId"
-    )
+    async_response = await async_client.accounts.update(account_id="accountId")
     validate_response(async_response, expected_response, expected_types)

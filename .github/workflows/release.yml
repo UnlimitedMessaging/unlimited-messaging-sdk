@@ -41,6 +41,11 @@ jobs:
           OPENAPI=false
           if grep -qx "openapi.yaml" <<< "$CHANGED"; then OPENAPI=true; fi
 
+          # The Fern config (generators, method name overrides) shapes the
+          # generated code just like the spec does.
+          FERN=false
+          if grep -q "^fern/" <<< "$CHANGED"; then FERN=true; fi
+
           # A hand-written change under sdk/ (outside the generated code) must
           # still release, even when the spec did not move.
           SOURCE=false
@@ -55,6 +60,7 @@ jobs:
           fi
 
           echo "openapi_changed=$OPENAPI" >> $GITHUB_OUTPUT
+          echo "fern_changed=$FERN" >> $GITHUB_OUTPUT
           echo "should_release=$RELEASE" >> $GITHUB_OUTPUT
           echo "openapi=$OPENAPI source=$SOURCE -> release=$RELEASE"
 
@@ -71,10 +77,17 @@ jobs:
             echo "EOFMARKER"
           } >> $GITHUB_ENV
 
+      - name: Check every operation has a short SDK method name
+        # A new endpoint synced from the private API without an entry in
+        # fern/openapi-overrides.yml would ship as thing.thingDoStuff: stop here.
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml
+          python3 scripts/check-overrides.py
+
       - name: Install Fern & regenerate SDKs
         # Also on a manual run, so re-running a failed release regenerates
         # the SDKs from the current spec instead of publishing stale code.
-        if: steps.detect.outputs.openapi_changed == 'true' || github.event_name == 'workflow_dispatch'
+        if: steps.detect.outputs.openapi_changed == 'true' || steps.detect.outputs.fern_changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
           # The CLI pinned in fern.config.json, never the latest: an unpinned
           # install broke every release on 2026-11-14, when Fern 5.215.0 began
@@ -126,10 +139,18 @@ jobs:
           # The one version every package was just published at. Previously this
           # read the TypeScript SDK's package.json regardless of what actually
           # shipped, so a release that did not move it reused the existing tag and failed.
-          echo "RELEASE_VERSION=${{ steps.version.outputs.version }}" >> $GITHUB_ENV
+          VERSION="${{ steps.version.outputs.version }}"
+          echo "RELEASE_VERSION=$VERSION" >> $GITHUB_ENV
           NOTES=""
 
-          if [ -n "$OPENAPI_DIFF" ] && [ -n "$GEMINI_API_KEY" ]; then
+          # A hand-written CHANGELOG entry for this exact version (e.g. a
+          # breaking release with a migration table) wins over generated notes.
+          if grep -q "^## \[$VERSION\]" CHANGELOG.md; then
+            NOTES=$(awk -v h="## [$VERSION]" 'index($0, h) == 1 {on=1; next} on && /^## \[/ {exit} on {print}' CHANGELOG.md)
+            echo "HANDWRITTEN_NOTES=true" >> $GITHUB_ENV
+          fi
+
+          if [ -z "$NOTES" ] && [ -n "$OPENAPI_DIFF" ] && [ -n "$GEMINI_API_KEY" ]; then
             NOTES=$(curl -sf \
               "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$GEMINI_API_KEY" \
               -H "Content-Type: application/json" \
@@ -165,7 +186,8 @@ jobs:
             --latest
 
       - name: Update CHANGELOG.md
-        if: steps.detect.outputs.should_release == 'true'
+        # Not when the entry was written by hand: it is already there.
+        if: steps.detect.outputs.should_release == 'true' && env.HANDWRITTEN_NOTES != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

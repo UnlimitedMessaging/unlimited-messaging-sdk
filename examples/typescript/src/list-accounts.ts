@@ -5,7 +5,7 @@ const client = new UnlimitedMessagingApiClient({
 });
 
 // Every linked account: WhatsApp numbers, mailboxes and Android phones (SMS)
-const accounts = await client.accounts.accountListAccounts();
+const accounts = await client.accounts.list();
 
 for (const account of accounts) {
   console.log(`${account.id}  ${account.channel}  ${account.status}  ${account.phone ?? account.name ?? ""}`);

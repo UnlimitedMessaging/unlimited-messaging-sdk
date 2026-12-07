@@ -6,7 +6,6 @@ import * as core from "./core";
 import { Media } from "./api/resources/media/client/Client";
 import { Messages } from "./api/resources/messages/client/Client";
 import { Accounts } from "./api/resources/accounts/client/Client";
-import { SiMsDeprecated } from "./api/resources/siMsDeprecated/client/Client";
 import { Webhooks } from "./api/resources/webhooks/client/Client";
 import { ApiKeys } from "./api/resources/apiKeys/client/Client";
 export declare namespace UnlimitedMessagingApiClient {
@@ -32,14 +31,12 @@ export declare class UnlimitedMessagingApiClient {
     protected _media: Media | undefined;
     protected _messages: Messages | undefined;
     protected _accounts: Accounts | undefined;
-    protected _siMsDeprecated: SiMsDeprecated | undefined;
     protected _webhooks: Webhooks | undefined;
     protected _apiKeys: ApiKeys | undefined;
     constructor(_options: UnlimitedMessagingApiClient.Options);
     get media(): Media;
     get messages(): Messages;
     get accounts(): Accounts;
-    get siMsDeprecated(): SiMsDeprecated;
     get webhooks(): Webhooks;
     get apiKeys(): ApiKeys;
 }

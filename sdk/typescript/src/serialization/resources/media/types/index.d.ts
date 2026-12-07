@@ -1,1 +1,1 @@
-export * from "./MediaUploadResponse";
+export * from "./UploadMediaResponse";

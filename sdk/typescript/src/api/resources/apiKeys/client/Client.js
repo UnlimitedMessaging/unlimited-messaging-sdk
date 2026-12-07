@@ -70,12 +70,12 @@ class ApiKeys {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.apiKeys.apiKeyList()
+     *     await client.apiKeys.list()
      */
-    apiKeyList(requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__apiKeyList(requestOptions));
+    list(requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__list(requestOptions));
     }
-    __apiKeyList(requestOptions) {
+    __list(requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -91,7 +91,7 @@ class ApiKeys {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.apiKeys.apiKeyList.Response.parseOrThrow(_response.body, {
+                    data: serializers.apiKeys.list.Response.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -136,7 +136,7 @@ class ApiKeys {
      *
      * Generates a new API key for the authenticated user. The raw `key` value is only returned once — store it securely.
      *
-     * @param {UnlimitedMessagingApi.ApiKeyCreateRequest} request
+     * @param {UnlimitedMessagingApi.CreateApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
@@ -144,14 +144,14 @@ class ApiKeys {
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
      *
      * @example
-     *     await client.apiKeys.apiKeyCreate({
+     *     await client.apiKeys.create({
      *         name: "name"
      *     })
      */
-    apiKeyCreate(request, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__apiKeyCreate(request, requestOptions));
+    create(request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__create(request, requestOptions));
     }
-    __apiKeyCreate(request, requestOptions) {
+    __create(request, requestOptions) {
         return __awaiter(this, void 0, void 0, function* () {
             var _a, _b;
             const _response = yield core.fetcher({
@@ -160,7 +160,7 @@ class ApiKeys {
                 headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
                 contentType: "application/json",
                 requestType: "json",
-                body: serializers.ApiKeyCreateRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
+                body: serializers.CreateApiKeysRequest.jsonOrThrow(request, { unrecognizedObjectKeys: "strip" }),
                 timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
                 maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
                 withCredentials: true,
@@ -168,7 +168,7 @@ class ApiKeys {
             });
             if (_response.ok) {
                 return {
-                    data: serializers.ApiKeyCreateResponse.parseOrThrow(_response.body, {
+                    data: serializers.CreateApiKeysResponse.parseOrThrow(_response.body, {
                         unrecognizedObjectKeys: "passthrough",
                         allowUnrecognizedUnionMembers: true,
                         allowUnrecognizedEnumValues: true,
@@ -216,7 +216,7 @@ class ApiKeys {
      * Permanently revokes an API key by ID. The key is immediately invalidated and cannot be restored.
      *
      * @param {string} id
-     * @param {UnlimitedMessagingApi.ApiKeyRevokeRequest} request
+     * @param {UnlimitedMessagingApi.RevokeApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
@@ -224,12 +224,12 @@ class ApiKeys {
      * @throws {@link UnlimitedMessagingApi.NotFoundError}
      *
      * @example
-     *     await client.apiKeys.apiKeyRevoke("id")
+     *     await client.apiKeys.revoke("id")
      */
-    apiKeyRevoke(id, request = {}, requestOptions) {
-        return core.HttpResponsePromise.fromPromise(this.__apiKeyRevoke(id, request, requestOptions));
+    revoke(id, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__revoke(id, request, requestOptions));
     }
-    __apiKeyRevoke(id_1) {
+    __revoke(id_1) {
         return __awaiter(this, arguments, void 0, function* (id, request = {}, requestOptions) {
             var _a, _b;
             const _response = yield core.fetcher({

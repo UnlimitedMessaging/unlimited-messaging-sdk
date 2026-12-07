@@ -1,5 +1,5 @@
-export { AccountTestEmailRequest } from "./AccountTestEmailRequest";
-export { AccountConnectEmailRequest } from "./AccountConnectEmailRequest";
-export { AccountReconnectEmailRequest } from "./AccountReconnectEmailRequest";
-export { AccountRequestHistoryRequest } from "./AccountRequestHistoryRequest";
-export { AccountUpdateAccountRequest } from "./AccountUpdateAccountRequest";
+export { TestEmailAccountsRequest } from "./TestEmailAccountsRequest";
+export { ConnectEmailAccountsRequest } from "./ConnectEmailAccountsRequest";
+export { ReconnectEmailAccountsRequest } from "./ReconnectEmailAccountsRequest";
+export { RequestHistoryAccountsRequest } from "./RequestHistoryAccountsRequest";
+export { UpdateAccountsRequest } from "./UpdateAccountsRequest";

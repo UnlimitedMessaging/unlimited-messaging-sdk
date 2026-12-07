@@ -1,6 +1,8 @@
 api:
   specs:
     - openapi: ../openapi.yaml
+      # Short SDK method names (messages.send, accounts.list...): see the file.
+      overrides: ./openapi-overrides.yml
 
 groups:
   sdk:

@@ -1,5 +1,5 @@
-export { type MessageFindAllRequest } from "./MessageFindAllRequest";
-export { type MessageSendRequest } from "./MessageSendRequest";
-export { type MessageFindConversationsRequest } from "./MessageFindConversationsRequest";
-export { type MessageFindOneRequest } from "./MessageFindOneRequest";
-export { type MessageGetStatusHistoryRequest } from "./MessageGetStatusHistoryRequest";
+export { type ListMessagesRequest } from "./ListMessagesRequest";
+export { type SendMessagesRequest } from "./SendMessagesRequest";
+export { type ListConversationsMessagesRequest } from "./ListConversationsMessagesRequest";
+export { type GetMessagesRequest } from "./GetMessagesRequest";
+export { type GetStatusHistoryMessagesRequest } from "./GetStatusHistoryMessagesRequest";

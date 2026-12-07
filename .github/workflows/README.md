@@ -5,7 +5,9 @@
 Runs on every push to `main` and on a manual run (**Actions > Release SDKs > Run workflow**). It releases when `openapi.yaml` changed, when a hand-written file under `sdk/` changed (outside `sdk/wordpress/`), or on a manual run:
 
 ```text
-openapi.yaml changed (or manual run)
+scripts/check-overrides.py
+  -> every operation in openapi.yaml has a short SDK name in fern/openapi-overrides.yml
+openapi.yaml or fern/ changed (or manual run)
   -> Fern regenerates the TypeScript and Python SDKs
 _version.sh
   -> next version = max(local manifests, published registries) with the patch bumped,
@@ -14,6 +16,12 @@ _publish-typescript.sh  -> npm publish --provenance
 _publish-python.sh      -> PyPI
   -> commit the regenerated code and version, GitHub release, CHANGELOG.md
 ```
+
+A hand-written `## [X.Y.Z]` entry already in `CHANGELOG.md` for the version being released is used as the GitHub release notes and left as is; otherwise the notes are generated from the spec diff and inserted.
+
+## `check-overrides.yml`
+
+Runs `scripts/check-overrides.py` on pull requests touching `openapi.yaml` or `fern/`, so a spec sync PR adding an endpoint without a short SDK name fails before it is merged.
 
 ## `wordpress.yml`: WordPress plugin
 

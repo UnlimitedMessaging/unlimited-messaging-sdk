@@ -1,1 +1,1 @@
-export { ApiKeyCreateRequest } from "./ApiKeyCreateRequest";
+export { CreateApiKeysRequest } from "./CreateApiKeysRequest";

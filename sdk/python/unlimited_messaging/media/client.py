@@ -4,7 +4,7 @@ import typing
 from ..core.client_wrapper import SyncClientWrapper
 from .. import core
 from ..core.request_options import RequestOptions
-from .types.media_upload_response import MediaUploadResponse
+from .types.upload_media_response import UploadMediaResponse
 from ..core.pydantic_utilities import parse_obj_as
 from ..errors.bad_request_error import BadRequestError
 from ..errors.unauthorized_error import UnauthorizedError
@@ -26,7 +26,7 @@ class MediaClient:
         *,
         file: core.File,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MediaUploadResponse:
+    ) -> UploadMediaResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -42,7 +42,7 @@ class MediaClient:
 
         Returns
         -------
-        MediaUploadResponse
+        UploadMediaResponse
 
 
         Examples
@@ -67,9 +67,9 @@ class MediaClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MediaUploadResponse,
+                    UploadMediaResponse,
                     parse_obj_as(
-                        type_=MediaUploadResponse,  # type: ignore
+                        type_=UploadMediaResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -118,7 +118,7 @@ class AsyncMediaClient:
         *,
         file: core.File,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> MediaUploadResponse:
+    ) -> UploadMediaResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -134,7 +134,7 @@ class AsyncMediaClient:
 
         Returns
         -------
-        MediaUploadResponse
+        UploadMediaResponse
 
 
         Examples
@@ -167,9 +167,9 @@ class AsyncMediaClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    MediaUploadResponse,
+                    UploadMediaResponse,
                     parse_obj_as(
-                        type_=MediaUploadResponse,  # type: ignore
+                        type_=UploadMediaResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

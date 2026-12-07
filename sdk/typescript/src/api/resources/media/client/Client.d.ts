@@ -42,7 +42,7 @@ export declare class Media {
      * @example
      *     await client.media.upload(fs.createReadStream("/path/to/your/file"))
      */
-    upload(file: File | fs.ReadStream | Blob, requestOptions?: Media.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.MediaUploadResponse>;
+    upload(file: File | fs.ReadStream | Blob, requestOptions?: Media.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.UploadMediaResponse>;
     private __upload;
     protected _getAuthorizationHeader(): Promise<string>;
 }

@@ -3,40 +3,44 @@
 import typing
 from ..core.client_wrapper import SyncClientWrapper
 from ..core.request_options import RequestOptions
-from .types.account_list_accounts_response_item import AccountListAccountsResponseItem
+from .types.list_accounts_response_item import ListAccountsResponseItem
 from ..core.pydantic_utilities import parse_obj_as
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.forbidden_error import ForbiddenError
 from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
-from .types.account_link_account_request_mode import AccountLinkAccountRequestMode
-from .types.account_link_account_response import AccountLinkAccountResponse
+from .types.link_accounts_request_mode import LinkAccountsRequestMode
+from .types.link_accounts_response import LinkAccountsResponse
 from ..errors.service_unavailable_error import ServiceUnavailableError
-from .types.account_email_autoconfig_response import AccountEmailAutoconfigResponse
+from .types.email_autoconfig_accounts_response import EmailAutoconfigAccountsResponse
 from ..errors.bad_request_error import BadRequestError
-from .types.account_test_email_request_imap import AccountTestEmailRequestImap
-from .types.account_test_email_request_smtp import AccountTestEmailRequestSmtp
-from .types.account_test_email_response import AccountTestEmailResponse
+from .types.test_email_accounts_request_imap import TestEmailAccountsRequestImap
+from .types.test_email_accounts_request_smtp import TestEmailAccountsRequestSmtp
+from .types.test_email_accounts_response import TestEmailAccountsResponse
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
-from .types.account_connect_email_request_imap import AccountConnectEmailRequestImap
-from .types.account_connect_email_request_smtp import AccountConnectEmailRequestSmtp
-from .types.account_connect_email_response import AccountConnectEmailResponse
+from .types.connect_email_accounts_request_imap import ConnectEmailAccountsRequestImap
+from .types.connect_email_accounts_request_smtp import ConnectEmailAccountsRequestSmtp
+from .types.connect_email_accounts_response import ConnectEmailAccountsResponse
 from ..errors.conflict_error import ConflictError
-from .types.account_reconnect_email_request_imap import AccountReconnectEmailRequestImap
-from .types.account_reconnect_email_request_smtp import AccountReconnectEmailRequestSmtp
-from .types.account_reconnect_email_response import AccountReconnectEmailResponse
+from .types.reconnect_email_accounts_request_imap import (
+    ReconnectEmailAccountsRequestImap,
+)
+from .types.reconnect_email_accounts_request_smtp import (
+    ReconnectEmailAccountsRequestSmtp,
+)
+from .types.reconnect_email_accounts_response import ReconnectEmailAccountsResponse
 from ..core.jsonable_encoder import jsonable_encoder
 from ..errors.not_found_error import NotFoundError
-from .types.account_get_challenge_response import AccountGetChallengeResponse
-from .types.account_get_qr_code_response import AccountGetQrCodeResponse
-from .types.account_request_history_response import AccountRequestHistoryResponse
-from .types.account_list_groups_response import AccountListGroupsResponse
-from .types.account_get_group_response import AccountGetGroupResponse
-from .types.account_get_account_response import AccountGetAccountResponse
-from .types.account_update_account_request_audio_transcription import (
-    AccountUpdateAccountRequestAudioTranscription,
+from .types.get_challenge_accounts_response import GetChallengeAccountsResponse
+from .types.get_qr_code_accounts_response import GetQrCodeAccountsResponse
+from .types.request_history_accounts_response import RequestHistoryAccountsResponse
+from .types.list_groups_accounts_response import ListGroupsAccountsResponse
+from .types.get_group_accounts_response import GetGroupAccountsResponse
+from .types.get_accounts_response import GetAccountsResponse
+from .types.update_accounts_request_audio_transcription import (
+    UpdateAccountsRequestAudioTranscription,
 )
-from .types.account_update_account_response import AccountUpdateAccountResponse
+from .types.update_accounts_response import UpdateAccountsResponse
 from ..core.client_wrapper import AsyncClientWrapper
 
 # this is used as the default value for optional parameters
@@ -47,9 +51,9 @@ class AccountsClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    def account_list_accounts(
+    def list(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> typing.List[AccountListAccountsResponseItem]:
+    ) -> typing.List[ListAccountsResponseItem]:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -62,7 +66,7 @@ class AccountsClient:
 
         Returns
         -------
-        typing.List[AccountListAccountsResponseItem]
+        typing.List[ListAccountsResponseItem]
 
 
         Examples
@@ -72,7 +76,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_list_accounts()
+        client.accounts.list()
         """
         _response = self._client_wrapper.httpx_client.request(
             "account",
@@ -82,9 +86,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    typing.List[AccountListAccountsResponseItem],
+                    typing.List[ListAccountsResponseItem],
                     parse_obj_as(
-                        type_=typing.List[AccountListAccountsResponseItem],  # type: ignore
+                        type_=typing.List[ListAccountsResponseItem],  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -113,15 +117,15 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_link_account(
+    def link(
         self,
         *,
-        mode: typing.Optional[AccountLinkAccountRequestMode] = None,
+        mode: typing.Optional[LinkAccountsRequestMode] = None,
         new: typing.Optional[bool] = None,
         sync_history: typing.Optional[bool] = None,
         external_ref: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountLinkAccountResponse:
+    ) -> LinkAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -129,7 +133,7 @@ class AccountsClient:
 
         Parameters
         ----------
-        mode : typing.Optional[AccountLinkAccountRequestMode]
+        mode : typing.Optional[LinkAccountsRequestMode]
             Connection method. Both "stable" and "beta" use the same underlying transport (whatsmeow). The two values are kept for backwards compatibility. Defaults to "stable".
 
         new : typing.Optional[bool]
@@ -146,7 +150,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountLinkAccountResponse
+        LinkAccountsResponse
 
 
         Examples
@@ -156,7 +160,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_link_account()
+        client.accounts.link()
         """
         _response = self._client_wrapper.httpx_client.request(
             "account/link",
@@ -172,9 +176,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountLinkAccountResponse,
+                    LinkAccountsResponse,
                     parse_obj_as(
-                        type_=AccountLinkAccountResponse,  # type: ignore
+                        type_=LinkAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -213,9 +217,9 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_email_autoconfig(
+    def email_autoconfig(
         self, *, email: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> AccountEmailAutoconfigResponse:
+    ) -> EmailAutoconfigAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -231,7 +235,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountEmailAutoconfigResponse
+        EmailAutoconfigAccountsResponse
 
 
         Examples
@@ -241,7 +245,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_email_autoconfig(
+        client.accounts.email_autoconfig(
             email="email",
         )
         """
@@ -256,9 +260,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountEmailAutoconfigResponse,
+                    EmailAutoconfigAccountsResponse,
                     parse_obj_as(
-                        type_=AccountEmailAutoconfigResponse,  # type: ignore
+                        type_=EmailAutoconfigAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -307,17 +311,17 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_test_email(
+    def test_email(
         self,
         *,
         address: str,
         password: str,
-        imap: AccountTestEmailRequestImap,
-        smtp: AccountTestEmailRequestSmtp,
+        imap: TestEmailAccountsRequestImap,
+        smtp: TestEmailAccountsRequestSmtp,
         username: typing.Optional[str] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountTestEmailResponse:
+    ) -> TestEmailAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -331,10 +335,10 @@ class AccountsClient:
         password : str
             Mailbox password. For Gmail, iCloud and Yahoo this must be an app password, not the account password. It is stored encrypted by the mail service and never returned.
 
-        imap : AccountTestEmailRequestImap
+        imap : TestEmailAccountsRequestImap
             Incoming mail server (IMAP).
 
-        smtp : AccountTestEmailRequestSmtp
+        smtp : TestEmailAccountsRequestSmtp
             Outgoing mail server (SMTP).
 
         username : typing.Optional[str]
@@ -348,29 +352,29 @@ class AccountsClient:
 
         Returns
         -------
-        AccountTestEmailResponse
+        TestEmailAccountsResponse
 
 
         Examples
         --------
         from unlimited_messaging import UnlimitedMessagingApi
         from unlimited_messaging.accounts import (
-            AccountTestEmailRequestImap,
-            AccountTestEmailRequestSmtp,
+            TestEmailAccountsRequestImap,
+            TestEmailAccountsRequestSmtp,
         )
 
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_test_email(
+        client.accounts.test_email(
             address="address",
             password="password",
-            imap=AccountTestEmailRequestImap(
+            imap=TestEmailAccountsRequestImap(
                 host="host",
                 port=1,
                 security="tls",
             ),
-            smtp=AccountTestEmailRequestSmtp(
+            smtp=TestEmailAccountsRequestSmtp(
                 host="host",
                 port=1,
                 security="tls",
@@ -394,9 +398,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountTestEmailResponse,
+                    TestEmailAccountsResponse,
                     parse_obj_as(
-                        type_=AccountTestEmailResponse,  # type: ignore
+                        type_=TestEmailAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -445,20 +449,20 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_connect_email(
+    def connect_email(
         self,
         *,
         address: str,
         password: str,
-        imap: AccountConnectEmailRequestImap,
-        smtp: AccountConnectEmailRequestSmtp,
+        imap: ConnectEmailAccountsRequestImap,
+        smtp: ConnectEmailAccountsRequestSmtp,
         username: typing.Optional[str] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
         sender_name: typing.Optional[str] = OMIT,
         external_ref: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountConnectEmailResponse:
+    ) -> ConnectEmailAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -472,10 +476,10 @@ class AccountsClient:
         password : str
             Mailbox password. For Gmail, iCloud and Yahoo this must be an app password, not the account password. It is stored encrypted by the mail service and never returned.
 
-        imap : AccountConnectEmailRequestImap
+        imap : ConnectEmailAccountsRequestImap
             Incoming mail server (IMAP).
 
-        smtp : AccountConnectEmailRequestSmtp
+        smtp : ConnectEmailAccountsRequestSmtp
             Outgoing mail server (SMTP).
 
         username : typing.Optional[str]
@@ -498,29 +502,29 @@ class AccountsClient:
 
         Returns
         -------
-        AccountConnectEmailResponse
+        ConnectEmailAccountsResponse
 
 
         Examples
         --------
         from unlimited_messaging import UnlimitedMessagingApi
         from unlimited_messaging.accounts import (
-            AccountConnectEmailRequestImap,
-            AccountConnectEmailRequestSmtp,
+            ConnectEmailAccountsRequestImap,
+            ConnectEmailAccountsRequestSmtp,
         )
 
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_connect_email(
+        client.accounts.connect_email(
             address="address",
             password="password",
-            imap=AccountConnectEmailRequestImap(
+            imap=ConnectEmailAccountsRequestImap(
                 host="host",
                 port=1,
                 security="tls",
             ),
-            smtp=AccountConnectEmailRequestSmtp(
+            smtp=ConnectEmailAccountsRequestSmtp(
                 host="host",
                 port=1,
                 security="tls",
@@ -547,9 +551,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountConnectEmailResponse,
+                    ConnectEmailAccountsResponse,
                     parse_obj_as(
-                        type_=AccountConnectEmailResponse,  # type: ignore
+                        type_=ConnectEmailAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -608,17 +612,17 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_reconnect_email(
+    def reconnect_email(
         self,
         account_id: str,
         *,
         password: str,
         username: typing.Optional[str] = OMIT,
-        imap: typing.Optional[AccountReconnectEmailRequestImap] = OMIT,
-        smtp: typing.Optional[AccountReconnectEmailRequestSmtp] = OMIT,
+        imap: typing.Optional[ReconnectEmailAccountsRequestImap] = OMIT,
+        smtp: typing.Optional[ReconnectEmailAccountsRequestSmtp] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountReconnectEmailResponse:
+    ) -> ReconnectEmailAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -634,10 +638,10 @@ class AccountsClient:
         username : typing.Optional[str]
             New login. Defaults to the stored one.
 
-        imap : typing.Optional[AccountReconnectEmailRequestImap]
+        imap : typing.Optional[ReconnectEmailAccountsRequestImap]
             New IMAP server. Defaults to the stored one.
 
-        smtp : typing.Optional[AccountReconnectEmailRequestSmtp]
+        smtp : typing.Optional[ReconnectEmailAccountsRequestSmtp]
             New SMTP server. Defaults to the stored one.
 
         append_sent : typing.Optional[bool]
@@ -648,7 +652,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountReconnectEmailResponse
+        ReconnectEmailAccountsResponse
 
 
         Examples
@@ -658,7 +662,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_reconnect_email(
+        client.accounts.reconnect_email(
             account_id="accountId",
             password="password",
         )
@@ -679,9 +683,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountReconnectEmailResponse,
+                    ReconnectEmailAccountsResponse,
                     parse_obj_as(
-                        type_=AccountReconnectEmailResponse,  # type: ignore
+                        type_=ReconnectEmailAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -740,12 +744,12 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_get_challenge(
+    def get_challenge(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetChallengeResponse:
+    ) -> GetChallengeAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -760,7 +764,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountGetChallengeResponse
+        GetChallengeAccountsResponse
 
 
         Examples
@@ -770,7 +774,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_get_challenge(
+        client.accounts.get_challenge(
             account_id="accountId",
         )
         """
@@ -782,9 +786,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetChallengeResponse,
+                    GetChallengeAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetChallengeResponse,  # type: ignore
+                        type_=GetChallengeAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -823,12 +827,12 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_get_qr_code(
+    def get_qr_code(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetQrCodeResponse:
+    ) -> GetQrCodeAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -845,7 +849,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountGetQrCodeResponse
+        GetQrCodeAccountsResponse
 
 
         Examples
@@ -855,7 +859,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_get_qr_code(
+        client.accounts.get_qr_code(
             account_id="accountId",
         )
         """
@@ -867,9 +871,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetQrCodeResponse,
+                    GetQrCodeAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetQrCodeResponse,  # type: ignore
+                        type_=GetQrCodeAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -908,14 +912,14 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_request_history(
+    def request_history(
         self,
         account_id: str,
         *,
         external_id: str,
         count: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountRequestHistoryResponse:
+    ) -> RequestHistoryAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -936,7 +940,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountRequestHistoryResponse
+        RequestHistoryAccountsResponse
 
 
         Examples
@@ -946,7 +950,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_request_history(
+        client.accounts.request_history(
             account_id="accountId",
             external_id="externalId",
         )
@@ -964,9 +968,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountRequestHistoryResponse,
+                    RequestHistoryAccountsResponse,
                     parse_obj_as(
-                        type_=AccountRequestHistoryResponse,  # type: ignore
+                        type_=RequestHistoryAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1035,12 +1039,12 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_list_groups(
+    def list_groups(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountListGroupsResponse:
+    ) -> ListGroupsAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1055,7 +1059,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountListGroupsResponse
+        ListGroupsAccountsResponse
 
 
         Examples
@@ -1065,7 +1069,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_list_groups(
+        client.accounts.list_groups(
             account_id="accountId",
         )
         """
@@ -1077,9 +1081,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountListGroupsResponse,
+                    ListGroupsAccountsResponse,
                     parse_obj_as(
-                        type_=AccountListGroupsResponse,  # type: ignore
+                        type_=ListGroupsAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1138,13 +1142,13 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_get_group(
+    def get_group(
         self,
         account_id: str,
         group_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetGroupResponse:
+    ) -> GetGroupAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1161,7 +1165,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountGetGroupResponse
+        GetGroupAccountsResponse
 
 
         Examples
@@ -1171,7 +1175,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_get_group(
+        client.accounts.get_group(
             account_id="accountId",
             group_id="groupId",
         )
@@ -1184,9 +1188,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetGroupResponse,
+                    GetGroupAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetGroupResponse,  # type: ignore
+                        type_=GetGroupAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1245,12 +1249,12 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_get_account(
+    def get(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetAccountResponse:
+    ) -> GetAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1265,7 +1269,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountGetAccountResponse
+        GetAccountsResponse
 
 
         Examples
@@ -1275,7 +1279,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_get_account(
+        client.accounts.get(
             account_id="accountId",
         )
         """
@@ -1287,9 +1291,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetAccountResponse,
+                    GetAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetAccountResponse,  # type: ignore
+                        type_=GetAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1328,7 +1332,7 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_unlink_account(
+    def unlink(
         self,
         account_id: str,
         *,
@@ -1357,7 +1361,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_unlink_account(
+        client.accounts.unlink(
             account_id="accountId",
         )
         """
@@ -1404,7 +1408,7 @@ class AccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def account_update_account(
+    def update(
         self,
         account_id: str,
         *,
@@ -1415,13 +1419,13 @@ class AccountsClient:
         media_url_requires_auth: typing.Optional[bool] = OMIT,
         send_interval_seconds: typing.Optional[int] = OMIT,
         audio_transcription: typing.Optional[
-            AccountUpdateAccountRequestAudioTranscription
+            UpdateAccountsRequestAudioTranscription
         ] = OMIT,
         forward_transcripts: typing.Optional[bool] = OMIT,
         sync_external_messages: typing.Optional[bool] = OMIT,
         sync_large_groups: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountUpdateAccountResponse:
+    ) -> UpdateAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1448,7 +1452,7 @@ class AccountsClient:
         send_interval_seconds : typing.Optional[int]
             Pause between two sends of this account, in seconds (2 to 120). Spacing sends protects the number from being flagged by WhatsApp: lower it with care. `null` restores the default (5 s).
 
-        audio_transcription : typing.Optional[AccountUpdateAccountRequestAudioTranscription]
+        audio_transcription : typing.Optional[UpdateAccountsRequestAudioTranscription]
             Which audios to transcribe (Max plan): RECEIVED, SENT (from the phone or through Unlimited Messaging), ALL (default) or NONE. Audios over 5 minutes are never transcribed.
 
         forward_transcripts : typing.Optional[bool]
@@ -1465,7 +1469,7 @@ class AccountsClient:
 
         Returns
         -------
-        AccountUpdateAccountResponse
+        UpdateAccountsResponse
 
 
         Examples
@@ -1475,7 +1479,7 @@ class AccountsClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.accounts.account_update_account(
+        client.accounts.update(
             account_id="accountId",
         )
         """
@@ -1500,9 +1504,9 @@ class AccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountUpdateAccountResponse,
+                    UpdateAccountsResponse,
                     parse_obj_as(
-                        type_=AccountUpdateAccountResponse,  # type: ignore
+                        type_=UpdateAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1556,9 +1560,9 @@ class AsyncAccountsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    async def account_list_accounts(
+    async def list(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> typing.List[AccountListAccountsResponseItem]:
+    ) -> typing.List[ListAccountsResponseItem]:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1571,7 +1575,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        typing.List[AccountListAccountsResponseItem]
+        typing.List[ListAccountsResponseItem]
 
 
         Examples
@@ -1586,7 +1590,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_list_accounts()
+            await client.accounts.list()
 
 
         asyncio.run(main())
@@ -1599,9 +1603,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    typing.List[AccountListAccountsResponseItem],
+                    typing.List[ListAccountsResponseItem],
                     parse_obj_as(
-                        type_=typing.List[AccountListAccountsResponseItem],  # type: ignore
+                        type_=typing.List[ListAccountsResponseItem],  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1630,15 +1634,15 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_link_account(
+    async def link(
         self,
         *,
-        mode: typing.Optional[AccountLinkAccountRequestMode] = None,
+        mode: typing.Optional[LinkAccountsRequestMode] = None,
         new: typing.Optional[bool] = None,
         sync_history: typing.Optional[bool] = None,
         external_ref: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountLinkAccountResponse:
+    ) -> LinkAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1646,7 +1650,7 @@ class AsyncAccountsClient:
 
         Parameters
         ----------
-        mode : typing.Optional[AccountLinkAccountRequestMode]
+        mode : typing.Optional[LinkAccountsRequestMode]
             Connection method. Both "stable" and "beta" use the same underlying transport (whatsmeow). The two values are kept for backwards compatibility. Defaults to "stable".
 
         new : typing.Optional[bool]
@@ -1663,7 +1667,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountLinkAccountResponse
+        LinkAccountsResponse
 
 
         Examples
@@ -1678,7 +1682,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_link_account()
+            await client.accounts.link()
 
 
         asyncio.run(main())
@@ -1697,9 +1701,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountLinkAccountResponse,
+                    LinkAccountsResponse,
                     parse_obj_as(
-                        type_=AccountLinkAccountResponse,  # type: ignore
+                        type_=LinkAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1738,9 +1742,9 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_email_autoconfig(
+    async def email_autoconfig(
         self, *, email: str, request_options: typing.Optional[RequestOptions] = None
-    ) -> AccountEmailAutoconfigResponse:
+    ) -> EmailAutoconfigAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1756,7 +1760,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountEmailAutoconfigResponse
+        EmailAutoconfigAccountsResponse
 
 
         Examples
@@ -1771,7 +1775,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_email_autoconfig(
+            await client.accounts.email_autoconfig(
                 email="email",
             )
 
@@ -1789,9 +1793,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountEmailAutoconfigResponse,
+                    EmailAutoconfigAccountsResponse,
                     parse_obj_as(
-                        type_=AccountEmailAutoconfigResponse,  # type: ignore
+                        type_=EmailAutoconfigAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1840,17 +1844,17 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_test_email(
+    async def test_email(
         self,
         *,
         address: str,
         password: str,
-        imap: AccountTestEmailRequestImap,
-        smtp: AccountTestEmailRequestSmtp,
+        imap: TestEmailAccountsRequestImap,
+        smtp: TestEmailAccountsRequestSmtp,
         username: typing.Optional[str] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountTestEmailResponse:
+    ) -> TestEmailAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -1864,10 +1868,10 @@ class AsyncAccountsClient:
         password : str
             Mailbox password. For Gmail, iCloud and Yahoo this must be an app password, not the account password. It is stored encrypted by the mail service and never returned.
 
-        imap : AccountTestEmailRequestImap
+        imap : TestEmailAccountsRequestImap
             Incoming mail server (IMAP).
 
-        smtp : AccountTestEmailRequestSmtp
+        smtp : TestEmailAccountsRequestSmtp
             Outgoing mail server (SMTP).
 
         username : typing.Optional[str]
@@ -1881,7 +1885,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountTestEmailResponse
+        TestEmailAccountsResponse
 
 
         Examples
@@ -1890,8 +1894,8 @@ class AsyncAccountsClient:
 
         from unlimited_messaging import AsyncUnlimitedMessagingApi
         from unlimited_messaging.accounts import (
-            AccountTestEmailRequestImap,
-            AccountTestEmailRequestSmtp,
+            TestEmailAccountsRequestImap,
+            TestEmailAccountsRequestSmtp,
         )
 
         client = AsyncUnlimitedMessagingApi(
@@ -1900,15 +1904,15 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_test_email(
+            await client.accounts.test_email(
                 address="address",
                 password="password",
-                imap=AccountTestEmailRequestImap(
+                imap=TestEmailAccountsRequestImap(
                     host="host",
                     port=1,
                     security="tls",
                 ),
-                smtp=AccountTestEmailRequestSmtp(
+                smtp=TestEmailAccountsRequestSmtp(
                     host="host",
                     port=1,
                     security="tls",
@@ -1935,9 +1939,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountTestEmailResponse,
+                    TestEmailAccountsResponse,
                     parse_obj_as(
-                        type_=AccountTestEmailResponse,  # type: ignore
+                        type_=TestEmailAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -1986,20 +1990,20 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_connect_email(
+    async def connect_email(
         self,
         *,
         address: str,
         password: str,
-        imap: AccountConnectEmailRequestImap,
-        smtp: AccountConnectEmailRequestSmtp,
+        imap: ConnectEmailAccountsRequestImap,
+        smtp: ConnectEmailAccountsRequestSmtp,
         username: typing.Optional[str] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         name: typing.Optional[str] = OMIT,
         sender_name: typing.Optional[str] = OMIT,
         external_ref: typing.Optional[str] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountConnectEmailResponse:
+    ) -> ConnectEmailAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2013,10 +2017,10 @@ class AsyncAccountsClient:
         password : str
             Mailbox password. For Gmail, iCloud and Yahoo this must be an app password, not the account password. It is stored encrypted by the mail service and never returned.
 
-        imap : AccountConnectEmailRequestImap
+        imap : ConnectEmailAccountsRequestImap
             Incoming mail server (IMAP).
 
-        smtp : AccountConnectEmailRequestSmtp
+        smtp : ConnectEmailAccountsRequestSmtp
             Outgoing mail server (SMTP).
 
         username : typing.Optional[str]
@@ -2039,7 +2043,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountConnectEmailResponse
+        ConnectEmailAccountsResponse
 
 
         Examples
@@ -2048,8 +2052,8 @@ class AsyncAccountsClient:
 
         from unlimited_messaging import AsyncUnlimitedMessagingApi
         from unlimited_messaging.accounts import (
-            AccountConnectEmailRequestImap,
-            AccountConnectEmailRequestSmtp,
+            ConnectEmailAccountsRequestImap,
+            ConnectEmailAccountsRequestSmtp,
         )
 
         client = AsyncUnlimitedMessagingApi(
@@ -2058,15 +2062,15 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_connect_email(
+            await client.accounts.connect_email(
                 address="address",
                 password="password",
-                imap=AccountConnectEmailRequestImap(
+                imap=ConnectEmailAccountsRequestImap(
                     host="host",
                     port=1,
                     security="tls",
                 ),
-                smtp=AccountConnectEmailRequestSmtp(
+                smtp=ConnectEmailAccountsRequestSmtp(
                     host="host",
                     port=1,
                     security="tls",
@@ -2096,9 +2100,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountConnectEmailResponse,
+                    ConnectEmailAccountsResponse,
                     parse_obj_as(
-                        type_=AccountConnectEmailResponse,  # type: ignore
+                        type_=ConnectEmailAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2157,17 +2161,17 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_reconnect_email(
+    async def reconnect_email(
         self,
         account_id: str,
         *,
         password: str,
         username: typing.Optional[str] = OMIT,
-        imap: typing.Optional[AccountReconnectEmailRequestImap] = OMIT,
-        smtp: typing.Optional[AccountReconnectEmailRequestSmtp] = OMIT,
+        imap: typing.Optional[ReconnectEmailAccountsRequestImap] = OMIT,
+        smtp: typing.Optional[ReconnectEmailAccountsRequestSmtp] = OMIT,
         append_sent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountReconnectEmailResponse:
+    ) -> ReconnectEmailAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2183,10 +2187,10 @@ class AsyncAccountsClient:
         username : typing.Optional[str]
             New login. Defaults to the stored one.
 
-        imap : typing.Optional[AccountReconnectEmailRequestImap]
+        imap : typing.Optional[ReconnectEmailAccountsRequestImap]
             New IMAP server. Defaults to the stored one.
 
-        smtp : typing.Optional[AccountReconnectEmailRequestSmtp]
+        smtp : typing.Optional[ReconnectEmailAccountsRequestSmtp]
             New SMTP server. Defaults to the stored one.
 
         append_sent : typing.Optional[bool]
@@ -2197,7 +2201,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountReconnectEmailResponse
+        ReconnectEmailAccountsResponse
 
 
         Examples
@@ -2212,7 +2216,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_reconnect_email(
+            await client.accounts.reconnect_email(
                 account_id="accountId",
                 password="password",
             )
@@ -2236,9 +2240,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountReconnectEmailResponse,
+                    ReconnectEmailAccountsResponse,
                     parse_obj_as(
-                        type_=AccountReconnectEmailResponse,  # type: ignore
+                        type_=ReconnectEmailAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2297,12 +2301,12 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_get_challenge(
+    async def get_challenge(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetChallengeResponse:
+    ) -> GetChallengeAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2317,7 +2321,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountGetChallengeResponse
+        GetChallengeAccountsResponse
 
 
         Examples
@@ -2332,7 +2336,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_get_challenge(
+            await client.accounts.get_challenge(
                 account_id="accountId",
             )
 
@@ -2347,9 +2351,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetChallengeResponse,
+                    GetChallengeAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetChallengeResponse,  # type: ignore
+                        type_=GetChallengeAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2388,12 +2392,12 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_get_qr_code(
+    async def get_qr_code(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetQrCodeResponse:
+    ) -> GetQrCodeAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2410,7 +2414,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountGetQrCodeResponse
+        GetQrCodeAccountsResponse
 
 
         Examples
@@ -2425,7 +2429,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_get_qr_code(
+            await client.accounts.get_qr_code(
                 account_id="accountId",
             )
 
@@ -2440,9 +2444,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetQrCodeResponse,
+                    GetQrCodeAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetQrCodeResponse,  # type: ignore
+                        type_=GetQrCodeAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2481,14 +2485,14 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_request_history(
+    async def request_history(
         self,
         account_id: str,
         *,
         external_id: str,
         count: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountRequestHistoryResponse:
+    ) -> RequestHistoryAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2509,7 +2513,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountRequestHistoryResponse
+        RequestHistoryAccountsResponse
 
 
         Examples
@@ -2524,7 +2528,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_request_history(
+            await client.accounts.request_history(
                 account_id="accountId",
                 external_id="externalId",
             )
@@ -2545,9 +2549,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountRequestHistoryResponse,
+                    RequestHistoryAccountsResponse,
                     parse_obj_as(
-                        type_=AccountRequestHistoryResponse,  # type: ignore
+                        type_=RequestHistoryAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2616,12 +2620,12 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_list_groups(
+    async def list_groups(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountListGroupsResponse:
+    ) -> ListGroupsAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2636,7 +2640,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountListGroupsResponse
+        ListGroupsAccountsResponse
 
 
         Examples
@@ -2651,7 +2655,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_list_groups(
+            await client.accounts.list_groups(
                 account_id="accountId",
             )
 
@@ -2666,9 +2670,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountListGroupsResponse,
+                    ListGroupsAccountsResponse,
                     parse_obj_as(
-                        type_=AccountListGroupsResponse,  # type: ignore
+                        type_=ListGroupsAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2727,13 +2731,13 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_get_group(
+    async def get_group(
         self,
         account_id: str,
         group_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetGroupResponse:
+    ) -> GetGroupAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2750,7 +2754,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountGetGroupResponse
+        GetGroupAccountsResponse
 
 
         Examples
@@ -2765,7 +2769,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_get_group(
+            await client.accounts.get_group(
                 account_id="accountId",
                 group_id="groupId",
             )
@@ -2781,9 +2785,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetGroupResponse,
+                    GetGroupAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetGroupResponse,  # type: ignore
+                        type_=GetGroupAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2842,12 +2846,12 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_get_account(
+    async def get(
         self,
         account_id: str,
         *,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountGetAccountResponse:
+    ) -> GetAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -2862,7 +2866,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountGetAccountResponse
+        GetAccountsResponse
 
 
         Examples
@@ -2877,7 +2881,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_get_account(
+            await client.accounts.get(
                 account_id="accountId",
             )
 
@@ -2892,9 +2896,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountGetAccountResponse,
+                    GetAccountsResponse,
                     parse_obj_as(
-                        type_=AccountGetAccountResponse,  # type: ignore
+                        type_=GetAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -2933,7 +2937,7 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_unlink_account(
+    async def unlink(
         self,
         account_id: str,
         *,
@@ -2967,7 +2971,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_unlink_account(
+            await client.accounts.unlink(
                 account_id="accountId",
             )
 
@@ -3017,7 +3021,7 @@ class AsyncAccountsClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def account_update_account(
+    async def update(
         self,
         account_id: str,
         *,
@@ -3028,13 +3032,13 @@ class AsyncAccountsClient:
         media_url_requires_auth: typing.Optional[bool] = OMIT,
         send_interval_seconds: typing.Optional[int] = OMIT,
         audio_transcription: typing.Optional[
-            AccountUpdateAccountRequestAudioTranscription
+            UpdateAccountsRequestAudioTranscription
         ] = OMIT,
         forward_transcripts: typing.Optional[bool] = OMIT,
         sync_external_messages: typing.Optional[bool] = OMIT,
         sync_large_groups: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> AccountUpdateAccountResponse:
+    ) -> UpdateAccountsResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
@@ -3061,7 +3065,7 @@ class AsyncAccountsClient:
         send_interval_seconds : typing.Optional[int]
             Pause between two sends of this account, in seconds (2 to 120). Spacing sends protects the number from being flagged by WhatsApp: lower it with care. `null` restores the default (5 s).
 
-        audio_transcription : typing.Optional[AccountUpdateAccountRequestAudioTranscription]
+        audio_transcription : typing.Optional[UpdateAccountsRequestAudioTranscription]
             Which audios to transcribe (Max plan): RECEIVED, SENT (from the phone or through Unlimited Messaging), ALL (default) or NONE. Audios over 5 minutes are never transcribed.
 
         forward_transcripts : typing.Optional[bool]
@@ -3078,7 +3082,7 @@ class AsyncAccountsClient:
 
         Returns
         -------
-        AccountUpdateAccountResponse
+        UpdateAccountsResponse
 
 
         Examples
@@ -3093,7 +3097,7 @@ class AsyncAccountsClient:
 
 
         async def main() -> None:
-            await client.accounts.account_update_account(
+            await client.accounts.update(
                 account_id="accountId",
             )
 
@@ -3121,9 +3125,9 @@ class AsyncAccountsClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    AccountUpdateAccountResponse,
+                    UpdateAccountsResponse,
                     parse_obj_as(
-                        type_=AccountUpdateAccountResponse,  # type: ignore
+                        type_=UpdateAccountsResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

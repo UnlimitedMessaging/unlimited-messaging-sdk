@@ -3,30 +3,30 @@
 import typing
 from ..core.client_wrapper import SyncClientWrapper
 from ..core.request_options import RequestOptions
-from .types.webhook_endpoint_list_response import WebhookEndpointListResponse
+from .types.list_webhooks_response import ListWebhooksResponse
 from ..core.pydantic_utilities import parse_obj_as
 from ..errors.unauthorized_error import UnauthorizedError
 from ..errors.forbidden_error import ForbiddenError
 from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
-from .types.webhook_endpoint_create_request_event_types_item import (
-    WebhookEndpointCreateRequestEventTypesItem,
+from .types.create_webhooks_request_event_types_item import (
+    CreateWebhooksRequestEventTypesItem,
 )
-from .types.webhook_endpoint_create_request_channels_item import (
-    WebhookEndpointCreateRequestChannelsItem,
+from .types.create_webhooks_request_channels_item import (
+    CreateWebhooksRequestChannelsItem,
 )
-from .types.webhook_endpoint_create_response import WebhookEndpointCreateResponse
+from .types.create_webhooks_response import CreateWebhooksResponse
 from ..errors.bad_request_error import BadRequestError
-from .types.webhook_endpoint_find_one_response import WebhookEndpointFindOneResponse
+from .types.get_webhooks_response import GetWebhooksResponse
 from ..core.jsonable_encoder import jsonable_encoder
 from ..errors.not_found_error import NotFoundError
-from .types.webhook_endpoint_update_request_event_types_item import (
-    WebhookEndpointUpdateRequestEventTypesItem,
+from .types.update_webhooks_request_event_types_item import (
+    UpdateWebhooksRequestEventTypesItem,
 )
-from .types.webhook_endpoint_update_request_channels_item import (
-    WebhookEndpointUpdateRequestChannelsItem,
+from .types.update_webhooks_request_channels_item import (
+    UpdateWebhooksRequestChannelsItem,
 )
-from .types.webhook_endpoint_update_response import WebhookEndpointUpdateResponse
+from .types.update_webhooks_response import UpdateWebhooksResponse
 from ..core.client_wrapper import AsyncClientWrapper
 
 # this is used as the default value for optional parameters
@@ -37,9 +37,9 @@ class WebhooksClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    def webhook_endpoint_list(
+    def list(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> WebhookEndpointListResponse:
+    ) -> ListWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -52,7 +52,7 @@ class WebhooksClient:
 
         Returns
         -------
-        WebhookEndpointListResponse
+        ListWebhooksResponse
 
 
         Examples
@@ -62,7 +62,7 @@ class WebhooksClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.webhooks.webhook_endpoint_list()
+        client.webhooks.list()
         """
         _response = self._client_wrapper.httpx_client.request(
             "webhooks",
@@ -72,9 +72,9 @@ class WebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointListResponse,
+                    ListWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointListResponse,  # type: ignore
+                        type_=ListWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -103,18 +103,18 @@ class WebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def webhook_endpoint_create(
+    def create(
         self,
         *,
         url: str,
-        event_types: typing.Sequence[WebhookEndpointCreateRequestEventTypesItem],
+        event_types: typing.Sequence[CreateWebhooksRequestEventTypesItem],
         description: typing.Optional[str] = OMIT,
         account_ids: typing.Optional[typing.Sequence[str]] = OMIT,
         channels: typing.Optional[
-            typing.Sequence[WebhookEndpointCreateRequestChannelsItem]
+            typing.Sequence[CreateWebhooksRequestChannelsItem]
         ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> WebhookEndpointCreateResponse:
+    ) -> CreateWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -124,20 +124,20 @@ class WebhooksClient:
         ----------
         url : str
 
-        event_types : typing.Sequence[WebhookEndpointCreateRequestEventTypesItem]
+        event_types : typing.Sequence[CreateWebhooksRequestEventTypesItem]
 
         description : typing.Optional[str]
 
         account_ids : typing.Optional[typing.Sequence[str]]
 
-        channels : typing.Optional[typing.Sequence[WebhookEndpointCreateRequestChannelsItem]]
+        channels : typing.Optional[typing.Sequence[CreateWebhooksRequestChannelsItem]]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        WebhookEndpointCreateResponse
+        CreateWebhooksResponse
 
 
         Examples
@@ -147,7 +147,7 @@ class WebhooksClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.webhooks.webhook_endpoint_create(
+        client.webhooks.create(
             url="url",
             event_types=["message.received"],
         )
@@ -168,9 +168,9 @@ class WebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointCreateResponse,
+                    CreateWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointCreateResponse,  # type: ignore
+                        type_=CreateWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -209,9 +209,9 @@ class WebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def webhook_endpoint_find_one(
+    def get(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> WebhookEndpointFindOneResponse:
+    ) -> GetWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -226,7 +226,7 @@ class WebhooksClient:
 
         Returns
         -------
-        WebhookEndpointFindOneResponse
+        GetWebhooksResponse
 
 
         Examples
@@ -236,7 +236,7 @@ class WebhooksClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.webhooks.webhook_endpoint_find_one(
+        client.webhooks.get(
             id="id",
         )
         """
@@ -248,9 +248,9 @@ class WebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointFindOneResponse,
+                    GetWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointFindOneResponse,  # type: ignore
+                        type_=GetWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -289,7 +289,7 @@ class WebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def webhook_endpoint_delete(
+    def delete(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
@@ -315,7 +315,7 @@ class WebhooksClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.webhooks.webhook_endpoint_delete(
+        client.webhooks.delete(
             id="id",
         )
         """
@@ -362,7 +362,7 @@ class WebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    def webhook_endpoint_update(
+    def update(
         self,
         id: str,
         *,
@@ -370,14 +370,14 @@ class WebhooksClient:
         description: typing.Optional[str] = OMIT,
         enabled: typing.Optional[bool] = OMIT,
         event_types: typing.Optional[
-            typing.Sequence[WebhookEndpointUpdateRequestEventTypesItem]
+            typing.Sequence[UpdateWebhooksRequestEventTypesItem]
         ] = OMIT,
         account_ids: typing.Optional[typing.Sequence[str]] = OMIT,
         channels: typing.Optional[
-            typing.Sequence[WebhookEndpointUpdateRequestChannelsItem]
+            typing.Sequence[UpdateWebhooksRequestChannelsItem]
         ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> WebhookEndpointUpdateResponse:
+    ) -> UpdateWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -393,18 +393,18 @@ class WebhooksClient:
 
         enabled : typing.Optional[bool]
 
-        event_types : typing.Optional[typing.Sequence[WebhookEndpointUpdateRequestEventTypesItem]]
+        event_types : typing.Optional[typing.Sequence[UpdateWebhooksRequestEventTypesItem]]
 
         account_ids : typing.Optional[typing.Sequence[str]]
 
-        channels : typing.Optional[typing.Sequence[WebhookEndpointUpdateRequestChannelsItem]]
+        channels : typing.Optional[typing.Sequence[UpdateWebhooksRequestChannelsItem]]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        WebhookEndpointUpdateResponse
+        UpdateWebhooksResponse
 
 
         Examples
@@ -414,7 +414,7 @@ class WebhooksClient:
         client = UnlimitedMessagingApi(
             token="YOUR_TOKEN",
         )
-        client.webhooks.webhook_endpoint_update(
+        client.webhooks.update(
             id="id",
         )
         """
@@ -435,9 +435,9 @@ class WebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointUpdateResponse,
+                    UpdateWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointUpdateResponse,  # type: ignore
+                        type_=UpdateWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -491,9 +491,9 @@ class AsyncWebhooksClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
-    async def webhook_endpoint_list(
+    async def list(
         self, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> WebhookEndpointListResponse:
+    ) -> ListWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -506,7 +506,7 @@ class AsyncWebhooksClient:
 
         Returns
         -------
-        WebhookEndpointListResponse
+        ListWebhooksResponse
 
 
         Examples
@@ -521,7 +521,7 @@ class AsyncWebhooksClient:
 
 
         async def main() -> None:
-            await client.webhooks.webhook_endpoint_list()
+            await client.webhooks.list()
 
 
         asyncio.run(main())
@@ -534,9 +534,9 @@ class AsyncWebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointListResponse,
+                    ListWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointListResponse,  # type: ignore
+                        type_=ListWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -565,18 +565,18 @@ class AsyncWebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def webhook_endpoint_create(
+    async def create(
         self,
         *,
         url: str,
-        event_types: typing.Sequence[WebhookEndpointCreateRequestEventTypesItem],
+        event_types: typing.Sequence[CreateWebhooksRequestEventTypesItem],
         description: typing.Optional[str] = OMIT,
         account_ids: typing.Optional[typing.Sequence[str]] = OMIT,
         channels: typing.Optional[
-            typing.Sequence[WebhookEndpointCreateRequestChannelsItem]
+            typing.Sequence[CreateWebhooksRequestChannelsItem]
         ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> WebhookEndpointCreateResponse:
+    ) -> CreateWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -586,20 +586,20 @@ class AsyncWebhooksClient:
         ----------
         url : str
 
-        event_types : typing.Sequence[WebhookEndpointCreateRequestEventTypesItem]
+        event_types : typing.Sequence[CreateWebhooksRequestEventTypesItem]
 
         description : typing.Optional[str]
 
         account_ids : typing.Optional[typing.Sequence[str]]
 
-        channels : typing.Optional[typing.Sequence[WebhookEndpointCreateRequestChannelsItem]]
+        channels : typing.Optional[typing.Sequence[CreateWebhooksRequestChannelsItem]]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        WebhookEndpointCreateResponse
+        CreateWebhooksResponse
 
 
         Examples
@@ -614,7 +614,7 @@ class AsyncWebhooksClient:
 
 
         async def main() -> None:
-            await client.webhooks.webhook_endpoint_create(
+            await client.webhooks.create(
                 url="url",
                 event_types=["message.received"],
             )
@@ -638,9 +638,9 @@ class AsyncWebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointCreateResponse,
+                    CreateWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointCreateResponse,  # type: ignore
+                        type_=CreateWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -679,9 +679,9 @@ class AsyncWebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def webhook_endpoint_find_one(
+    async def get(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
-    ) -> WebhookEndpointFindOneResponse:
+    ) -> GetWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
 
@@ -696,7 +696,7 @@ class AsyncWebhooksClient:
 
         Returns
         -------
-        WebhookEndpointFindOneResponse
+        GetWebhooksResponse
 
 
         Examples
@@ -711,7 +711,7 @@ class AsyncWebhooksClient:
 
 
         async def main() -> None:
-            await client.webhooks.webhook_endpoint_find_one(
+            await client.webhooks.get(
                 id="id",
             )
 
@@ -726,9 +726,9 @@ class AsyncWebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointFindOneResponse,
+                    GetWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointFindOneResponse,  # type: ignore
+                        type_=GetWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
@@ -767,7 +767,7 @@ class AsyncWebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def webhook_endpoint_delete(
+    async def delete(
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
@@ -798,7 +798,7 @@ class AsyncWebhooksClient:
 
 
         async def main() -> None:
-            await client.webhooks.webhook_endpoint_delete(
+            await client.webhooks.delete(
                 id="id",
             )
 
@@ -848,7 +848,7 @@ class AsyncWebhooksClient:
             raise ApiError(status_code=_response.status_code, body=_response.text)
         raise ApiError(status_code=_response.status_code, body=_response_json)
 
-    async def webhook_endpoint_update(
+    async def update(
         self,
         id: str,
         *,
@@ -856,14 +856,14 @@ class AsyncWebhooksClient:
         description: typing.Optional[str] = OMIT,
         enabled: typing.Optional[bool] = OMIT,
         event_types: typing.Optional[
-            typing.Sequence[WebhookEndpointUpdateRequestEventTypesItem]
+            typing.Sequence[UpdateWebhooksRequestEventTypesItem]
         ] = OMIT,
         account_ids: typing.Optional[typing.Sequence[str]] = OMIT,
         channels: typing.Optional[
-            typing.Sequence[WebhookEndpointUpdateRequestChannelsItem]
+            typing.Sequence[UpdateWebhooksRequestChannelsItem]
         ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
-    ) -> WebhookEndpointUpdateResponse:
+    ) -> UpdateWebhooksResponse:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
 
@@ -879,18 +879,18 @@ class AsyncWebhooksClient:
 
         enabled : typing.Optional[bool]
 
-        event_types : typing.Optional[typing.Sequence[WebhookEndpointUpdateRequestEventTypesItem]]
+        event_types : typing.Optional[typing.Sequence[UpdateWebhooksRequestEventTypesItem]]
 
         account_ids : typing.Optional[typing.Sequence[str]]
 
-        channels : typing.Optional[typing.Sequence[WebhookEndpointUpdateRequestChannelsItem]]
+        channels : typing.Optional[typing.Sequence[UpdateWebhooksRequestChannelsItem]]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
         Returns
         -------
-        WebhookEndpointUpdateResponse
+        UpdateWebhooksResponse
 
 
         Examples
@@ -905,7 +905,7 @@ class AsyncWebhooksClient:
 
 
         async def main() -> None:
-            await client.webhooks.webhook_endpoint_update(
+            await client.webhooks.update(
                 id="id",
             )
 
@@ -929,9 +929,9 @@ class AsyncWebhooksClient:
         try:
             if 200 <= _response.status_code < 300:
                 return typing.cast(
-                    WebhookEndpointUpdateResponse,
+                    UpdateWebhooksResponse,
                     parse_obj_as(
-                        type_=WebhookEndpointUpdateResponse,  # type: ignore
+                        type_=UpdateWebhooksResponse,  # type: ignore
                         object_=_response.json(),
                     ),
                 )
