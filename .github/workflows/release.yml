@@ -96,6 +96,16 @@ jobs:
           # --force: the output folders already hold the previous generation,
           # and the CLI asks before overwriting them unless told not to.
           fern generate --group sdk --local --force --log-level debug
+          # Fern recreates sdk/python/unlimited_messaging/ from scratch and does
+          # not emit the PEP 561 marker: put it back so the commit keeps it.
+          touch sdk/python/unlimited_messaging/py.typed
+
+      # Node 24 ships npm 11.5+, which publishes through npm Trusted Publishing
+      # (OIDC) when it is configured on npmjs.com and falls back to NPM_TOKEN
+      # otherwise. The runner's default Node is older.
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
 
       - name: Setup npm auth
         env:
@@ -114,12 +124,26 @@ jobs:
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: bash .github/workflows/_publish-typescript.sh
 
-      - name: Publish Python SDK
+      - name: Build Python SDK
+        id: python_build
+        if: steps.detect.outputs.should_release == 'true'
+        run: bash .github/workflows/_build-python.sh
+
+      # PyPI Trusted Publishing (OIDC, this workflow file, no stored token):
+      # the upload is signed and gets PEP 740 attestations (provenance).
+      - name: Publish Python SDK to PyPI
+        if: steps.detect.outputs.should_release == 'true'
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          packages-dir: sdk/python/dist/
+          skip-existing: true
+
+      - name: Record the Python release
         id: python
         if: steps.detect.outputs.should_release == 'true'
-        env:
-          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
-        run: bash .github/workflows/_publish-python.sh
+        run: |
+          echo "published=true" >> "$GITHUB_OUTPUT"
+          echo "version=${{ steps.python_build.outputs.version }}" >> "$GITHUB_OUTPUT"
 
       - name: Commit regenerated SDKs and version bump
         if: steps.detect.outputs.should_release == 'true'

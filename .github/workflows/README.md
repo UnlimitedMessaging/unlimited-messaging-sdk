@@ -13,7 +13,8 @@ _version.sh
   -> next version = max(local manifests, published registries) with the patch bumped,
      written into both manifests (one version, one tag, one GitHub release)
 _publish-typescript.sh  -> npm publish --provenance
-_publish-python.sh      -> PyPI
+_build-python.sh        -> python -m build (adds py.typed)
+pypa/gh-action-pypi-publish -> PyPI, Trusted Publishing, provenance attestations
   -> commit the regenerated code and version, GitHub release, CHANGELOG.md
 ```
 
@@ -36,7 +37,7 @@ It lives in its own repository, [n8n-nodes-unlimited-messaging](https://github.c
 | Secret           | Used for                                                     |
 | ---------------- | ------------------------------------------------------------ |
 | `NPM_TOKEN`      | Publish `@unlimited-messaging/sdk` to npm                    |
-| `PYPI_TOKEN`     | Publish `unlimited-messaging` to PyPI                        |
+| `PYPI_TOKEN`     | No longer used: PyPI publishing is Trusted Publishing (OIDC) |
 | `GEMINI_API_KEY` | Release notes from the OpenAPI diff (optional)               |
 | `DISCORD_WEBHOOK`| Start / end notifications                                    |
 | `WPORG_SVN_*`    | Deploy the WordPress plugin to wordpress.org                 |
