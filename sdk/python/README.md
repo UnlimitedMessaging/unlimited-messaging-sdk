@@ -1,5 +1,14 @@
 # unlimited-messaging
 
+[![PyPI version](https://img.shields.io/pypi/v/unlimited-messaging?style=flat-square&label=pypi&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/unlimited-messaging?style=flat-square&label=pypi%20downloads&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
+[![PyPI total downloads](https://img.shields.io/pepy/dt/unlimited-messaging?style=flat-square&label=pypi%20total&color=3775a9)](https://pepy.tech/project/unlimited-messaging)
+[![Python versions](https://img.shields.io/pypi/pyversions/unlimited-messaging?style=flat-square&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
+[![npm version](https://img.shields.io/npm/v/@unlimited-messaging/sdk?style=flat-square&label=npm&color=cb0000)](https://www.npmjs.com/package/@unlimited-messaging/sdk)
+[![CI](https://img.shields.io/github/actions/workflow/status/UnlimitedMessaging/unlimited-messaging-sdk/release.yml?branch=main&style=flat-square&label=CI)](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/actions/workflows/release.yml)
+[![License](https://img.shields.io/github/license/UnlimitedMessaging/unlimited-messaging-sdk?style=flat-square)](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/LICENSE)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/UnlimitedMessaging/unlimited-messaging-sdk/badge)](https://scorecard.dev/viewer/?uri=github.com/UnlimitedMessaging/unlimited-messaging-sdk)
+
 Official Python client for the [Unlimited Messaging](https://unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python) API: send and receive **WhatsApp, email and SMS** from your own accounts, in one request.
 
 - **WhatsApp**: your own number, linked by QR code like WhatsApp Web.
@@ -7,13 +16,6 @@ Official Python client for the [Unlimited Messaging](https://unlimitedmessaging.
 - **SMS**: your own Android phone and its SIM card, through the [free open source app](https://github.com/UnlimitedMessaging/unlimited-messaging-android).
 
 The **Free plan** costs EUR 0, needs no credit card and has unlimited messages.
-
-[![PyPI version](https://img.shields.io/pypi/v/unlimited-messaging?style=flat-square&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
-[![PyPI downloads](https://img.shields.io/pypi/dm/unlimited-messaging?style=flat-square&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
-[![PyPI total downloads](https://img.shields.io/pepy/dt/unlimited-messaging?style=flat-square&label=total%20downloads&color=3775a9)](https://pepy.tech/project/unlimited-messaging)
-[![Python versions](https://img.shields.io/pypi/pyversions/unlimited-messaging?style=flat-square&color=3775a9)](https://pypi.org/project/unlimited-messaging/)
-[![License](https://img.shields.io/pypi/l/unlimited-messaging?style=flat-square)](https://github.com/unlimitedmessaging/unlimited-messaging-sdk/blob/main/LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/unlimitedmessaging/unlimited-messaging-sdk/release.yml?style=flat-square&label=CI)](https://github.com/unlimitedmessaging/unlimited-messaging-sdk/actions/workflows/release.yml)
 
 - **Website:** [unlimitedmessaging.app](https://unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
 - **Sign up / dashboard:** [app.unlimitedmessaging.app](https://app.unlimitedmessaging.app?utm_source=pypi&utm_medium=readme&utm_campaign=sdk_python)
