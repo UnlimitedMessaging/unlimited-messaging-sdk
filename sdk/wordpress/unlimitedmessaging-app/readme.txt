@@ -4,7 +4,7 @@ Tags: whatsapp, sms, woocommerce, order notifications, contact form
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -38,8 +38,8 @@ You need one Unlimited Messaging account and one API key for all three channels.
 The plugin is free. Messages are sent through your [Unlimited Messaging](https://unlimitedmessaging.app/wordpress?utm_source=wordpress&utm_medium=readme&utm_campaign=wordpress_plugin) account:
 
 * **Free plan**: free for good, with no limit on messages or recipients. A short "Sent with UnlimitedMessaging.app" line is added at the end of each text message.
-* **Free trial**: every new account starts with the Max plan free for 14 days, automatically, with nothing to activate.
-* **Paid plans**: no added line. Max also adds webhooks, media and voice message transcription. See [pricing](https://unlimitedmessaging.app/pricing?utm_source=wordpress&utm_medium=readme&utm_campaign=wordpress_plugin).
+* **Free trial**: every new account starts with the Medium plan free for 14 days, automatically, with no card and nothing to activate. It then moves back to the Free plan unless you subscribe.
+* **Paid plans**: Medium (EUR 13 per month) removes the added line. Max (EUR 19 per month) also adds webhooks, media and voice message transcription. See [pricing](https://unlimitedmessaging.app/pricing?utm_source=wordpress&utm_medium=readme&utm_campaign=wordpress_plugin).
 
 There is never a per-message fee from Unlimited Messaging.
 
@@ -102,6 +102,9 @@ Yes, with the `unlimited_messaging_order_text` and `unlimited_messaging_form_tex
 4. Activity log.
 
 == Changelog ==
+
+= 1.0.2 =
+* Readme: the free trial for new accounts is now 14 days of the Medium plan, and plan prices are listed.
 
 = 1.0.1 =
 * Readme: correct free plan details (no recipient limit) and mention the 14-day free trial.
