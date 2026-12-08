@@ -36,11 +36,9 @@ It lives in its own repository, [n8n-nodes-unlimited-messaging](https://github.c
 
 | Secret           | Used for                                                     |
 | ---------------- | ------------------------------------------------------------ |
-| `NPM_TOKEN`      | Publish `@unlimited-messaging/sdk` to npm                    |
 | `GEMINI_API_KEY` | Release notes from the OpenAPI diff (optional)               |
 | `DISCORD_WEBHOOK`| Start / end notifications                                    |
 | `WPORG_SVN_*`    | Deploy the WordPress plugin to wordpress.org                 |
 
-PyPI needs no secret: `release.yml` publishes through PyPI Trusted Publishing (OIDC), configured on pypi.org for this repository and workflow file.
+npm and PyPI need no secret: `release.yml` publishes through npm and PyPI Trusted Publishing (OIDC), configured on npmjs.com and pypi.org for this repository and workflow file. The npm package requires 2FA and disallows tokens, so a token would not work anyway.
 
-`NPM_TOKEN` must be a Classic Automation token or a Granular token with write access to `@unlimited-messaging/sdk`. Granular tokens expire: if publishing fails with 401 or 403, regenerate it on npmjs.com and update the secret.
