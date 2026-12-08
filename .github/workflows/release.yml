@@ -105,16 +105,12 @@ jobs:
           touch sdk/python/unlimited_messaging/py.typed
 
       # Node 24 ships npm 11.5+, which publishes through npm Trusted Publishing
-      # (OIDC) when it is configured on npmjs.com and falls back to NPM_TOKEN
-      # otherwise. The runner's default Node is older.
+      # (OIDC, configured on npmjs.com for this workflow). No token is stored:
+      # the package requires 2FA and disallows tokens. The runner's default
+      # Node is older.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-
-      - name: Setup npm auth
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
 
       - name: Compute release version
         id: version
@@ -124,8 +120,6 @@ jobs:
       - name: Publish TypeScript SDK
         id: ts
         if: steps.detect.outputs.should_release == 'true'
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: bash .github/workflows/_publish-typescript.sh
 
       - name: Build Python SDK
