@@ -2,9 +2,9 @@
 Contributors: lemessagerillimite
 Tags: whatsapp, sms, woocommerce, order notifications, contact form
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,9 @@ Yes, with the `unlimited_messaging_order_text` and `unlimited_messaging_form_tex
 4. Activity log.
 
 == Changelog ==
+
+= 1.0.3 =
+* Tested up to WordPress 7.2.
 
 = 1.0.2 =
 * Readme: the free trial for new accounts is now 14 days of the Medium plan, and plan prices are listed.
