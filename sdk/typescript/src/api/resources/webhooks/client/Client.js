@@ -292,7 +292,7 @@ const errors = __importStar(require("../../../../errors/index"));
  * effective change only: a status reported again unchanged fires nothing. `reason` is a
  * machine-readable code (`connected`, `disconnected`, `device_removed` when the device was removed
  * from the phone, `logged_out` when WhatsApp refused the session, `temporary_ban`, `restricted`,
- * `restriction_lifted`, `deleted`, `linking_started`...); treat an unknown value as "changed for another
+ * `restriction_lifted`, `deleted`, `linking_started`, `banned_identifier` when the number is banned...); treat an unknown value as "changed for another
  * reason", the list grows. `transportCode` is WhatsApp's own numeric code, for diagnosis.
  *
  * #### message.transcribed
@@ -332,8 +332,8 @@ const errors = __importStar(require("../../../../errors/index"));
  *
  * ### History
  *
- * Link an account with `syncHistory=true` (`GET /account/link`, WhatsApp accounts) to receive its past
- * conversations: the phone uploads its history once linked, and each part of it reaches you as
+ * History is a Max plan feature. Link an account with `syncHistory=true` (`GET /account/link`,
+ * WhatsApp accounts) to receive its past conversations: the phone uploads its history once linked, and each part of it reaches you as
  * `message.history` batches of up to 100 messages, each shaped like `message.received` (with
  * `direction: "OUT"` for the account's own) plus its own `conversation`. `syncType` says which
  * part it is (`initial_bootstrap` and `recent` first, then `full`), `progress` how far along, and
@@ -342,13 +342,15 @@ const errors = __importStar(require("../../../../errors/index"));
  *
  * Only messages stored for the first time are announced, so linking the same number again, or history
  * overlapping live traffic, never repeats a message. History media is described (`mediaType`,
- * `mimeType`, `mediaFilename`) but not stored: there is no `mediaUrl`. Subscribe to
+ * `mimeType`, `mediaFilename`) but not stored: there is no `mediaUrl`. Messages older than the
+ * message retention of the account's members are not imported at all. Subscribe to
  * `message.history` only if you want it: endpoints that do not are never sent it.
  *
  * To go further back in one conversation, `POST /account/{accountId}/history` with the
  * `externalId` of the oldest message you hold: the earlier messages arrive as a
  * `message.history` batch with `syncType: "on_demand"`. `PATCH /account/{accountId}` turns
- * `syncHistory` on or off for what WhatsApp sends from then on.
+ * `syncHistory` on or off for what WhatsApp sends from then on. For an account linked without it, the
+ * dashboard's "Import history" links the number again (a new QR code to scan) with `syncHistory` on.
  *
  * ### Sending pace
  *

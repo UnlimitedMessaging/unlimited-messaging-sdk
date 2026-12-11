@@ -140,7 +140,7 @@ class AccountsClient:
             Always start a new linking attempt, even if one is already pending. Other pending attempts are left alone.
 
         sync_history : typing.Optional[bool]
-            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false.
+            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Max plan (`403 PLAN_REQUIRED` otherwise). Messages older than your retention are not imported. Defaults to false.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer organization id), stored on it. Only a pending attempt made with the same reference is resumed, so two of your customers linking at the same time each get their own account.
@@ -923,7 +923,7 @@ class AccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
+        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
 
         Parameters
         ----------
@@ -1444,7 +1444,7 @@ class AccountsClient:
             Email accounts only: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters). `null` sends from the bare address.
 
         sync_history : typing.Optional[bool]
-            Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that.
+            Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that. Turning it on needs the Max plan (`403 PLAN_REQUIRED`); turning it off is always allowed.
 
         media_url_requires_auth : typing.Optional[bool]
             Require an API key (or a dashboard session) of the owner, on top of the URL, to fetch this account's stored media. Off by default: the unguessable URL alone gives access.
@@ -1657,7 +1657,7 @@ class AsyncAccountsClient:
             Always start a new linking attempt, even if one is already pending. Other pending attempts are left alone.
 
         sync_history : typing.Optional[bool]
-            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false.
+            Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Max plan (`403 PLAN_REQUIRED` otherwise). Messages older than your retention are not imported. Defaults to false.
 
         external_ref : typing.Optional[str]
             Your own reference for this account (e.g. your customer organization id), stored on it. Only a pending attempt made with the same reference is resumed, so two of your customers linking at the same time each get their own account.
@@ -2496,7 +2496,7 @@ class AsyncAccountsClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
+        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
 
         Parameters
         ----------
@@ -3057,7 +3057,7 @@ class AsyncAccountsClient:
             Email accounts only: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>` (up to 100 characters). `null` sends from the bare address.
 
         sync_history : typing.Optional[bool]
-            Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that.
+            Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that. Turning it on needs the Max plan (`403 PLAN_REQUIRED`); turning it off is always allowed.
 
         media_url_requires_auth : typing.Optional[bool]
             Require an API key (or a dashboard session) of the owner, on top of the URL, to fetch this account's stored media. Off by default: the unguessable URL alone gives access.

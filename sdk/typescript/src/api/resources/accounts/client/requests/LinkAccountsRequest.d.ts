@@ -16,7 +16,7 @@ export interface LinkAccountsRequest {
      */
     new?: boolean;
     /**
-     * Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false.
+     * Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Max plan (`403 PLAN_REQUIRED` otherwise). Messages older than your retention are not imported. Defaults to false.
      */
     syncHistory?: boolean;
     /**
