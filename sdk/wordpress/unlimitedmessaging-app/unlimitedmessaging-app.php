@@ -3,7 +3,7 @@
  * Plugin Name:       UnlimitedMessaging.app - Order Notifications & Form Alerts
  * Plugin URI:        https://unlimitedmessaging.app/wordpress
  * Description:       Send WooCommerce order updates and form alerts by WhatsApp, SMS and email from your own number and mailbox. One account, no Twilio, no Meta templates.
- * Version:           1.0.2
+ * Version:           1.0.3
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            Unlimited Messaging
@@ -20,7 +20,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'UNLIMITED_MESSAGING_VERSION', '1.0.2' );
+define( 'UNLIMITED_MESSAGING_VERSION', '1.0.3' );
 define( 'UNLIMITED_MESSAGING_FILE', __FILE__ );
 define( 'UNLIMITED_MESSAGING_DIR', plugin_dir_path( __FILE__ ) );
 define( 'UNLIMITED_MESSAGING_URL', plugin_dir_url( __FILE__ ) );
