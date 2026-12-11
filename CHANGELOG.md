@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.5] - 2026-12-11
+
+* Updated `GET /account/link` parameter `syncHistory` description to specify that it requires the Max plan (returning `403 PLAN_REQUIRED` otherwise) and that messages older than the retention period are not imported.
+* Updated `POST /account/{accountId}/history` description to specify that it requires the Max plan (`403 PLAN_REQUIRED`).
+* Updated account schema property `syncHistory` description to note that enabling it requires the Max plan (`403 PLAN_REQUIRED`).
+* Updated webhook documentation for status events to include the new `banned_identifier` reason code.
+* Updated webhook documentation for history to clarify that history is a Max plan feature, messages older than retention are not imported, and added details about re-linking via the dashboard with `syncHistory` enabled.
+
 ## [0.2.4] - 2026-12-07
 
 SDK update.
