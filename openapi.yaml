@@ -2025,7 +2025,7 @@ paths:
           required: false
           in: query
           schema:
-            description: "Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Defaults to false."
+            description: "Receive the account's message history: its past conversations are stored and announced as `message.history` webhook batches once the number is linked. Max plan (`403 PLAN_REQUIRED` otherwise). Messages older than your retention are not imported. Defaults to false."
             type: boolean
         - name: externalRef
           required: false
@@ -2051,7 +2051,10 @@ paths:
         "401":
           description: Missing or invalid authentication credentials.
         "403":
-          description: Insufficient permissions to access this resource.
+          description: |-
+            Insufficient permissions to access this resource.
+
+            Insufficient permissions to access this resource.
         "503":
           description: The service needed to satisfy this request is not available right now.
       security:
@@ -2853,7 +2856,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
 
-        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
+        Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
       operationId: Account_request_history
       parameters:
         - name: accountId
@@ -2899,7 +2902,10 @@ paths:
         "401":
           description: Missing or invalid authentication credentials.
         "403":
-          description: Insufficient permissions to access this resource.
+          description: |-
+            Insufficient permissions to access this resource.
+
+            Insufficient permissions to access this resource.
         "404":
           description: The requested resource was not found.
         "409":
@@ -3241,7 +3247,7 @@ paths:
                       pattern: ^[^\x00-\x1F\x7F]*$
                     - type: "null"
                 syncHistory:
-                  description: "Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that."
+                  description: "Receive the message history WhatsApp hands over from now on (`message.history`). The phone's full history is only requested when the number is linked: pass `syncHistory` to GET /account/link for that. Turning it on needs the Max plan (`403 PLAN_REQUIRED`); turning it off is always allowed."
                   type: boolean
                 mediaUrlRequiresAuth:
                   description: "Require an API key (or a dashboard session) of the owner, on top of the URL, to fetch this account's stored media. Off by default: the unguessable URL alone gives access."
@@ -3390,7 +3396,10 @@ paths:
         "401":
           description: Missing or invalid authentication credentials.
         "403":
-          description: Insufficient permissions to access this resource.
+          description: |-
+            Insufficient permissions to access this resource.
+
+            Insufficient permissions to access this resource.
         "404":
           description: The requested resource was not found.
       security:
@@ -4909,7 +4918,7 @@ tags:
       effective change only: a status reported again unchanged fires nothing. `reason` is a
       machine-readable code (`connected`, `disconnected`, `device_removed` when the device was removed
       from the phone, `logged_out` when WhatsApp refused the session, `temporary_ban`, `restricted`,
-      `restriction_lifted`, `deleted`, `linking_started`...); treat an unknown value as "changed for another
+      `restriction_lifted`, `deleted`, `linking_started`, `banned_identifier` when the number is banned...); treat an unknown value as "changed for another
       reason", the list grows. `transportCode` is WhatsApp's own numeric code, for diagnosis.
 
       #### message.transcribed
@@ -4949,8 +4958,8 @@ tags:
 
       ### History
 
-      Link an account with `syncHistory=true` (`GET /account/link`, WhatsApp accounts) to receive its past
-      conversations: the phone uploads its history once linked, and each part of it reaches you as
+      History is a Max plan feature. Link an account with `syncHistory=true` (`GET /account/link`,
+      WhatsApp accounts) to receive its past conversations: the phone uploads its history once linked, and each part of it reaches you as
       `message.history` batches of up to 100 messages, each shaped like `message.received` (with
       `direction: "OUT"` for the account's own) plus its own `conversation`. `syncType` says which
       part it is (`initial_bootstrap` and `recent` first, then `full`), `progress` how far along, and
@@ -4959,13 +4968,15 @@ tags:
 
       Only messages stored for the first time are announced, so linking the same number again, or history
       overlapping live traffic, never repeats a message. History media is described (`mediaType`,
-      `mimeType`, `mediaFilename`) but not stored: there is no `mediaUrl`. Subscribe to
+      `mimeType`, `mediaFilename`) but not stored: there is no `mediaUrl`. Messages older than the
+      message retention of the account's members are not imported at all. Subscribe to
       `message.history` only if you want it: endpoints that do not are never sent it.
 
       To go further back in one conversation, `POST /account/{accountId}/history` with the
       `externalId` of the oldest message you hold: the earlier messages arrive as a
       `message.history` batch with `syncType: "on_demand"`. `PATCH /account/{accountId}` turns
-      `syncHistory` on or off for what WhatsApp sends from then on.
+      `syncHistory` on or off for what WhatsApp sends from then on. For an account linked without it, the
+      dashboard's "Import history" links the number again (a new QR code to scan) with `syncHistory` on.
 
       ### Sending pace
 
