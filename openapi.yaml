@@ -1997,6 +1997,208 @@ paths:
       summary: List active accounts.
       tags:
         - Accounts
+  /account/disconnected:
+    get:
+      description: |-
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+
+        Accounts that dropped on their own (connection lost, device removed), as opposed to deleted ones. They can be brought back with POST /account/:accountId/reconnect.
+      operationId: Account_list_disconnected_accounts
+      parameters: []
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: string
+                    channel:
+                      type: string
+                      enum:
+                        - WHATSAPP_BAILYES
+                        - EMAIL
+                        - SMS
+                        - WHATSAPP_WHATSMEOW
+                    owner:
+                      type: string
+                      enum:
+                        - USER
+                        - SYSTEM
+                      description: "Who provides the account: USER when you connected it with your own credentials, SYSTEM when UnlimitedMessaging provides it."
+                    isSystem:
+                      type: boolean
+                      deprecated: true
+                      description: "Deprecated: use `owner` instead (true when owner is SYSTEM)."
+                    status:
+                      type: string
+                      enum:
+                        - PENDING
+                        - ACTIVE
+                        - INACTIVE
+                        - LINKING
+                        - BLOCKED
+                        - DUPLICATE
+                    phone:
+                      anyOf:
+                        - type: string
+                        - type: "null"
+                    name:
+                      anyOf:
+                        - type: string
+                        - type: "null"
+                    externalRef:
+                      anyOf:
+                        - type: string
+                        - type: "null"
+                      description: Your own reference for this account, as set at linking or with PATCH.
+                    senderName:
+                      anyOf:
+                        - type: string
+                        - type: "null"
+                      description: 'Email accounts: the sender name recipients see next to the address, as in `"Acme Support" <support@acme.com>`. A message can override it with `fromName`. Null sends from the bare address, and on other channels.'
+                    blockedUntil:
+                      anyOf:
+                        - type: string
+                          format: date-time
+                          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                        - type: "null"
+                    mediaUrlRequiresAuth:
+                      type: boolean
+                      description: Whether fetching a stored media also requires authenticating as its owner.
+                    syncHistory:
+                      type: boolean
+                      description: Whether the account's message history is stored and announced.
+                    sendIntervalSeconds:
+                      type: number
+                      description: The pause this account keeps between two sends, in seconds.
+                    audioTranscription:
+                      type: string
+                      enum:
+                        - NONE
+                        - RECEIVED
+                        - SENT
+                        - ALL
+                      description: "Which audios of this account are transcribed (Max plan): RECEIVED, SENT, ALL or NONE. Has no effect on other plans."
+                    forwardTranscripts:
+                      type: boolean
+                      description: Whether the transcript of each received audio is also sent to the account holder, from this account to its own number (WhatsApp's "message yourself" chat). Max plan.
+                    syncExternalMessages:
+                      type: boolean
+                      description: Whether the messages this account receives, and the ones it sends outside Unlimited Messaging, are stored and announced. When false, no webhook fires for them.
+                    syncLargeGroups:
+                      type: boolean
+                      description: "Whether the traffic of groups with 6 members or more is stored and announced. Max plan: has no effect on other plans."
+                    createdAt:
+                      type: string
+                      format: date-time
+                      pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                    updatedAt:
+                      type: string
+                      format: date-time
+                      pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                    statusReason:
+                      anyOf:
+                        - type: string
+                        - type: "null"
+                    disconnectCause:
+                      anyOf:
+                        - type: string
+                          enum:
+                            - whatsapp_unlinked
+                            - whatsapp_locked
+                            - whatsapp_banned
+                            - whatsapp_connection_lost
+                            - email_auth_failed
+                            - email_oauth_required
+                            - email_credentials_unreadable
+                            - sms_sim_removed
+                            - sms_paused
+                            - sms_permission_revoked
+                            - sms_shutdown
+                            - sms_battery_dead
+                            - sms_no_network
+                            - sms_battery_saver
+                            - sms_offline
+                            - sms_signed_out
+                        - type: "null"
+                  required:
+                    - id
+                    - channel
+                    - owner
+                    - isSystem
+                    - status
+                    - phone
+                    - name
+                    - externalRef
+                    - senderName
+                    - blockedUntil
+                    - mediaUrlRequiresAuth
+                    - syncHistory
+                    - sendIntervalSeconds
+                    - audioTranscription
+                    - forwardTranscripts
+                    - syncExternalMessages
+                    - syncLargeGroups
+                    - createdAt
+                    - updatedAt
+                    - statusReason
+                    - disconnectCause
+                  additionalProperties: false
+          description: ""
+        "401":
+          description: Missing or invalid authentication credentials.
+        "403":
+          description: Insufficient permissions to access this resource.
+      security:
+        - bearer: []
+      summary: List disconnected accounts.
+      tags:
+        - Accounts
+  /account/{accountId}/reconnect:
+    post:
+      description: |-
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+
+        Brings a disconnected WhatsApp account back on the device it is already paired with, without a QR code; it turns ACTIVE once WhatsApp accepts it. When WhatsApp logged the device out, a new pairing starts on the same account instead and `needsScan` is true: show the QR code from GET /account/:accountId/challenge. Reconnects a disconnected mailbox with its stored password; 422 AUTH_FAILED when the password changed: send the new one with PUT /account/:accountId/email.
+      operationId: Account_reconnect_account
+      parameters:
+        - name: accountId
+          required: true
+          in: path
+          schema:
+            type: string
+      responses:
+        "202":
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  needsScan:
+                    type: boolean
+                required:
+                  - needsScan
+                additionalProperties: false
+          description: ""
+        "401":
+          description: Missing or invalid authentication credentials.
+        "403":
+          description: Insufficient permissions to access this resource.
+        "409":
+          description: A resource with the same identifier already exists.
+        "422":
+          description: The request could not be processed.
+        "503":
+          description: The service needed to satisfy this request is not available right now.
+      security:
+        - bearer: []
+      summary: Reconnect a disconnected account.
+      tags:
+        - Accounts
   /account/link:
     get:
       description: |-
