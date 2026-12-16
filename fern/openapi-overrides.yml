@@ -34,6 +34,14 @@ paths:
     get:
       x-fern-sdk-group-name: accounts
       x-fern-sdk-method-name: list
+  /account/disconnected:
+    get:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: listDisconnected
+  /account/{accountId}/reconnect:
+    post:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: reconnect
   /account/link:
     get:
       x-fern-sdk-group-name: accounts
