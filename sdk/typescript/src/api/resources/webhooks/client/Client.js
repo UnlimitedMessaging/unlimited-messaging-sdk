@@ -350,7 +350,7 @@ const errors = __importStar(require("../../../../errors/index"));
  * `externalId` of the oldest message you hold: the earlier messages arrive as a
  * `message.history` batch with `syncType: "on_demand"`. `PATCH /account/{accountId}` turns
  * `syncHistory` on or off for what WhatsApp sends from then on. For an account linked without it, the
- * dashboard's "Import history" links the number again (a new QR code to scan) with `syncHistory` on.
+ * dashboard's "Import history" links the number again (a new QR code to scan, or a pairing code) with `syncHistory` on.
  *
  * ### Sending pace
  *

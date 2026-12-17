@@ -64,7 +64,7 @@ const errors = __importStar(require("../../../../errors/index"));
  *
  * | Channel | How it is linked | Through the API |
  * | ------- | ---------------- | --------------- |
- * | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone | `GET /account/link`, then poll `GET /account/{accountId}/challenge` |
+ * | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone, or type a pairing code on it | `GET /account/link`, then poll `GET /account/{accountId}/challenge` (optionally `POST /account/{accountId}/pairing-code` first) |
  * | `EMAIL` | IMAP/SMTP credentials of the mailbox | `POST /account/email` |
  * | `SMS` | The free Android app, signed in to your account | Not linkable through the API |
  *
@@ -79,6 +79,27 @@ const errors = __importStar(require("../../../../errors/index"));
  *    It rotates about every 20 seconds, so keep polling and re-rendering.
  * 3. The user scans it in WhatsApp: **Settings > Linked devices > Link a device**.
  * 4. Once scanned, `challenge` becomes `null` and `GET /account/{accountId}` shows status `ACTIVE`.
+ *
+ * ### Linking with a code instead of a QR
+ *
+ * When the QR cannot be scanned (the user is on the phone that holds WhatsApp, or your integration
+ * has no camera at all), ask for a pairing code right after `GET /account/link`:
+ *
+ * 1. `POST /account/{accountId}/pairing-code` with `{ "phoneNumber": "+33611223344" }`, the number
+ *    being linked. It returns `{ "challenge": { "kind": "code", "data": "ABCD-EFGH" } }`.
+ * 2. The user types the code on that phone: **Settings > Linked devices > Link a device > Link with
+ *    phone number instead** (WhatsApp may also show a notification to enter it).
+ * 3. Keep polling `GET /account/{accountId}/challenge` (it now returns the same code) and
+ *    `GET /account/{accountId}` until the status is `ACTIVE`.
+ *
+ * The code is valid while the attempt lasts, about 2 minutes, and asking again returns the same one.
+ *
+ * ```bash
+ * curl -X POST https://api.unlimitedmessaging.app/account/6f1c.../pairing-code \
+ *   -H "Authorization: Bearer $UM_API_KEY" -H "Content-Type: application/json" \
+ *   -d '{ "phoneNumber": "+33611223344" }'
+ * # { "challenge": { "kind": "code", "data": "ABCD-EFGH" } }
+ * ```
  *
  * If the attempt expires, call `GET /account/link` again: the pending account is resumed, not
  * duplicated. Linking numbers for several of your customers? Pass `externalRef` (your id for the
@@ -125,7 +146,8 @@ const errors = __importStar(require("../../../../errors/index"));
  * An AI assistant connected to the MCP server (`https://api.unlimitedmessaging.app/mcp`) links
  * both channels too:
  *
- * - **WhatsApp**: the `add-account` tool shows the QR code in the chat, to scan like above.
+ * - **WhatsApp**: the `add-account` tool shows the QR code in the chat, to scan like above, or, given
+ *   the number being linked (`phoneNumber`), a pairing code to type on that phone.
  * - **Email**: `add-email-account` gives the link to the dashboard, where the user types the password
  *   themselves: it never goes through the conversation.
  */
@@ -197,6 +219,161 @@ class Accounts {
                     });
                 case "timeout":
                     throw new errors.UnlimitedMessagingApiTimeoutError("Timeout exceeded when calling GET /account.");
+                case "unknown":
+                    throw new errors.UnlimitedMessagingApiError({
+                        message: _response.error.errorMessage,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        });
+    }
+    /**
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     *
+     * Accounts that dropped on their own (connection lost, device removed), as opposed to deleted ones. They can be brought back with POST /account/:accountId/reconnect.
+     *
+     * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
+     * @throws {@link UnlimitedMessagingApi.ForbiddenError}
+     *
+     * @example
+     *     await client.accounts.listDisconnected()
+     */
+    listDisconnected(requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__listDisconnected(requestOptions));
+    }
+    __listDisconnected(requestOptions) {
+        return __awaiter(this, void 0, void 0, function* () {
+            var _a, _b;
+            const _response = yield core.fetcher({
+                url: (0, url_join_1.default)((_b = (_a = (yield core.Supplier.get(this._options.baseUrl))) !== null && _a !== void 0 ? _a : (yield core.Supplier.get(this._options.environment))) !== null && _b !== void 0 ? _b : environments.UnlimitedMessagingApiEnvironment.Production, "account/disconnected"),
+                method: "GET",
+                headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
+                contentType: "application/json",
+                requestType: "json",
+                timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
+                maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
+                withCredentials: true,
+                abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+            });
+            if (_response.ok) {
+                return {
+                    data: serializers.accounts.listDisconnected.Response.parseOrThrow(_response.body, {
+                        unrecognizedObjectKeys: "passthrough",
+                        allowUnrecognizedUnionMembers: true,
+                        allowUnrecognizedEnumValues: true,
+                        breadcrumbsPrefix: ["response"],
+                    }),
+                    rawResponse: _response.rawResponse,
+                };
+            }
+            if (_response.error.reason === "status-code") {
+                switch (_response.error.statusCode) {
+                    case 401:
+                        throw new UnlimitedMessagingApi.UnauthorizedError(_response.error.body, _response.rawResponse);
+                    case 403:
+                        throw new UnlimitedMessagingApi.ForbiddenError(_response.error.body, _response.rawResponse);
+                    default:
+                        throw new errors.UnlimitedMessagingApiError({
+                            statusCode: _response.error.statusCode,
+                            body: _response.error.body,
+                            rawResponse: _response.rawResponse,
+                        });
+                }
+            }
+            switch (_response.error.reason) {
+                case "non-json":
+                    throw new errors.UnlimitedMessagingApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.rawBody,
+                        rawResponse: _response.rawResponse,
+                    });
+                case "timeout":
+                    throw new errors.UnlimitedMessagingApiTimeoutError("Timeout exceeded when calling GET /account/disconnected.");
+                case "unknown":
+                    throw new errors.UnlimitedMessagingApiError({
+                        message: _response.error.errorMessage,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        });
+    }
+    /**
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     *
+     * Brings a disconnected WhatsApp account back on the device it is already paired with, without a QR code; it turns ACTIVE once WhatsApp accepts it. When WhatsApp logged the device out, a new pairing starts on the same account instead and `needsScan` is true: show the QR code from GET /account/:accountId/challenge. Reconnects a disconnected mailbox with its stored password; 422 AUTH_FAILED when the password changed: send the new one with PUT /account/:accountId/email.
+     *
+     * @param {string} accountId
+     * @param {UnlimitedMessagingApi.ReconnectAccountsRequest} request
+     * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
+     * @throws {@link UnlimitedMessagingApi.ForbiddenError}
+     * @throws {@link UnlimitedMessagingApi.ConflictError}
+     * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
+     * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.accounts.reconnect("accountId")
+     */
+    reconnect(accountId, request = {}, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__reconnect(accountId, request, requestOptions));
+    }
+    __reconnect(accountId_1) {
+        return __awaiter(this, arguments, void 0, function* (accountId, request = {}, requestOptions) {
+            var _a, _b;
+            const _response = yield core.fetcher({
+                url: (0, url_join_1.default)((_b = (_a = (yield core.Supplier.get(this._options.baseUrl))) !== null && _a !== void 0 ? _a : (yield core.Supplier.get(this._options.environment))) !== null && _b !== void 0 ? _b : environments.UnlimitedMessagingApiEnvironment.Production, `account/${encodeURIComponent(accountId)}/reconnect`),
+                method: "POST",
+                headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
+                contentType: "application/json",
+                requestType: "json",
+                timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
+                maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
+                withCredentials: true,
+                abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+            });
+            if (_response.ok) {
+                return {
+                    data: serializers.ReconnectAccountsResponse.parseOrThrow(_response.body, {
+                        unrecognizedObjectKeys: "passthrough",
+                        allowUnrecognizedUnionMembers: true,
+                        allowUnrecognizedEnumValues: true,
+                        breadcrumbsPrefix: ["response"],
+                    }),
+                    rawResponse: _response.rawResponse,
+                };
+            }
+            if (_response.error.reason === "status-code") {
+                switch (_response.error.statusCode) {
+                    case 401:
+                        throw new UnlimitedMessagingApi.UnauthorizedError(_response.error.body, _response.rawResponse);
+                    case 403:
+                        throw new UnlimitedMessagingApi.ForbiddenError(_response.error.body, _response.rawResponse);
+                    case 409:
+                        throw new UnlimitedMessagingApi.ConflictError(_response.error.body, _response.rawResponse);
+                    case 422:
+                        throw new UnlimitedMessagingApi.UnprocessableEntityError(_response.error.body, _response.rawResponse);
+                    case 503:
+                        throw new UnlimitedMessagingApi.ServiceUnavailableError(_response.error.body, _response.rawResponse);
+                    default:
+                        throw new errors.UnlimitedMessagingApiError({
+                            statusCode: _response.error.statusCode,
+                            body: _response.error.body,
+                            rawResponse: _response.rawResponse,
+                        });
+                }
+            }
+            switch (_response.error.reason) {
+                case "non-json":
+                    throw new errors.UnlimitedMessagingApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.rawBody,
+                        rawResponse: _response.rawResponse,
+                    });
+                case "timeout":
+                    throw new errors.UnlimitedMessagingApiTimeoutError("Timeout exceeded when calling POST /account/{accountId}/reconnect.");
                 case "unknown":
                     throw new errors.UnlimitedMessagingApiError({
                         message: _response.error.errorMessage,
@@ -727,6 +904,94 @@ class Accounts {
                     });
                 case "timeout":
                     throw new errors.UnlimitedMessagingApiTimeoutError("Timeout exceeded when calling GET /account/{accountId}/challenge.");
+                case "unknown":
+                    throw new errors.UnlimitedMessagingApiError({
+                        message: _response.error.errorMessage,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        });
+    }
+    /**
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     *
+     * For an account in LINKING status (started with GET /account/link): returns an 8-character code, e.g. `ABCD-EFGH`, to type on the phone being linked, in WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead. Use it when the QR cannot be scanned: the user is on the phone that holds WhatsApp, or your integration has no camera. `phoneNumber` must be the number being linked. From then on GET /account/{accountId}/challenge returns `{ kind: "code", data }` instead of the QR; keep polling it, and GET /account/{accountId} shows ACTIVE once the code is entered (an `account.status_changed` webhook is also sent). Asking again during the same attempt returns the same code. The code is valid while the attempt lasts (about 2 minutes): when it expires, start a new link.
+     *
+     * @param {string} accountId
+     * @param {UnlimitedMessagingApi.RequestPairingCodeAccountsRequest} request
+     * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link UnlimitedMessagingApi.BadRequestError}
+     * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
+     * @throws {@link UnlimitedMessagingApi.ForbiddenError}
+     * @throws {@link UnlimitedMessagingApi.NotFoundError}
+     * @throws {@link UnlimitedMessagingApi.ConflictError}
+     *
+     * @example
+     *     await client.accounts.requestPairingCode("accountId", {
+     *         phoneNumber: "phoneNumber"
+     *     })
+     */
+    requestPairingCode(accountId, request, requestOptions) {
+        return core.HttpResponsePromise.fromPromise(this.__requestPairingCode(accountId, request, requestOptions));
+    }
+    __requestPairingCode(accountId, request, requestOptions) {
+        return __awaiter(this, void 0, void 0, function* () {
+            var _a, _b;
+            const _response = yield core.fetcher({
+                url: (0, url_join_1.default)((_b = (_a = (yield core.Supplier.get(this._options.baseUrl))) !== null && _a !== void 0 ? _a : (yield core.Supplier.get(this._options.environment))) !== null && _b !== void 0 ? _b : environments.UnlimitedMessagingApiEnvironment.Production, `account/${encodeURIComponent(accountId)}/pairing-code`),
+                method: "POST",
+                headers: Object.assign({ Authorization: yield this._getAuthorizationHeader(), "X-Fern-Language": "JavaScript", "X-Fern-Runtime": core.RUNTIME.type, "X-Fern-Runtime-Version": core.RUNTIME.version }, requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.headers),
+                contentType: "application/json",
+                requestType: "json",
+                body: serializers.RequestPairingCodeAccountsRequest.jsonOrThrow(request, {
+                    unrecognizedObjectKeys: "strip",
+                }),
+                timeoutMs: (requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.timeoutInSeconds) != null ? requestOptions.timeoutInSeconds * 1000 : 60000,
+                maxRetries: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.maxRetries,
+                withCredentials: true,
+                abortSignal: requestOptions === null || requestOptions === void 0 ? void 0 : requestOptions.abortSignal,
+            });
+            if (_response.ok) {
+                return {
+                    data: serializers.RequestPairingCodeAccountsResponse.parseOrThrow(_response.body, {
+                        unrecognizedObjectKeys: "passthrough",
+                        allowUnrecognizedUnionMembers: true,
+                        allowUnrecognizedEnumValues: true,
+                        breadcrumbsPrefix: ["response"],
+                    }),
+                    rawResponse: _response.rawResponse,
+                };
+            }
+            if (_response.error.reason === "status-code") {
+                switch (_response.error.statusCode) {
+                    case 400:
+                        throw new UnlimitedMessagingApi.BadRequestError(_response.error.body, _response.rawResponse);
+                    case 401:
+                        throw new UnlimitedMessagingApi.UnauthorizedError(_response.error.body, _response.rawResponse);
+                    case 403:
+                        throw new UnlimitedMessagingApi.ForbiddenError(_response.error.body, _response.rawResponse);
+                    case 404:
+                        throw new UnlimitedMessagingApi.NotFoundError(_response.error.body, _response.rawResponse);
+                    case 409:
+                        throw new UnlimitedMessagingApi.ConflictError(_response.error.body, _response.rawResponse);
+                    default:
+                        throw new errors.UnlimitedMessagingApiError({
+                            statusCode: _response.error.statusCode,
+                            body: _response.error.body,
+                            rawResponse: _response.rawResponse,
+                        });
+                }
+            }
+            switch (_response.error.reason) {
+                case "non-json":
+                    throw new errors.UnlimitedMessagingApiError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.rawBody,
+                        rawResponse: _response.rawResponse,
+                    });
+                case "timeout":
+                    throw new errors.UnlimitedMessagingApiTimeoutError("Timeout exceeded when calling POST /account/{accountId}/pairing-code.");
                 case "unknown":
                     throw new errors.UnlimitedMessagingApiError({
                         message: _response.error.errorMessage,

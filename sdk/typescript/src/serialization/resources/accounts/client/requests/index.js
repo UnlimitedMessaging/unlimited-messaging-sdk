@@ -1,12 +1,14 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateAccountsRequest = exports.RequestHistoryAccountsRequest = exports.ReconnectEmailAccountsRequest = exports.ConnectEmailAccountsRequest = exports.TestEmailAccountsRequest = void 0;
+exports.UpdateAccountsRequest = exports.RequestHistoryAccountsRequest = exports.RequestPairingCodeAccountsRequest = exports.ReconnectEmailAccountsRequest = exports.ConnectEmailAccountsRequest = exports.TestEmailAccountsRequest = void 0;
 var TestEmailAccountsRequest_1 = require("./TestEmailAccountsRequest");
 Object.defineProperty(exports, "TestEmailAccountsRequest", { enumerable: true, get: function () { return TestEmailAccountsRequest_1.TestEmailAccountsRequest; } });
 var ConnectEmailAccountsRequest_1 = require("./ConnectEmailAccountsRequest");
 Object.defineProperty(exports, "ConnectEmailAccountsRequest", { enumerable: true, get: function () { return ConnectEmailAccountsRequest_1.ConnectEmailAccountsRequest; } });
 var ReconnectEmailAccountsRequest_1 = require("./ReconnectEmailAccountsRequest");
 Object.defineProperty(exports, "ReconnectEmailAccountsRequest", { enumerable: true, get: function () { return ReconnectEmailAccountsRequest_1.ReconnectEmailAccountsRequest; } });
+var RequestPairingCodeAccountsRequest_1 = require("./RequestPairingCodeAccountsRequest");
+Object.defineProperty(exports, "RequestPairingCodeAccountsRequest", { enumerable: true, get: function () { return RequestPairingCodeAccountsRequest_1.RequestPairingCodeAccountsRequest; } });
 var RequestHistoryAccountsRequest_1 = require("./RequestHistoryAccountsRequest");
 Object.defineProperty(exports, "RequestHistoryAccountsRequest", { enumerable: true, get: function () { return RequestHistoryAccountsRequest_1.RequestHistoryAccountsRequest; } });
 var UpdateAccountsRequest_1 = require("./UpdateAccountsRequest");

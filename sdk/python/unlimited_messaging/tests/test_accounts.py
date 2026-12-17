@@ -69,6 +69,81 @@ async def test_list_(
     validate_response(async_response, expected_response, expected_types)
 
 
+async def test_list_disconnected(
+    client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
+) -> None:
+    expected_response: typing.Any = [
+        {
+            "id": "id",
+            "channel": "WHATSAPP_BAILYES",
+            "owner": "USER",
+            "isSystem": True,
+            "status": "PENDING",
+            "phone": "phone",
+            "name": "name",
+            "externalRef": "externalRef",
+            "senderName": "senderName",
+            "blockedUntil": "2024-01-15T09:30:00Z",
+            "mediaUrlRequiresAuth": True,
+            "syncHistory": True,
+            "sendIntervalSeconds": 1.1,
+            "audioTranscription": "NONE",
+            "forwardTranscripts": True,
+            "syncExternalMessages": True,
+            "syncLargeGroups": True,
+            "createdAt": "2024-01-15T09:30:00Z",
+            "updatedAt": "2024-01-15T09:30:00Z",
+            "statusReason": "statusReason",
+            "disconnectCause": "whatsapp_unlinked",
+        }
+    ]
+    expected_types: typing.Tuple[typing.Any, typing.Any] = (
+        "list",
+        {
+            0: {
+                "id": None,
+                "channel": None,
+                "owner": None,
+                "isSystem": None,
+                "status": None,
+                "phone": None,
+                "name": None,
+                "externalRef": None,
+                "senderName": None,
+                "blockedUntil": "datetime",
+                "mediaUrlRequiresAuth": None,
+                "syncHistory": None,
+                "sendIntervalSeconds": None,
+                "audioTranscription": None,
+                "forwardTranscripts": None,
+                "syncExternalMessages": None,
+                "syncLargeGroups": None,
+                "createdAt": "datetime",
+                "updatedAt": "datetime",
+                "statusReason": None,
+                "disconnectCause": None,
+            }
+        },
+    )
+    response = client.accounts.list_disconnected()
+    validate_response(response, expected_response, expected_types)
+
+    async_response = await async_client.accounts.list_disconnected()
+    validate_response(async_response, expected_response, expected_types)
+
+
+async def test_reconnect(
+    client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
+) -> None:
+    expected_response: typing.Any = {"needsScan": True}
+    expected_types: typing.Any = {"needsScan": None}
+    response = client.accounts.reconnect(account_id="accountId")
+    validate_response(response, expected_response, expected_types)
+
+    async_response = await async_client.accounts.reconnect(account_id="accountId")
+    validate_response(async_response, expected_response, expected_types)
+
+
 async def test_link(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:
@@ -258,6 +333,24 @@ async def test_get_challenge(
     validate_response(response, expected_response, expected_types)
 
     async_response = await async_client.accounts.get_challenge(account_id="accountId")
+    validate_response(async_response, expected_response, expected_types)
+
+
+async def test_request_pairing_code(
+    client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
+) -> None:
+    expected_response: typing.Any = {
+        "challenge": {"data": "data", "expiresAt": "2024-01-15T09:30:00Z", "kind": "qr"}
+    }
+    expected_types: typing.Any = {"challenge": "no_validate"}
+    response = client.accounts.request_pairing_code(
+        account_id="accountId", phone_number="phoneNumber"
+    )
+    validate_response(response, expected_response, expected_types)
+
+    async_response = await async_client.accounts.request_pairing_code(
+        account_id="accountId", phone_number="phoneNumber"
+    )
     validate_response(async_response, expected_response, expected_types)
 
 

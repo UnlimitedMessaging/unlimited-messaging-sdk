@@ -31,7 +31,7 @@ export declare namespace Accounts {
  *
  * | Channel | How it is linked | Through the API |
  * | ------- | ---------------- | --------------- |
- * | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone | `GET /account/link`, then poll `GET /account/{accountId}/challenge` |
+ * | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone, or type a pairing code on it | `GET /account/link`, then poll `GET /account/{accountId}/challenge` (optionally `POST /account/{accountId}/pairing-code` first) |
  * | `EMAIL` | IMAP/SMTP credentials of the mailbox | `POST /account/email` |
  * | `SMS` | The free Android app, signed in to your account | Not linkable through the API |
  *
@@ -46,6 +46,27 @@ export declare namespace Accounts {
  *    It rotates about every 20 seconds, so keep polling and re-rendering.
  * 3. The user scans it in WhatsApp: **Settings > Linked devices > Link a device**.
  * 4. Once scanned, `challenge` becomes `null` and `GET /account/{accountId}` shows status `ACTIVE`.
+ *
+ * ### Linking with a code instead of a QR
+ *
+ * When the QR cannot be scanned (the user is on the phone that holds WhatsApp, or your integration
+ * has no camera at all), ask for a pairing code right after `GET /account/link`:
+ *
+ * 1. `POST /account/{accountId}/pairing-code` with `{ "phoneNumber": "+33611223344" }`, the number
+ *    being linked. It returns `{ "challenge": { "kind": "code", "data": "ABCD-EFGH" } }`.
+ * 2. The user types the code on that phone: **Settings > Linked devices > Link a device > Link with
+ *    phone number instead** (WhatsApp may also show a notification to enter it).
+ * 3. Keep polling `GET /account/{accountId}/challenge` (it now returns the same code) and
+ *    `GET /account/{accountId}` until the status is `ACTIVE`.
+ *
+ * The code is valid while the attempt lasts, about 2 minutes, and asking again returns the same one.
+ *
+ * ```bash
+ * curl -X POST https://api.unlimitedmessaging.app/account/6f1c.../pairing-code \
+ *   -H "Authorization: Bearer $UM_API_KEY" -H "Content-Type: application/json" \
+ *   -d '{ "phoneNumber": "+33611223344" }'
+ * # { "challenge": { "kind": "code", "data": "ABCD-EFGH" } }
+ * ```
  *
  * If the attempt expires, call `GET /account/link` again: the pending account is resumed, not
  * duplicated. Linking numbers for several of your customers? Pass `externalRef` (your id for the
@@ -92,7 +113,8 @@ export declare namespace Accounts {
  * An AI assistant connected to the MCP server (`https://api.unlimitedmessaging.app/mcp`) links
  * both channels too:
  *
- * - **WhatsApp**: the `add-account` tool shows the QR code in the chat, to scan like above.
+ * - **WhatsApp**: the `add-account` tool shows the QR code in the chat, to scan like above, or, given
+ *   the number being linked (`phoneNumber`), a pairing code to type on that phone.
  * - **Email**: `add-email-account` gives the link to the dashboard, where the user types the password
  *   themselves: it never goes through the conversation.
  */
@@ -114,6 +136,41 @@ export declare class Accounts {
      */
     list(requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListAccountsResponseItem[]>;
     private __list;
+    /**
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     *
+     * Accounts that dropped on their own (connection lost, device removed), as opposed to deleted ones. They can be brought back with POST /account/:accountId/reconnect.
+     *
+     * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
+     * @throws {@link UnlimitedMessagingApi.ForbiddenError}
+     *
+     * @example
+     *     await client.accounts.listDisconnected()
+     */
+    listDisconnected(requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListDisconnectedAccountsResponseItem[]>;
+    private __listDisconnected;
+    /**
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     *
+     * Brings a disconnected WhatsApp account back on the device it is already paired with, without a QR code; it turns ACTIVE once WhatsApp accepts it. When WhatsApp logged the device out, a new pairing starts on the same account instead and `needsScan` is true: show the QR code from GET /account/:accountId/challenge. Reconnects a disconnected mailbox with its stored password; 422 AUTH_FAILED when the password changed: send the new one with PUT /account/:accountId/email.
+     *
+     * @param {string} accountId
+     * @param {UnlimitedMessagingApi.ReconnectAccountsRequest} request
+     * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
+     * @throws {@link UnlimitedMessagingApi.ForbiddenError}
+     * @throws {@link UnlimitedMessagingApi.ConflictError}
+     * @throws {@link UnlimitedMessagingApi.UnprocessableEntityError}
+     * @throws {@link UnlimitedMessagingApi.ServiceUnavailableError}
+     *
+     * @example
+     *     await client.accounts.reconnect("accountId")
+     */
+    reconnect(accountId: string, request?: UnlimitedMessagingApi.ReconnectAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ReconnectAccountsResponse>;
+    private __reconnect;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *
@@ -254,6 +311,28 @@ export declare class Accounts {
      */
     getChallenge(accountId: string, request?: UnlimitedMessagingApi.GetChallengeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetChallengeAccountsResponse>;
     private __getChallenge;
+    /**
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     *
+     * For an account in LINKING status (started with GET /account/link): returns an 8-character code, e.g. `ABCD-EFGH`, to type on the phone being linked, in WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead. Use it when the QR cannot be scanned: the user is on the phone that holds WhatsApp, or your integration has no camera. `phoneNumber` must be the number being linked. From then on GET /account/{accountId}/challenge returns `{ kind: "code", data }` instead of the QR; keep polling it, and GET /account/{accountId} shows ACTIVE once the code is entered (an `account.status_changed` webhook is also sent). Asking again during the same attempt returns the same code. The code is valid while the attempt lasts (about 2 minutes): when it expires, start a new link.
+     *
+     * @param {string} accountId
+     * @param {UnlimitedMessagingApi.RequestPairingCodeAccountsRequest} request
+     * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link UnlimitedMessagingApi.BadRequestError}
+     * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
+     * @throws {@link UnlimitedMessagingApi.ForbiddenError}
+     * @throws {@link UnlimitedMessagingApi.NotFoundError}
+     * @throws {@link UnlimitedMessagingApi.ConflictError}
+     *
+     * @example
+     *     await client.accounts.requestPairingCode("accountId", {
+     *         phoneNumber: "phoneNumber"
+     *     })
+     */
+    requestPairingCode(accountId: string, request: UnlimitedMessagingApi.RequestPairingCodeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.RequestPairingCodeAccountsResponse>;
+    private __requestPairingCode;
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
      *

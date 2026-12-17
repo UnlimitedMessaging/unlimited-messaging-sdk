@@ -1,9 +1,11 @@
+export { type ReconnectAccountsRequest } from "./ReconnectAccountsRequest";
 export { type LinkAccountsRequest } from "./LinkAccountsRequest";
 export { type EmailAutoconfigAccountsRequest } from "./EmailAutoconfigAccountsRequest";
 export { type TestEmailAccountsRequest } from "./TestEmailAccountsRequest";
 export { type ConnectEmailAccountsRequest } from "./ConnectEmailAccountsRequest";
 export { type ReconnectEmailAccountsRequest } from "./ReconnectEmailAccountsRequest";
 export { type GetChallengeAccountsRequest } from "./GetChallengeAccountsRequest";
+export { type RequestPairingCodeAccountsRequest } from "./RequestPairingCodeAccountsRequest";
 export { type GetQrCodeAccountsRequest } from "./GetQrCodeAccountsRequest";
 export { type RequestHistoryAccountsRequest } from "./RequestHistoryAccountsRequest";
 export { type ListGroupsAccountsRequest } from "./ListGroupsAccountsRequest";
