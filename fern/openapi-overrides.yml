@@ -66,6 +66,10 @@ paths:
     get:
       x-fern-sdk-group-name: accounts
       x-fern-sdk-method-name: getChallenge
+  /account/{accountId}/pairing-code:
+    post:
+      x-fern-sdk-group-name: accounts
+      x-fern-sdk-method-name: requestPairingCode
   /account/{accountId}/qrcode:
     get:
       x-fern-sdk-group-name: accounts
