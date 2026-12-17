@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.6] - 2026-12-17
+
+* Added `GET /account/disconnected` endpoint to list accounts that dropped on their own.
+* Added `POST /account/{accountId}/reconnect` endpoint to bring a disconnected account back online.
+* Added `POST /account/{accountId}/pairing-code` endpoint to link a WhatsApp number using an 8-character pairing code instead of a QR code.
+
 ## [0.2.5] - 2026-12-11
 
 * Updated `GET /account/link` parameter `syncHistory` description to specify that it requires the Max plan (returning `403 PLAN_REQUIRED` otherwise) and that messages older than the retention period are not imported.
