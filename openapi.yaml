@@ -3011,6 +3011,107 @@ paths:
       summary: Get the pending connection challenge for an account, if any.
       tags:
         - Accounts
+  /account/{accountId}/pairing-code:
+    post:
+      description: |-
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+
+        For an account in LINKING status (started with GET /account/link): returns an 8-character code, e.g. `ABCD-EFGH`, to type on the phone being linked, in WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead. Use it when the QR cannot be scanned: the user is on the phone that holds WhatsApp, or your integration has no camera. `phoneNumber` must be the number being linked. From then on GET /account/{accountId}/challenge returns `{ kind: "code", data }` instead of the QR; keep polling it, and GET /account/{accountId} shows ACTIVE once the code is entered (an `account.status_changed` webhook is also sent). Asking again during the same attempt returns the same code. The code is valid while the attempt lasts (about 2 minutes): when it expires, start a new link.
+      operationId: Account_request_pairing_code
+      parameters:
+        - name: accountId
+          required: true
+          in: path
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phoneNumber:
+                  description: The WhatsApp number being linked, in international format (e.g. +33611223344). WhatsApp only issues the code for the number that will type it.
+                  type: string
+                  minLength: 1
+              required:
+                - phoneNumber
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  challenge:
+                    anyOf:
+                      - oneOf:
+                          - type: object
+                            properties:
+                              kind:
+                                type: string
+                                const: qr
+                              data:
+                                type: string
+                              expiresAt:
+                                type: string
+                                format: date-time
+                                pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                            required:
+                              - kind
+                              - data
+                            additionalProperties: false
+                          - type: object
+                            properties:
+                              kind:
+                                type: string
+                                const: code
+                              data:
+                                type: string
+                            required:
+                              - kind
+                              - data
+                            additionalProperties: false
+                          - type: object
+                            properties:
+                              kind:
+                                type: string
+                                const: redirect
+                              url:
+                                type: string
+                            required:
+                              - kind
+                              - url
+                            additionalProperties: false
+                          - type: object
+                            properties:
+                              kind:
+                                type: string
+                                const: none
+                            required:
+                              - kind
+                            additionalProperties: false
+                      - type: "null"
+                required:
+                  - challenge
+                additionalProperties: false
+          description: ""
+        "400":
+          description: Invalid request parameters or body.
+        "401":
+          description: Missing or invalid authentication credentials.
+        "403":
+          description: Insufficient permissions to access this resource.
+        "404":
+          description: The requested resource was not found.
+        "409":
+          description: A resource with the same identifier already exists.
+      security:
+        - bearer: []
+      summary: Link a WhatsApp number with a code instead of a QR.
+      tags:
+        - Accounts
   /account/{accountId}/qrcode:
     get:
       deprecated: true
@@ -4814,7 +4915,7 @@ tags:
 
       | Channel | How it is linked | Through the API |
       | ------- | ---------------- | --------------- |
-      | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone | `GET /account/link`, then poll `GET /account/{accountId}/challenge` |
+      | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone, or type a pairing code on it | `GET /account/link`, then poll `GET /account/{accountId}/challenge` (optionally `POST /account/{accountId}/pairing-code` first) |
       | `EMAIL` | IMAP/SMTP credentials of the mailbox | `POST /account/email` |
       | `SMS` | The free Android app, signed in to your account | Not linkable through the API |
 
@@ -4829,6 +4930,27 @@ tags:
          It rotates about every 20 seconds, so keep polling and re-rendering.
       3. The user scans it in WhatsApp: **Settings > Linked devices > Link a device**.
       4. Once scanned, `challenge` becomes `null` and `GET /account/{accountId}` shows status `ACTIVE`.
+
+      ### Linking with a code instead of a QR
+
+      When the QR cannot be scanned (the user is on the phone that holds WhatsApp, or your integration
+      has no camera at all), ask for a pairing code right after `GET /account/link`:
+
+      1. `POST /account/{accountId}/pairing-code` with `{ "phoneNumber": "+33611223344" }`, the number
+         being linked. It returns `{ "challenge": { "kind": "code", "data": "ABCD-EFGH" } }`.
+      2. The user types the code on that phone: **Settings > Linked devices > Link a device > Link with
+         phone number instead** (WhatsApp may also show a notification to enter it).
+      3. Keep polling `GET /account/{accountId}/challenge` (it now returns the same code) and
+         `GET /account/{accountId}` until the status is `ACTIVE`.
+
+      The code is valid while the attempt lasts, about 2 minutes, and asking again returns the same one.
+
+      ```bash
+      curl -X POST https://api.unlimitedmessaging.app/account/6f1c.../pairing-code \
+        -H "Authorization: Bearer $UM_API_KEY" -H "Content-Type: application/json" \
+        -d '{ "phoneNumber": "+33611223344" }'
+      # { "challenge": { "kind": "code", "data": "ABCD-EFGH" } }
+      ```
 
       If the attempt expires, call `GET /account/link` again: the pending account is resumed, not
       duplicated. Linking numbers for several of your customers? Pass `externalRef` (your id for the
@@ -4875,7 +4997,8 @@ tags:
       An AI assistant connected to the MCP server (`https://api.unlimitedmessaging.app/mcp`) links
       both channels too:
 
-      - **WhatsApp**: the `add-account` tool shows the QR code in the chat, to scan like above.
+      - **WhatsApp**: the `add-account` tool shows the QR code in the chat, to scan like above, or, given
+        the number being linked (`phoneNumber`), a pairing code to type on that phone.
       - **Email**: `add-email-account` gives the link to the dashboard, where the user types the password
         themselves: it never goes through the conversation.
   - name: Messages
@@ -5178,7 +5301,7 @@ tags:
       `externalId` of the oldest message you hold: the earlier messages arrive as a
       `message.history` batch with `syncType: "on_demand"`. `PATCH /account/{accountId}` turns
       `syncHistory` on or off for what WhatsApp sends from then on. For an account linked without it, the
-      dashboard's "Import history" links the number again (a new QR code to scan) with `syncHistory` on.
+      dashboard's "Import history" links the number again (a new QR code to scan, or a pairing code) with `syncHistory` on.
 
       ### Sending pace
 
