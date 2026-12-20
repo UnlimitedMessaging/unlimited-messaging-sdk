@@ -3,7 +3,7 @@ paths:
   /media:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:WRITE
 
         Uploads a media file and returns a temporary URL valid for 10 minutes. List that URL in `attachments` in `POST /message` to send it by WhatsApp or as an email attachment. Accepted types: images (`image/jpeg`, `image/png`, `image/webp`, `image/gif`), documents (`application/pdf`), and audio (`audio/webm`, `audio/ogg`, `audio/mpeg`, `audio/mp4`, `audio/aac`). Maximum file size: 16 MB. Audio files from browsers (WebM/Opus recorded via the MediaRecorder API) are automatically transcoded to OGG/Opus and delivered as WhatsApp voice notes (PTT) when sent via `POST /message`.
       operationId: Media_upload
@@ -53,7 +53,7 @@ paths:
   /message:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
 
         Returns a paginated list of messages for the authenticated user. Filters: `messagingAccountId`, `channel`, `status`, `direction`, `conversationId` (one whole conversation, whatever the format of its id: take it from GET /message/conversations), `interlocutor` (everything exchanged with one contact), `after` / `before` (ISO 8601 dates), `isGroup`, `hasMedia`, and free-text `search` (content, subject, interlocutor, sender name). Results are ordered by the time each message was sent, most recent first, or chronologically with `sort=asc`. Use `page` (default 1) and `limit` (1-100, default 20) to paginate. `simId` is a deprecated alias for `messagingAccountId`, removed 2026-12-16.
       operationId: Message_find_all
@@ -492,7 +492,7 @@ paths:
         - Messages
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:WRITE
 
         **One channel:** set `recipient` to a phone number (E.164), a WhatsApp group id, or an email address. The channel follows from it (or from `accountId`). An email needs a `subject`.
 
@@ -1269,7 +1269,7 @@ paths:
   /message/conversations:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
 
         Returns the conversations (threads) of the authenticated user, the most recently active first: for each one its `conversationId`, the contact (`interlocutor`, and `contactName` when the channel gave one), whether it is a group, how many messages it holds and its last message. Pass a `conversationId` to GET /message to read that conversation. Filters: `messagingAccountId`, `channel`, `isGroup`, `after` / `before` (ISO 8601 dates: counts and the last message then cover that period) and `search` (contact name, interlocutor, conversation id). Use `page` (default 1) and `limit` (1-100, default 20) to paginate.
       operationId: Message_find_conversations
@@ -1470,7 +1470,7 @@ paths:
   /message/{id}:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
 
         Returns a single message by its unique identifier. Returns 404 if the message is not found or does not belong to the authenticated user.
       operationId: Message_find_one
@@ -1778,7 +1778,7 @@ paths:
   /message/{id}/status-history:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
 
         Returns the status steps of a message owned by the authenticated user, per channel. A message sent through UnlimitedMessaging has one step per status it moved to (PENDING, SENDING, SENT, DELIVERED, READ...); acknowledgements that arrive out of order are not steps. A message received, or written on the account's own device and mirrored, has a single step: its current status. Returns 404 if the message is not found or does not belong to the authenticated user.
       operationId: Message_get_status_history
@@ -1866,7 +1866,7 @@ paths:
   /account:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns all active messaging accounts linked to the authenticated user's account. Deactivated accounts are excluded from the response.
       operationId: Account_list_accounts
@@ -2000,7 +2000,7 @@ paths:
   /account/disconnected:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Accounts that dropped on their own (connection lost, device removed), as opposed to deleted ones. They can be brought back with POST /account/:accountId/reconnect.
       operationId: Account_list_disconnected_accounts
@@ -2161,7 +2161,7 @@ paths:
   /account/{accountId}/reconnect:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Brings a disconnected WhatsApp account back on the device it is already paired with, without a QR code; it turns ACTIVE once WhatsApp accepts it. When WhatsApp logged the device out, a new pairing starts on the same account instead and `needsScan` is true: show the QR code from GET /account/:accountId/challenge. Reconnects a disconnected mailbox with its stored password; 422 AUTH_FAILED when the password changed: send the new one with PUT /account/:accountId/email.
       operationId: Account_reconnect_account
@@ -2202,7 +2202,7 @@ paths:
   /account/link:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Creates a new WHATSAPP account in LINKING status and starts a WhatsApp session. Poll GET /account/{accountId}/challenge every second: it returns `{ kind: "qr", data }`, the string to render as a QR code. The user scans it in WhatsApp > Settings > Linked devices > Link a device. The QR rotates about every 20 seconds, keep polling and re-rendering it. Once scanned the challenge becomes null and GET /account/{accountId} shows status ACTIVE (an `account.status_changed` webhook is also sent). If the attempt expires before it is scanned, call this endpoint again: the pending attempt is resumed. `mode` is kept for backwards compatibility, `stable` and `beta` now use the same connection. A pending attempt is resumed rather than duplicated. When you link numbers on behalf of several customers, pass `externalRef` (your own id for the customer, stored on the account and returned with it) so only that customer's pending attempt is resumed, or `new=true` to always start a fresh one.
       operationId: Account_link_account
@@ -2267,7 +2267,7 @@ paths:
   /account/email/autoconfig:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         First step of connecting a mailbox: looks up the IMAP and SMTP servers for an address (provider autoconfig, Mozilla ISP database, DNS, probing). Pass the result to POST /account/email/test or POST /account/email along with the password. When `oauthRequired` is true (Outlook.com, Hotmail, Microsoft 365) the mailbox cannot be connected yet.
       operationId: Account_email_autoconfig
@@ -2372,7 +2372,7 @@ paths:
   /account/email/test:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Logs in to the IMAP and SMTP servers and saves nothing. Optional: POST /account/email runs the same test before connecting. Errors (422) carry `context.code`: AUTH_FAILED (wrong password, or an app password is required), OAUTH_REQUIRED (Microsoft 365 / Outlook.com), HOST_UNREACHABLE, TLS_ERROR.
       operationId: Account_test_email
@@ -2489,7 +2489,7 @@ paths:
   /account/email:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Tests the credentials and connects the mailbox as an EMAIL account. There is no QR code or challenge: the account is ACTIVE as soon as this returns. Its id is then the `accountId` to send email from with POST /message, and incoming email arrives as `message.received` webhooks. Gmail, iCloud and Yahoo require an app password. Same error codes as POST /account/email/test. A mailbox already connected elsewhere (on another of your accounts or on another user) connects anyway as its own account; connecting an address you already have reuses that account with the new credentials.
       operationId: Account_connect_email
@@ -2719,7 +2719,7 @@ paths:
   /account/{accountId}/email:
     put:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         For a changed password, or an account whose credentials the mail server refused (status INACTIVE, see the `account.status_changed` webhook). Servers default to the stored ones. The address cannot change: connect a new mailbox instead.
       operationId: Account_reconnect_email
@@ -2930,7 +2930,7 @@ paths:
   /account/{accountId}/challenge:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns whatever the account still needs to finish connecting - a QR code, a short code, a redirect, or nothing for a channel that connects from credentials alone. Poll every second while the account is in Linking status. Returns null once there is nothing left to do.
       operationId: Account_get_challenge
@@ -3014,7 +3014,7 @@ paths:
   /account/{accountId}/pairing-code:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         For an account in LINKING status (started with GET /account/link): returns an 8-character code, e.g. `ABCD-EFGH`, to type on the phone being linked, in WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead. Use it when the QR cannot be scanned: the user is on the phone that holds WhatsApp, or your integration has no camera. `phoneNumber` must be the number being linked. From then on GET /account/{accountId}/challenge returns `{ kind: "code", data }` instead of the QR; keep polling it, and GET /account/{accountId} shows ACTIVE once the code is entered (an `account.status_changed` webhook is also sent). Asking again during the same attempt returns the same code. The code is valid while the attempt lasts (about 2 minutes): when it expires, start a new link.
       operationId: Account_request_pairing_code
@@ -3116,7 +3116,7 @@ paths:
     get:
       deprecated: true
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
 
@@ -3157,7 +3157,7 @@ paths:
   /account/{accountId}/history:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
       operationId: Account_request_history
@@ -3223,7 +3223,7 @@ paths:
   /account/{accountId}/groups:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
       operationId: Account_list_groups
@@ -3281,7 +3281,7 @@ paths:
   /account/{accountId}/groups/{groupId}:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
       operationId: Account_get_group
@@ -3375,7 +3375,7 @@ paths:
   /account/{accountId}:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns the current state of an account including its status. Use this to poll during the linking flow (LINKING -> ACTIVE).
       operationId: Account_get_account
@@ -3513,7 +3513,7 @@ paths:
         - Accounts
     patch:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
       operationId: Account_update_account
@@ -3712,7 +3712,7 @@ paths:
         - Accounts
     delete:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
       operationId: Account_unlink_account
@@ -3740,7 +3740,7 @@ paths:
     get:
       deprecated: true
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Deprecated: use GET /account instead, which returns `channel` + `isSystem` in place of `type`. This route is removed on 2026-12-16.
 
@@ -3829,7 +3829,7 @@ paths:
     get:
       deprecated: true
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Deprecated: use GET /account/link instead, which also lets you pick the `beta` connection method. This route is removed on 2026-12-16 and always links on `stable`.
 
@@ -3864,7 +3864,7 @@ paths:
     get:
       deprecated: true
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
 
@@ -3906,7 +3906,7 @@ paths:
     get:
       deprecated: true
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Deprecated: use GET /account/:accountId instead, which returns `channel` + `isSystem` in place of `type`. This route is removed on 2026-12-16.
 
@@ -3999,7 +3999,7 @@ paths:
     patch:
       deprecated: true
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Deprecated: use PATCH /account/:accountId instead. This route is removed on 2026-12-16.
 
@@ -4107,7 +4107,7 @@ paths:
     delete:
       deprecated: true
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Deprecated: use DELETE /account/:accountId instead. This route is removed on 2026-12-16.
 
@@ -4136,7 +4136,7 @@ paths:
   /webhooks:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
 
         Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. Requires the Max plan.
       operationId: WebhookEndpoint_create
@@ -4292,7 +4292,7 @@ paths:
         - Webhooks
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:READ
 
         Returns every webhook endpoint registered by the authenticated user, with the event types each one is subscribed to and the accounts and channels it is scoped to (`accountIds` and `channels`, both empty for every account). Never includes the secret.
       operationId: WebhookEndpoint_list
@@ -4400,7 +4400,7 @@ paths:
   /webhooks/{id}:
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:READ
 
         No description provided
       operationId: WebhookEndpoint_find_one
@@ -4506,7 +4506,7 @@ paths:
         - Webhooks
     patch:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
 
         Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again.
       operationId: WebhookEndpoint_update
@@ -4668,7 +4668,7 @@ paths:
         - Webhooks
     delete:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
 
         Permanently deletes the endpoint and its delivery history.
       operationId: WebhookEndpoint_delete
@@ -4695,9 +4695,11 @@ paths:
   /api-keys:
     post:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
 
         Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
+
+        Pass `scopes` to limit what the key can do, as `RESOURCE:PERMISSION` strings taken from `MESSAGES`, `ACCOUNTS`, `WEBHOOKS`, `API_KEYS` and `READ` / `WRITE`, for example `["MESSAGES:WRITE"]` for a key that may only send. Leave it out for a key that can do everything you can. A call outside what the key holds answers `403`. A key never creates a key with more than it holds itself: anything asked for beyond that is dropped.
       operationId: ApiKey_create
       parameters: []
       requestBody:
@@ -4715,6 +4717,19 @@ paths:
                   type: string
                   format: date-time
                   pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
+                scopes:
+                  type: array
+                  items:
+                    type: string
+                    enum:
+                      - MESSAGES:READ
+                      - MESSAGES:WRITE
+                      - ACCOUNTS:READ
+                      - ACCOUNTS:WRITE
+                      - WEBHOOKS:READ
+                      - WEBHOOKS:WRITE
+                      - API_KEYS:READ
+                      - API_KEYS:WRITE
               required:
                 - name
       responses:
@@ -4730,6 +4745,10 @@ paths:
                     type: string
                   prefix:
                     type: string
+                  scopes:
+                    type: array
+                    items:
+                      type: string
                   expiresAt:
                     anyOf:
                       - type: string
@@ -4762,6 +4781,7 @@ paths:
                   - id
                   - name
                   - prefix
+                  - scopes
                   - expiresAt
                   - lastUsedAt
                   - revokedAt
@@ -4783,7 +4803,7 @@ paths:
         - API Keys
     get:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:READ
 
         Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
       operationId: ApiKey_list
@@ -4803,6 +4823,10 @@ paths:
                       type: string
                     prefix:
                       type: string
+                    scopes:
+                      type: array
+                      items:
+                        type: string
                     expiresAt:
                       anyOf:
                         - type: string
@@ -4833,6 +4857,7 @@ paths:
                     - id
                     - name
                     - prefix
+                    - scopes
                     - expiresAt
                     - lastUsedAt
                     - revokedAt
@@ -4852,7 +4877,7 @@ paths:
   /api-keys/{id}:
     delete:
       description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
 
         Permanently revokes an API key by ID. The key is immediately invalidated and cannot be restored.
       operationId: ApiKey_revoke
@@ -4882,6 +4907,10 @@ info:
     Unlimited Messaging API
 
     Send and receive WhatsApp messages, emails and SMS from your own accounts (your WhatsApp number, your mailbox, your Android phone) through one REST API. Link an account (see **Accounts**), then send on one or several channels with `POST /message`. Authenticate with an API key: `Authorization: Bearer <key>`.
+
+    ## Permissions
+
+    A key created without a `scopes` list does everything its owner can, which is how every key issued before permissions existed still works. Pass `scopes` to `POST /api-keys` to limit one: the resources are `MESSAGES`, `ACCOUNTS`, `WEBHOOKS` and `API_KEYS`, each with `READ` or `WRITE`, written `MESSAGES:WRITE`. Every operation says what it needs under **Required scopes**, and a call outside what the key holds answers `403`. A key never creates a key with more than it holds itself, so a send-only key cannot mint an unlimited one.
 
     ## Optional headers
 
