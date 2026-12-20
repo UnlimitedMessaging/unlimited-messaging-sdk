@@ -63,7 +63,7 @@ class Messages {
         this._options = _options;
     }
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
      *
      * Returns a paginated list of messages for the authenticated user. Filters: `messagingAccountId`, `channel`, `status`, `direction`, `conversationId` (one whole conversation, whatever the format of its id: take it from GET /message/conversations), `interlocutor` (everything exchanged with one contact), `after` / `before` (ISO 8601 dates), `isGroup`, `hasMedia`, and free-text `search` (content, subject, interlocutor, sender name). Results are ordered by the time each message was sent, most recent first, or chronologically with `sort=asc`. Use `page` (default 1) and `limit` (1-100, default 20) to paginate. `simId` is a deprecated alias for `messagingAccountId`, removed 2026-12-16.
      *
@@ -195,7 +195,7 @@ class Messages {
         });
     }
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:WRITE
      *
      * **One channel:** set `recipient` to a phone number (E.164), a WhatsApp group id, or an email address. The channel follows from it (or from `accountId`). An email needs a `subject`.
      *
@@ -295,7 +295,7 @@ class Messages {
         });
     }
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
      *
      * Returns the conversations (threads) of the authenticated user, the most recently active first: for each one its `conversationId`, the contact (`interlocutor`, and `contactName` when the channel gave one), whether it is a group, how many messages it holds and its last message. Pass a `conversationId` to GET /message to read that conversation. Filters: `messagingAccountId`, `channel`, `isGroup`, `after` / `before` (ISO 8601 dates: counts and the last message then cover that period) and `search` (contact name, interlocutor, conversation id). Use `page` (default 1) and `limit` (1-100, default 20) to paginate.
      *
@@ -400,7 +400,7 @@ class Messages {
         });
     }
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
      *
      * Returns a single message by its unique identifier. Returns 404 if the message is not found or does not belong to the authenticated user.
      *
@@ -477,7 +477,7 @@ class Messages {
         });
     }
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
      *
      * Returns the status steps of a message owned by the authenticated user, per channel. A message sent through UnlimitedMessaging has one step per status it moved to (PENDING, SENDING, SENT, DELIVERED, READ...); acknowledgements that arrive out of order are not steps. A message received, or written on the account's own device and mirrored, has a single step: its current status. Returns 404 if the message is not found or does not belong to the authenticated user.
      *

@@ -10,6 +10,7 @@ export declare namespace CreateApiKeysResponse {
         id: string;
         name: string;
         prefix: string;
+        scopes: string[];
         expiresAt: string | null;
         lastUsedAt: string | null;
         revokedAt: string | null;

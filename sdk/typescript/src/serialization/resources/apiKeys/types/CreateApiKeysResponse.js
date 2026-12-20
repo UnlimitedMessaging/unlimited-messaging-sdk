@@ -42,6 +42,7 @@ exports.CreateApiKeysResponse = core.serialization.object({
     id: core.serialization.string(),
     name: core.serialization.string(),
     prefix: core.serialization.string(),
+    scopes: core.serialization.list(core.serialization.string()),
     expiresAt: core.serialization.date().nullable(),
     lastUsedAt: core.serialization.date().nullable(),
     revokedAt: core.serialization.date().nullable(),

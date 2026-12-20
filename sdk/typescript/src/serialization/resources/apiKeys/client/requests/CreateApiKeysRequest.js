@@ -38,7 +38,9 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateApiKeysRequest = void 0;
 const core = __importStar(require("../../../../../core"));
+const CreateApiKeysRequestScopesItem_1 = require("../../types/CreateApiKeysRequestScopesItem");
 exports.CreateApiKeysRequest = core.serialization.object({
     name: core.serialization.string(),
     expiresAt: core.serialization.date().optional(),
+    scopes: core.serialization.list(CreateApiKeysRequestScopesItem_1.CreateApiKeysRequestScopesItem).optional(),
 });

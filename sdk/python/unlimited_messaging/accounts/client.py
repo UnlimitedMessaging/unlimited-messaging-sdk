@@ -62,7 +62,7 @@ class AccountsClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.List[ListAccountsResponseItem]:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns all active messaging accounts linked to the authenticated user's account. Deactivated accounts are excluded from the response.
 
@@ -128,7 +128,7 @@ class AccountsClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.List[ListDisconnectedAccountsResponseItem]:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Accounts that dropped on their own (connection lost, device removed), as opposed to deleted ones. They can be brought back with POST /account/:accountId/reconnect.
 
@@ -197,7 +197,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ReconnectAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Brings a disconnected WhatsApp account back on the device it is already paired with, without a QR code; it turns ACTIVE once WhatsApp accepts it. When WhatsApp logged the device out, a new pairing starts on the same account instead and `needsScan` is true: show the QR code from GET /account/:accountId/challenge. Reconnects a disconnected mailbox with its stored password; 422 AUTH_FAILED when the password changed: send the new one with PUT /account/:accountId/email.
 
@@ -303,7 +303,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> LinkAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Creates a new WHATSAPP account in LINKING status and starts a WhatsApp session. Poll GET /account/{accountId}/challenge every second: it returns `{ kind: "qr", data }`, the string to render as a QR code. The user scans it in WhatsApp > Settings > Linked devices > Link a device. The QR rotates about every 20 seconds, keep polling and re-rendering it. Once scanned the challenge becomes null and GET /account/{accountId} shows status ACTIVE (an `account.status_changed` webhook is also sent). If the attempt expires before it is scanned, call this endpoint again: the pending attempt is resumed. `mode` is kept for backwards compatibility, `stable` and `beta` now use the same connection. A pending attempt is resumed rather than duplicated. When you link numbers on behalf of several customers, pass `externalRef` (your own id for the customer, stored on the account and returned with it) so only that customer's pending attempt is resumed, or `new=true` to always start a fresh one.
 
@@ -397,7 +397,7 @@ class AccountsClient:
         self, *, email: str, request_options: typing.Optional[RequestOptions] = None
     ) -> EmailAutoconfigAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         First step of connecting a mailbox: looks up the IMAP and SMTP servers for an address (provider autoconfig, Mozilla ISP database, DNS, probing). Pass the result to POST /account/email/test or POST /account/email along with the password. When `oauthRequired` is true (Outlook.com, Hotmail, Microsoft 365) the mailbox cannot be connected yet.
 
@@ -499,7 +499,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> TestEmailAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Logs in to the IMAP and SMTP servers and saves nothing. Optional: POST /account/email runs the same test before connecting. Errors (422) carry `context.code`: AUTH_FAILED (wrong password, or an app password is required), OAUTH_REQUIRED (Microsoft 365 / Outlook.com), HOST_UNREACHABLE, TLS_ERROR.
 
@@ -640,7 +640,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConnectEmailAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Tests the credentials and connects the mailbox as an EMAIL account. There is no QR code or challenge: the account is ACTIVE as soon as this returns. Its id is then the `accountId` to send email from with POST /message, and incoming email arrives as `message.received` webhooks. Gmail, iCloud and Yahoo require an app password. Same error codes as POST /account/email/test. A mailbox already connected elsewhere (on another of your accounts or on another user) connects anyway as its own account; connecting an address you already have reuses that account with the new credentials.
 
@@ -800,7 +800,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ReconnectEmailAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         For a changed password, or an account whose credentials the mail server refused (status INACTIVE, see the `account.status_changed` webhook). Servers default to the stored ones. The address cannot change: connect a new mailbox instead.
 
@@ -927,7 +927,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetChallengeAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns whatever the account still needs to finish connecting - a QR code, a short code, a redirect, or nothing for a channel that connects from credentials alone. Poll every second while the account is in Linking status. Returns null once there is nothing left to do.
 
@@ -1011,7 +1011,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RequestPairingCodeAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         For an account in LINKING status (started with GET /account/link): returns an 8-character code, e.g. `ABCD-EFGH`, to type on the phone being linked, in WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead. Use it when the QR cannot be scanned: the user is on the phone that holds WhatsApp, or your integration has no camera. `phoneNumber` must be the number being linked. From then on GET /account/{accountId}/challenge returns `{ kind: "code", data }` instead of the QR; keep polling it, and GET /account/{accountId} shows ACTIVE once the code is entered (an `account.status_changed` webhook is also sent). Asking again during the same attempt returns the same code. The code is valid while the attempt lasts (about 2 minutes): when it expires, start a new link.
 
@@ -1122,7 +1122,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetQrCodeAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
 
@@ -1209,7 +1209,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RequestHistoryAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
 
@@ -1334,7 +1334,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListGroupsAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
 
@@ -1438,7 +1438,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetGroupAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
 
@@ -1544,7 +1544,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns the current state of an account including its status. Use this to poll during the linking flow (LINKING -> ACTIVE).
 
@@ -1627,7 +1627,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
 
@@ -1715,7 +1715,7 @@ class AccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
 
@@ -1852,7 +1852,7 @@ class AsyncAccountsClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.List[ListAccountsResponseItem]:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns all active messaging accounts linked to the authenticated user's account. Deactivated accounts are excluded from the response.
 
@@ -1926,7 +1926,7 @@ class AsyncAccountsClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.List[ListDisconnectedAccountsResponseItem]:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Accounts that dropped on their own (connection lost, device removed), as opposed to deleted ones. They can be brought back with POST /account/:accountId/reconnect.
 
@@ -2003,7 +2003,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ReconnectAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Brings a disconnected WhatsApp account back on the device it is already paired with, without a QR code; it turns ACTIVE once WhatsApp accepts it. When WhatsApp logged the device out, a new pairing starts on the same account instead and `needsScan` is true: show the QR code from GET /account/:accountId/challenge. Reconnects a disconnected mailbox with its stored password; 422 AUTH_FAILED when the password changed: send the new one with PUT /account/:accountId/email.
 
@@ -2117,7 +2117,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> LinkAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Creates a new WHATSAPP account in LINKING status and starts a WhatsApp session. Poll GET /account/{accountId}/challenge every second: it returns `{ kind: "qr", data }`, the string to render as a QR code. The user scans it in WhatsApp > Settings > Linked devices > Link a device. The QR rotates about every 20 seconds, keep polling and re-rendering it. Once scanned the challenge becomes null and GET /account/{accountId} shows status ACTIVE (an `account.status_changed` webhook is also sent). If the attempt expires before it is scanned, call this endpoint again: the pending attempt is resumed. `mode` is kept for backwards compatibility, `stable` and `beta` now use the same connection. A pending attempt is resumed rather than duplicated. When you link numbers on behalf of several customers, pass `externalRef` (your own id for the customer, stored on the account and returned with it) so only that customer's pending attempt is resumed, or `new=true` to always start a fresh one.
 
@@ -2219,7 +2219,7 @@ class AsyncAccountsClient:
         self, *, email: str, request_options: typing.Optional[RequestOptions] = None
     ) -> EmailAutoconfigAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         First step of connecting a mailbox: looks up the IMAP and SMTP servers for an address (provider autoconfig, Mozilla ISP database, DNS, probing). Pass the result to POST /account/email/test or POST /account/email along with the password. When `oauthRequired` is true (Outlook.com, Hotmail, Microsoft 365) the mailbox cannot be connected yet.
 
@@ -2329,7 +2329,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> TestEmailAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Logs in to the IMAP and SMTP servers and saves nothing. Optional: POST /account/email runs the same test before connecting. Errors (422) carry `context.code`: AUTH_FAILED (wrong password, or an app password is required), OAUTH_REQUIRED (Microsoft 365 / Outlook.com), HOST_UNREACHABLE, TLS_ERROR.
 
@@ -2478,7 +2478,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConnectEmailAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Tests the credentials and connects the mailbox as an EMAIL account. There is no QR code or challenge: the account is ACTIVE as soon as this returns. Its id is then the `accountId` to send email from with POST /message, and incoming email arrives as `message.received` webhooks. Gmail, iCloud and Yahoo require an app password. Same error codes as POST /account/email/test. A mailbox already connected elsewhere (on another of your accounts or on another user) connects anyway as its own account; connecting an address you already have reuses that account with the new credentials.
 
@@ -2646,7 +2646,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ReconnectEmailAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         For a changed password, or an account whose credentials the mail server refused (status INACTIVE, see the `account.status_changed` webhook). Servers default to the stored ones. The address cannot change: connect a new mailbox instead.
 
@@ -2781,7 +2781,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetChallengeAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns whatever the account still needs to finish connecting - a QR code, a short code, a redirect, or nothing for a channel that connects from credentials alone. Poll every second while the account is in Linking status. Returns null once there is nothing left to do.
 
@@ -2873,7 +2873,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RequestPairingCodeAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         For an account in LINKING status (started with GET /account/link): returns an 8-character code, e.g. `ABCD-EFGH`, to type on the phone being linked, in WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead. Use it when the QR cannot be scanned: the user is on the phone that holds WhatsApp, or your integration has no camera. `phoneNumber` must be the number being linked. From then on GET /account/{accountId}/challenge returns `{ kind: "code", data }` instead of the QR; keep polling it, and GET /account/{accountId} shows ACTIVE once the code is entered (an `account.status_changed` webhook is also sent). Asking again during the same attempt returns the same code. The code is valid while the attempt lasts (about 2 minutes): when it expires, start a new link.
 
@@ -2992,7 +2992,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetQrCodeAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
 
@@ -3087,7 +3087,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RequestHistoryAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
 
@@ -3220,7 +3220,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ListGroupsAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
 
@@ -3332,7 +3332,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetGroupAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
 
@@ -3446,7 +3446,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
 
         Returns the current state of an account including its status. Use this to poll during the linking flow (LINKING -> ACTIVE).
 
@@ -3537,7 +3537,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
 
@@ -3633,7 +3633,7 @@ class AsyncAccountsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdateAccountsResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
 
         Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
 

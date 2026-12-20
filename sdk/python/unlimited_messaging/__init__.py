@@ -203,7 +203,11 @@ from .accounts import (
     UpdateAccountsResponseOwner,
     UpdateAccountsResponseStatus,
 )
-from .api_keys import CreateApiKeysResponse, ListApiKeysResponseItem
+from .api_keys import (
+    CreateApiKeysRequestScopesItem,
+    CreateApiKeysResponse,
+    ListApiKeysResponseItem,
+)
 from .client import AsyncUnlimitedMessagingApi, UnlimitedMessagingApi
 from .environment import UnlimitedMessagingApiEnvironment
 from .media import UploadMediaResponse
@@ -294,6 +298,7 @@ __all__ = [
     "ConnectEmailAccountsResponseChannel",
     "ConnectEmailAccountsResponseOwner",
     "ConnectEmailAccountsResponseStatus",
+    "CreateApiKeysRequestScopesItem",
     "CreateApiKeysResponse",
     "CreateWebhooksRequestChannelsItem",
     "CreateWebhooksRequestEventTypesItem",

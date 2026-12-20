@@ -29,7 +29,7 @@ export declare class ApiKeys {
     protected readonly _options: ApiKeys.Options;
     constructor(_options: ApiKeys.Options);
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:READ
      *
      * Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
      *
@@ -44,9 +44,11 @@ export declare class ApiKeys {
     list(requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListApiKeysResponseItem[]>;
     private __list;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
      *
      * Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
+     *
+     * Pass `scopes` to limit what the key can do, as `RESOURCE:PERMISSION` strings taken from `MESSAGES`, `ACCOUNTS`, `WEBHOOKS`, `API_KEYS` and `READ` / `WRITE`, for example `["MESSAGES:WRITE"]` for a key that may only send. Leave it out for a key that can do everything you can. A call outside what the key holds answers `403`. A key never creates a key with more than it holds itself: anything asked for beyond that is dropped.
      *
      * @param {UnlimitedMessagingApi.CreateApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.
@@ -63,7 +65,7 @@ export declare class ApiKeys {
     create(request: UnlimitedMessagingApi.CreateApiKeysRequest, requestOptions?: ApiKeys.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.CreateApiKeysResponse>;
     private __create;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
      *
      * Permanently revokes an API key by ID. The key is immediately invalidated and cannot be restored.
      *

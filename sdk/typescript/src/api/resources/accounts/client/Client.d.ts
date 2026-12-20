@@ -122,7 +122,7 @@ export declare class Accounts {
     protected readonly _options: Accounts.Options;
     constructor(_options: Accounts.Options);
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * Returns all active messaging accounts linked to the authenticated user's account. Deactivated accounts are excluded from the response.
      *
@@ -137,7 +137,7 @@ export declare class Accounts {
     list(requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListAccountsResponseItem[]>;
     private __list;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * Accounts that dropped on their own (connection lost, device removed), as opposed to deleted ones. They can be brought back with POST /account/:accountId/reconnect.
      *
@@ -152,7 +152,7 @@ export declare class Accounts {
     listDisconnected(requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListDisconnectedAccountsResponseItem[]>;
     private __listDisconnected;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Brings a disconnected WhatsApp account back on the device it is already paired with, without a QR code; it turns ACTIVE once WhatsApp accepts it. When WhatsApp logged the device out, a new pairing starts on the same account instead and `needsScan` is true: show the QR code from GET /account/:accountId/challenge. Reconnects a disconnected mailbox with its stored password; 422 AUTH_FAILED when the password changed: send the new one with PUT /account/:accountId/email.
      *
@@ -172,7 +172,7 @@ export declare class Accounts {
     reconnect(accountId: string, request?: UnlimitedMessagingApi.ReconnectAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ReconnectAccountsResponse>;
     private __reconnect;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Creates a new WHATSAPP account in LINKING status and starts a WhatsApp session. Poll GET /account/{accountId}/challenge every second: it returns `{ kind: "qr", data }`, the string to render as a QR code. The user scans it in WhatsApp > Settings > Linked devices > Link a device. The QR rotates about every 20 seconds, keep polling and re-rendering it. Once scanned the challenge becomes null and GET /account/{accountId} shows status ACTIVE (an `account.status_changed` webhook is also sent). If the attempt expires before it is scanned, call this endpoint again: the pending attempt is resumed. `mode` is kept for backwards compatibility, `stable` and `beta` now use the same connection. A pending attempt is resumed rather than duplicated. When you link numbers on behalf of several customers, pass `externalRef` (your own id for the customer, stored on the account and returned with it) so only that customer's pending attempt is resumed, or `new=true` to always start a fresh one.
      *
@@ -189,7 +189,7 @@ export declare class Accounts {
     link(request?: UnlimitedMessagingApi.LinkAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.LinkAccountsResponse>;
     private __link;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * First step of connecting a mailbox: looks up the IMAP and SMTP servers for an address (provider autoconfig, Mozilla ISP database, DNS, probing). Pass the result to POST /account/email/test or POST /account/email along with the password. When `oauthRequired` is true (Outlook.com, Hotmail, Microsoft 365) the mailbox cannot be connected yet.
      *
@@ -209,7 +209,7 @@ export declare class Accounts {
     emailAutoconfig(request: UnlimitedMessagingApi.EmailAutoconfigAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.EmailAutoconfigAccountsResponse>;
     private __emailAutoconfig;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Logs in to the IMAP and SMTP servers and saves nothing. Optional: POST /account/email runs the same test before connecting. Errors (422) carry `context.code`: AUTH_FAILED (wrong password, or an app password is required), OAUTH_REQUIRED (Microsoft 365 / Outlook.com), HOST_UNREACHABLE, TLS_ERROR.
      *
@@ -240,7 +240,7 @@ export declare class Accounts {
     testEmail(request: UnlimitedMessagingApi.TestEmailAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.TestEmailAccountsResponse>;
     private __testEmail;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Tests the credentials and connects the mailbox as an EMAIL account. There is no QR code or challenge: the account is ACTIVE as soon as this returns. Its id is then the `accountId` to send email from with POST /message, and incoming email arrives as `message.received` webhooks. Gmail, iCloud and Yahoo require an app password. Same error codes as POST /account/email/test. A mailbox already connected elsewhere (on another of your accounts or on another user) connects anyway as its own account; connecting an address you already have reuses that account with the new credentials.
      *
@@ -272,7 +272,7 @@ export declare class Accounts {
     connectEmail(request: UnlimitedMessagingApi.ConnectEmailAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ConnectEmailAccountsResponse>;
     private __connectEmail;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * For a changed password, or an account whose credentials the mail server refused (status INACTIVE, see the `account.status_changed` webhook). Servers default to the stored ones. The address cannot change: connect a new mailbox instead.
      *
@@ -294,7 +294,7 @@ export declare class Accounts {
     reconnectEmail(accountId: string, request: UnlimitedMessagingApi.ReconnectEmailAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ReconnectEmailAccountsResponse>;
     private __reconnectEmail;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * Returns whatever the account still needs to finish connecting - a QR code, a short code, a redirect, or nothing for a channel that connects from credentials alone. Poll every second while the account is in Linking status. Returns null once there is nothing left to do.
      *
@@ -312,7 +312,7 @@ export declare class Accounts {
     getChallenge(accountId: string, request?: UnlimitedMessagingApi.GetChallengeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetChallengeAccountsResponse>;
     private __getChallenge;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * For an account in LINKING status (started with GET /account/link): returns an 8-character code, e.g. `ABCD-EFGH`, to type on the phone being linked, in WhatsApp > Settings > Linked devices > Link a device > Link with phone number instead. Use it when the QR cannot be scanned: the user is on the phone that holds WhatsApp, or your integration has no camera. `phoneNumber` must be the number being linked. From then on GET /account/{accountId}/challenge returns `{ kind: "code", data }` instead of the QR; keep polling it, and GET /account/{accountId} shows ACTIVE once the code is entered (an `account.status_changed` webhook is also sent). Asking again during the same attempt returns the same code. The code is valid while the attempt lasts (about 2 minutes): when it expires, start a new link.
      *
@@ -334,7 +334,7 @@ export declare class Accounts {
     requestPairingCode(accountId: string, request: UnlimitedMessagingApi.RequestPairingCodeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.RequestPairingCodeAccountsResponse>;
     private __requestPairingCode;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
      *
@@ -354,7 +354,7 @@ export declare class Accounts {
     getQrCode(accountId: string, request?: UnlimitedMessagingApi.GetQrCodeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetQrCodeAccountsResponse>;
     private __getQrCode;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).
      *
@@ -377,7 +377,7 @@ export declare class Accounts {
     requestHistory(accountId: string, request: UnlimitedMessagingApi.RequestHistoryAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.RequestHistoryAccountsResponse>;
     private __requestHistory;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * Returns every WhatsApp group the account is a member of, with its id, name and member count. WhatsApp accounts only: email and SMS accounts get a `422`. Returns `409` when the account is not connected, since the list is read live from WhatsApp.
      *
@@ -397,7 +397,7 @@ export declare class Accounts {
     listGroups(accountId: string, request?: UnlimitedMessagingApi.ListGroupsAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListGroupsAccountsResponse>;
     private __listGroups;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * Returns one group the account belongs to with its members: their phone number (E.164) when WhatsApp discloses it, and whether they are an admin. `groupId` is the id from the group list, with or without its `@g.us` suffix. Returns `404` when the group does not exist or the account is not in it, `409` when the account is not connected. WhatsApp accounts only.
      *
@@ -418,7 +418,7 @@ export declare class Accounts {
     getGroup(accountId: string, groupId: string, request?: UnlimitedMessagingApi.GetGroupAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetGroupAccountsResponse>;
     private __getGroup;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
      *
      * Returns the current state of an account including its status. Use this to poll during the linking flow (LINKING -> ACTIVE).
      *
@@ -436,7 +436,7 @@ export declare class Accounts {
     get(accountId: string, request?: UnlimitedMessagingApi.GetAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetAccountsResponse>;
     private __get;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Disconnects and permanently deactivates a linked account, on any channel. For a WhatsApp account the linked-device session is terminated.
      *
@@ -454,7 +454,7 @@ export declare class Accounts {
     unlink(accountId: string, request?: UnlimitedMessagingApi.UnlinkAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<void>;
     private __unlink;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ, OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Updates the custom display name of a linked messaging account, `externalRef` (your own reference for it, `null` clears it), `senderName` (email accounts: the name recipients see in the From header, `null` sends from the bare address) and/or `sendIntervalSeconds`, the pause kept between two sends (2 to 120 s, default 5 s, `null` restores it).
      *

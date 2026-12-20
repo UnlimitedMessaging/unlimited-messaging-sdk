@@ -4,10 +4,12 @@
 import * as serializers from "../../../../index";
 import * as UnlimitedMessagingApi from "../../../../../api/index";
 import * as core from "../../../../../core";
+import { CreateApiKeysRequestScopesItem } from "../../types/CreateApiKeysRequestScopesItem";
 export declare const CreateApiKeysRequest: core.serialization.Schema<serializers.CreateApiKeysRequest.Raw, UnlimitedMessagingApi.CreateApiKeysRequest>;
 export declare namespace CreateApiKeysRequest {
     interface Raw {
         name: string;
         expiresAt?: string | null;
+        scopes?: CreateApiKeysRequestScopesItem.Raw[] | null;
     }
 }

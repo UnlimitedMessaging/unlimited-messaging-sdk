@@ -28,7 +28,7 @@ class MediaClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UploadMediaResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:WRITE
 
         Uploads a media file and returns a temporary URL valid for 10 minutes. List that URL in `attachments` in `POST /message` to send it by WhatsApp or as an email attachment. Accepted types: images (`image/jpeg`, `image/png`, `image/webp`, `image/gif`), documents (`application/pdf`), and audio (`audio/webm`, `audio/ogg`, `audio/mpeg`, `audio/mp4`, `audio/aac`). Maximum file size: 16 MB. Audio files from browsers (WebM/Opus recorded via the MediaRecorder API) are automatically transcoded to OGG/Opus and delivered as WhatsApp voice notes (PTT) when sent via `POST /message`.
 
@@ -120,7 +120,7 @@ class AsyncMediaClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UploadMediaResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:WRITE
 
         Uploads a media file and returns a temporary URL valid for 10 minutes. List that URL in `attachments` in `POST /message` to send it by WhatsApp or as an email attachment. Accepted types: images (`image/jpeg`, `image/png`, `image/webp`, `image/gif`), documents (`application/pdf`), and audio (`audio/webm`, `audio/ogg`, `audio/mpeg`, `audio/mp4`, `audio/aac`). Maximum file size: 16 MB. Audio files from browsers (WebM/Opus recorded via the MediaRecorder API) are automatically transcoded to OGG/Opus and delivered as WhatsApp voice notes (PTT) when sent via `POST /message`.
 

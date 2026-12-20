@@ -10,6 +10,7 @@ from ..errors.forbidden_error import ForbiddenError
 from json.decoder import JSONDecodeError
 from ..core.api_error import ApiError
 import datetime as dt
+from .types.create_api_keys_request_scopes_item import CreateApiKeysRequestScopesItem
 from .types.create_api_keys_response import CreateApiKeysResponse
 from ..errors.bad_request_error import BadRequestError
 from ..core.jsonable_encoder import jsonable_encoder
@@ -28,7 +29,7 @@ class ApiKeysClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.List[ListApiKeysResponseItem]:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:READ
 
         Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
 
@@ -95,18 +96,23 @@ class ApiKeysClient:
         *,
         name: str,
         expires_at: typing.Optional[dt.datetime] = OMIT,
+        scopes: typing.Optional[typing.Sequence[CreateApiKeysRequestScopesItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateApiKeysResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
 
         Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
+
+        Pass `scopes` to limit what the key can do, as `RESOURCE:PERMISSION` strings taken from `MESSAGES`, `ACCOUNTS`, `WEBHOOKS`, `API_KEYS` and `READ` / `WRITE`, for example `["MESSAGES:WRITE"]` for a key that may only send. Leave it out for a key that can do everything you can. A call outside what the key holds answers `403`. A key never creates a key with more than it holds itself: anything asked for beyond that is dropped.
 
         Parameters
         ----------
         name : str
 
         expires_at : typing.Optional[dt.datetime]
+
+        scopes : typing.Optional[typing.Sequence[CreateApiKeysRequestScopesItem]]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -133,6 +139,7 @@ class ApiKeysClient:
             json={
                 "name": name,
                 "expiresAt": expires_at,
+                "scopes": scopes,
             },
             request_options=request_options,
             omit=OMIT,
@@ -185,7 +192,7 @@ class ApiKeysClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
 
         Permanently revokes an API key by ID. The key is immediately invalidated and cannot be restored.
 
@@ -263,7 +270,7 @@ class AsyncApiKeysClient:
         self, *, request_options: typing.Optional[RequestOptions] = None
     ) -> typing.List[ListApiKeysResponseItem]:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:READ
 
         Returns all active API keys for the authenticated user. The raw key value is never returned, only metadata (id, name, prefix, dates).
 
@@ -338,18 +345,23 @@ class AsyncApiKeysClient:
         *,
         name: str,
         expires_at: typing.Optional[dt.datetime] = OMIT,
+        scopes: typing.Optional[typing.Sequence[CreateApiKeysRequestScopesItem]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CreateApiKeysResponse:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
 
         Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
+
+        Pass `scopes` to limit what the key can do, as `RESOURCE:PERMISSION` strings taken from `MESSAGES`, `ACCOUNTS`, `WEBHOOKS`, `API_KEYS` and `READ` / `WRITE`, for example `["MESSAGES:WRITE"]` for a key that may only send. Leave it out for a key that can do everything you can. A call outside what the key holds answers `403`. A key never creates a key with more than it holds itself: anything asked for beyond that is dropped.
 
         Parameters
         ----------
         name : str
 
         expires_at : typing.Optional[dt.datetime]
+
+        scopes : typing.Optional[typing.Sequence[CreateApiKeysRequestScopesItem]]
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -384,6 +396,7 @@ class AsyncApiKeysClient:
             json={
                 "name": name,
                 "expiresAt": expires_at,
+                "scopes": scopes,
             },
             request_options=request_options,
             omit=OMIT,
@@ -436,7 +449,7 @@ class AsyncApiKeysClient:
         self, id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: API_KEYS:WRITE
 
         Permanently revokes an API key by ID. The key is immediately invalidated and cannot be restored.
 

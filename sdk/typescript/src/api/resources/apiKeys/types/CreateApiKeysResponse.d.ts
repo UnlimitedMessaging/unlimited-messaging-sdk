@@ -5,6 +5,7 @@ export interface CreateApiKeysResponse {
     id: string;
     name: string;
     prefix: string;
+    scopes: string[];
     expiresAt: Date | null;
     lastUsedAt: Date | null;
     revokedAt: Date | null;

@@ -11,6 +11,7 @@ class ListApiKeysResponseItem(UniversalBaseModel):
     id: str
     name: str
     prefix: str
+    scopes: typing.List[str]
     expires_at: typing.Optional[dt.datetime] = pydantic.Field(
         alias="expiresAt", default=None
     )

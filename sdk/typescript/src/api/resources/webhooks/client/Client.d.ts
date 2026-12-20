@@ -331,7 +331,7 @@ export declare class Webhooks {
     protected readonly _options: Webhooks.Options;
     constructor(_options: Webhooks.Options);
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:READ
      *
      * Returns every webhook endpoint registered by the authenticated user, with the event types each one is subscribed to and the accounts and channels it is scoped to (`accountIds` and `channels`, both empty for every account). Never includes the secret.
      *
@@ -346,7 +346,7 @@ export declare class Webhooks {
     list(requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.ListWebhooksResponse>;
     private __list;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
      *
      * Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. Requires the Max plan.
      *
@@ -366,7 +366,7 @@ export declare class Webhooks {
     create(request: UnlimitedMessagingApi.CreateWebhooksRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.CreateWebhooksResponse>;
     private __create;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:READ
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:READ
      *
      * No description provided
      *
@@ -384,7 +384,7 @@ export declare class Webhooks {
     get(id: string, request?: UnlimitedMessagingApi.GetWebhooksRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetWebhooksResponse>;
     private __get;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
      *
      * Permanently deletes the endpoint and its delivery history.
      *
@@ -402,7 +402,7 @@ export declare class Webhooks {
     delete(id: string, request?: UnlimitedMessagingApi.DeleteWebhooksRequest, requestOptions?: Webhooks.RequestOptions): core.HttpResponsePromise<void>;
     private __delete;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: OTHER:WRITE
+     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
      *
      * Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again.
      *
