@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.7] - 2026-12-20
+
+* Replaced generic `OTHER:READ` and `OTHER:WRITE` scopes across all endpoints with granular resource-specific scopes: `MESSAGES:READ`, `MESSAGES:WRITE`, `ACCOUNTS:READ`, `ACCOUNTS:WRITE`, `WEBHOOKS:READ`, `WEBHOOKS:WRITE`, `API_KEYS:READ`, and `API_KEYS:WRITE`.
+* Added `scopes` parameter to `POST /api-keys` request body to limit API key permissions.
+* Added `scopes` field to the response schemas of `POST /api-keys` and `GET /api-keys`.
+
 ## [0.2.6] - 2026-12-17
 
 * Added `GET /account/disconnected` endpoint to list accounts that dropped on their own.
