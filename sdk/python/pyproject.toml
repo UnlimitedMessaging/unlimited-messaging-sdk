@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
 authors = [
-    { name = "Ilian", email = "ilian572@gmail.com" }
+    { name = "Unlimited Messaging", email = "contact@unlimitedmessaging.app" }
 ]
 keywords = [
     "whatsapp",
