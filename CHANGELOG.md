@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.2.8] - 2026-12-21
+
+SDK update.
+
 ## [0.2.7] - 2026-12-20
 
 * Replaced generic `OTHER:READ` and `OTHER:WRITE` scopes across all endpoints with granular resource-specific scopes: `MESSAGES:READ`, `MESSAGES:WRITE`, `ACCOUNTS:READ`, `ACCOUNTS:WRITE`, `WEBHOOKS:READ`, `WEBHOOKS:WRITE`, `API_KEYS:READ`, and `API_KEYS:WRITE`.
