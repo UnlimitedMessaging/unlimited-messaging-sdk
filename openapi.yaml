@@ -55,7 +55,7 @@ paths:
       description: |-
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: MESSAGES:READ
 
-        Returns a paginated list of messages for the authenticated user. Filters: `messagingAccountId`, `channel`, `status`, `direction`, `conversationId` (one whole conversation, whatever the format of its id: take it from GET /message/conversations), `interlocutor` (everything exchanged with one contact), `after` / `before` (ISO 8601 dates), `isGroup`, `hasMedia`, and free-text `search` (content, subject, interlocutor, sender name). Results are ordered by the time each message was sent, most recent first, or chronologically with `sort=asc`. Use `page` (default 1) and `limit` (1-100, default 20) to paginate. `simId` is a deprecated alias for `messagingAccountId`, removed 2026-12-16.
+        Returns a paginated list of messages for the authenticated user. Filters: `messagingAccountId`, `channel`, `status`, `direction`, `conversationId` (one whole conversation, whatever the format of its id: take it from GET /message/conversations), `interlocutor` (everything exchanged with one contact), `after` / `before` (ISO 8601 dates), `isGroup`, `hasMedia`, and free-text `search` (content, subject, interlocutor, sender name). Results are ordered by the time each message was sent, most recent first, or chronologically with `sort=asc`. Use `page` (default 1) and `limit` (1-100, default 20) to paginate.
       operationId: Message_find_all
       parameters:
         - name: page
@@ -107,11 +107,6 @@ paths:
               - IN
               - OUT
         - name: messagingAccountId
-          required: false
-          in: query
-          schema:
-            type: string
-        - name: simId
           required: false
           in: query
           schema:
@@ -506,7 +501,7 @@ paths:
 
         **Replies:** `replyToMessageId` instead of `recipient` answers a message in the account's history, threaded on its conversation (WhatsApp and email accounts).
 
-        WhatsApp text is limited to 1 600 characters. `simId` is a deprecated alias for `accountId`, removed 2026-12-16.
+        WhatsApp text is limited to 1 600 characters.
 
         Watermark: on the paid plans (Medium, Max) nothing is ever added to your messages. On the Free plan, a text message (WhatsApp, SMS) or an email ends with a "Sent with UnlimitedMessaging.app" line; media and product messages never do. The line is part of the stored message: `content` (and an email's `contentHtml`) is exactly what was sent, and `watermarked` says whether it was added.
       operationId: Message_send
@@ -676,10 +671,6 @@ paths:
                     - priceAmount1000
                     - businessOwnerJid
                 accountId:
-                  anyOf:
-                    - type: string
-                    - type: "null"
-                simId:
                   anyOf:
                     - type: string
                     - type: "null"
@@ -2115,6 +2106,7 @@ paths:
                             - email_auth_failed
                             - email_oauth_required
                             - email_credentials_unreadable
+                            - email_connection_lost
                             - sms_sim_removed
                             - sms_paused
                             - sms_permission_revoked
@@ -3112,48 +3104,6 @@ paths:
       summary: Link a WhatsApp number with a code instead of a QR.
       tags:
         - Accounts
-  /account/{accountId}/qrcode:
-    get:
-      deprecated: true
-      description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
-
-        Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
-
-        Returns the latest QR code for an account in Linking status. Poll every second until a QR code is available, then display it. Returns null if the QR is not yet ready.
-      operationId: Account_get_qr_code
-      parameters:
-        - name: accountId
-          required: true
-          in: path
-          schema:
-            type: string
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  qrCode:
-                    anyOf:
-                      - type: string
-                      - type: "null"
-                required:
-                  - qrCode
-                additionalProperties: false
-          description: ""
-        "401":
-          description: Missing or invalid authentication credentials.
-        "403":
-          description: Insufficient permissions to access this resource.
-        "404":
-          description: The requested resource was not found.
-      security:
-        - bearer: []
-      summary: Get the current QR code for an account.
-      tags:
-        - Accounts
   /account/{accountId}/history:
     post:
       description: |-
@@ -3736,403 +3686,6 @@ paths:
       summary: Deactivate an account.
       tags:
         - Accounts
-  /sim:
-    get:
-      deprecated: true
-      description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
-
-        Deprecated: use GET /account instead, which returns `channel` + `isSystem` in place of `type`. This route is removed on 2026-12-16.
-
-        Returns all active SIM cards linked to the authenticated user's account. Deactivated SIMs are excluded from the response.
-      operationId: SimLegacy_get_linked_sims
-      parameters: []
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  type: object
-                  properties:
-                    id:
-                      type: string
-                    type:
-                      type: string
-                      enum:
-                        - SYSTEM
-                        - USER
-                    channel:
-                      type: string
-                      enum:
-                        - WHATSAPP_BAILYES
-                        - EMAIL
-                        - SMS
-                        - WHATSAPP_WHATSMEOW
-                    isSystem:
-                      type: boolean
-                    status:
-                      type: string
-                      enum:
-                        - PENDING
-                        - ACTIVE
-                        - INACTIVE
-                        - LINKING
-                        - BLOCKED
-                        - DUPLICATE
-                    phone:
-                      anyOf:
-                        - type: string
-                        - type: "null"
-                    name:
-                      anyOf:
-                        - type: string
-                        - type: "null"
-                    blockedUntil:
-                      anyOf:
-                        - type: string
-                          format: date-time
-                          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                        - type: "null"
-                    createdAt:
-                      type: string
-                      format: date-time
-                      pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                    updatedAt:
-                      type: string
-                      format: date-time
-                      pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                  required:
-                    - id
-                    - type
-                    - channel
-                    - isSystem
-                    - status
-                    - phone
-                    - name
-                    - blockedUntil
-                    - createdAt
-                    - updatedAt
-                  additionalProperties: false
-          description: ""
-        "401":
-          description: Missing or invalid authentication credentials.
-        "403":
-          description: Insufficient permissions to access this resource.
-      security:
-        - bearer: []
-      summary: List active SIMs. (deprecated)
-      tags:
-        - SIMs (deprecated)
-  /sim/link:
-    get:
-      deprecated: true
-      description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
-
-        Deprecated: use GET /account/link instead, which also lets you pick the `beta` connection method. This route is removed on 2026-12-16 and always links on `stable`.
-
-        Creates a new SIM in Linking status and starts the WhatsApp session. Poll GET /sim/:simId/qrcode every second to get the QR code to scan.
-      operationId: SimLegacy_link_sim
-      parameters: []
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  simId:
-                    type: string
-                required:
-                  - simId
-                additionalProperties: false
-          description: ""
-        "401":
-          description: Missing or invalid authentication credentials.
-        "403":
-          description: Insufficient permissions to access this resource.
-        "503":
-          description: The service needed to satisfy this request is not available right now.
-      security:
-        - bearer: []
-      summary: Start a WhatsApp linking session. (deprecated)
-      tags:
-        - SIMs (deprecated)
-  /sim/{simId}/qrcode:
-    get:
-      deprecated: true
-      description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
-
-        Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
-
-        Returns the latest QR code for a SIM in Linking status. Poll every second until a QR code is available, then display it. Returns null if the QR is not yet ready.
-      operationId: SimLegacy_get_sim_qr_code
-      parameters:
-        - name: simId
-          required: true
-          in: path
-          schema:
-            type: string
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  qrCode:
-                    anyOf:
-                      - type: string
-                      - type: "null"
-                required:
-                  - qrCode
-                additionalProperties: false
-          description: ""
-        "401":
-          description: Missing or invalid authentication credentials.
-        "403":
-          description: Insufficient permissions to access this resource.
-        "404":
-          description: The requested resource was not found.
-      security:
-        - bearer: []
-      summary: Get the current QR code for a SIM. (deprecated)
-      tags:
-        - SIMs (deprecated)
-  /sim/{simId}:
-    get:
-      deprecated: true
-      description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
-
-        Deprecated: use GET /account/:accountId instead, which returns `channel` + `isSystem` in place of `type`. This route is removed on 2026-12-16.
-
-        Returns the current state of a SIM including its status. Use this to poll during the linking flow (LINKING -> ACTIVE).
-      operationId: SimLegacy_get_sim
-      parameters:
-        - name: simId
-          required: true
-          in: path
-          schema:
-            type: string
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: string
-                  type:
-                    type: string
-                    enum:
-                      - SYSTEM
-                      - USER
-                  channel:
-                    type: string
-                    enum:
-                      - WHATSAPP_BAILYES
-                      - EMAIL
-                      - SMS
-                      - WHATSAPP_WHATSMEOW
-                  isSystem:
-                    type: boolean
-                  status:
-                    type: string
-                    enum:
-                      - PENDING
-                      - ACTIVE
-                      - INACTIVE
-                      - LINKING
-                      - BLOCKED
-                      - DUPLICATE
-                  phone:
-                    anyOf:
-                      - type: string
-                      - type: "null"
-                  name:
-                    anyOf:
-                      - type: string
-                      - type: "null"
-                  blockedUntil:
-                    anyOf:
-                      - type: string
-                        format: date-time
-                        pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                      - type: "null"
-                  createdAt:
-                    type: string
-                    format: date-time
-                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                  updatedAt:
-                    type: string
-                    format: date-time
-                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                required:
-                  - id
-                  - type
-                  - channel
-                  - isSystem
-                  - status
-                  - phone
-                  - name
-                  - blockedUntil
-                  - createdAt
-                  - updatedAt
-                additionalProperties: false
-          description: ""
-        "401":
-          description: Missing or invalid authentication credentials.
-        "403":
-          description: Insufficient permissions to access this resource.
-        "404":
-          description: The requested resource was not found.
-      security:
-        - bearer: []
-      summary: Get a SIM by ID. (deprecated)
-      tags:
-        - SIMs (deprecated)
-    patch:
-      deprecated: true
-      description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
-
-        Deprecated: use PATCH /account/:accountId instead. This route is removed on 2026-12-16.
-
-        Updates the custom display name of a linked SIM card.
-      operationId: SimLegacy_update_sim
-      parameters:
-        - name: simId
-          required: true
-          in: path
-          schema:
-            type: string
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                name:
-                  type: string
-                  minLength: 1
-                  maxLength: 64
-              required:
-                - name
-      responses:
-        "200":
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  id:
-                    type: string
-                  type:
-                    type: string
-                    enum:
-                      - SYSTEM
-                      - USER
-                  channel:
-                    type: string
-                    enum:
-                      - WHATSAPP_BAILYES
-                      - EMAIL
-                      - SMS
-                      - WHATSAPP_WHATSMEOW
-                  isSystem:
-                    type: boolean
-                  status:
-                    type: string
-                    enum:
-                      - PENDING
-                      - ACTIVE
-                      - INACTIVE
-                      - LINKING
-                      - BLOCKED
-                      - DUPLICATE
-                  phone:
-                    anyOf:
-                      - type: string
-                      - type: "null"
-                  name:
-                    anyOf:
-                      - type: string
-                      - type: "null"
-                  blockedUntil:
-                    anyOf:
-                      - type: string
-                        format: date-time
-                        pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                      - type: "null"
-                  createdAt:
-                    type: string
-                    format: date-time
-                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                  updatedAt:
-                    type: string
-                    format: date-time
-                    pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d(?::[0-5]\d(?:\.\d+)?)?(?:Z))$
-                required:
-                  - id
-                  - type
-                  - channel
-                  - isSystem
-                  - status
-                  - phone
-                  - name
-                  - blockedUntil
-                  - createdAt
-                  - updatedAt
-                additionalProperties: false
-          description: ""
-        "400":
-          description: Invalid request parameters or body.
-        "401":
-          description: Missing or invalid authentication credentials.
-        "403":
-          description: Insufficient permissions to access this resource.
-        "404":
-          description: The requested resource was not found.
-      security:
-        - bearer: []
-      summary: Rename a SIM. (deprecated)
-      tags:
-        - SIMs (deprecated)
-    delete:
-      deprecated: true
-      description: |-
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
-
-        Deprecated: use DELETE /account/:accountId instead. This route is removed on 2026-12-16.
-
-        Disconnects and permanently deactivates a linked SIM. The associated WhatsApp session is terminated.
-      operationId: SimLegacy_unlink_sim
-      parameters:
-        - name: simId
-          required: true
-          in: path
-          schema:
-            type: string
-      responses:
-        "204":
-          description: No Content
-        "401":
-          description: Missing or invalid authentication credentials.
-        "403":
-          description: Insufficient permissions to access this resource.
-        "404":
-          description: The requested resource was not found.
-      security:
-        - bearer: []
-      summary: Deactivate a SIM. (deprecated)
-      tags:
-        - SIMs (deprecated)
   /webhooks:
     post:
       description: |-
@@ -4921,8 +4474,6 @@ info:
 
     Values are lower case, up to 40 characters among `a-z 0-9 . _ + -`; anything else is ignored.
 
-    The `/sim` routes and the `simId` field are deprecated aliases of `/account` and `accountId`, removed on 2026-12-16.
-
     ## SDKs
 
     - **TypeScript/Node.js**: [`@unlimited-messaging/sdk`](https://www.npmjs.com/package/@unlimited-messaging/sdk)
@@ -5275,6 +4826,13 @@ tags:
       `restriction_lifted`, `deleted`, `linking_started`, `banned_identifier` when the number is banned...); treat an unknown value as "changed for another
       reason", the list grows. `transportCode` is WhatsApp's own numeric code, for diagnosis.
 
+      A disconnection deletes nothing and unsubscribes nothing: the endpoint stays subscribed to the
+      account, and its messages and settings stay. Once the account is back (on the same account, also
+      after a new QR code), the messages it received in the meantime that the channel hands over (a lost
+      WhatsApp connection, a mailbox, an Android phone that was offline) fire `message.received` as
+      usual. A message sent while the account is down waits for it for a while (about 40 minutes on
+      WhatsApp, 24 hours on SMS), then ends as `message.status` `FAILED`.
+
       #### message.transcribed
 
       The text of an audio message (voice note or audio file) is ready. Max plan only. `data.message` holds
@@ -5301,6 +4859,7 @@ tags:
       and a `mediaUrl` serving the file UnlimitedMessaging stored. If it could not be stored,
       `mediaError` says why (`too_large` above 64 MB, `download_failed`, `plan_required` when none of
       the message's users has a plan that includes media) and there is no `mediaUrl`.
+      With `plan_required`, `mediaUpgradeUrl` is the checkout of the plan that stores media.
       The media is kept as long as its message: there is no automatic expiry. By default the URL alone
       gives access (its token is unguessable, so keep it private). For sensitive media, turn on
       `mediaUrlRequiresAuth` with `PATCH /account/{accountId}`: the URL then also requires
@@ -5341,8 +4900,6 @@ tags:
       waiting. Messages sent on a paid plan never carry a watermark.
   - name: API Keys
     description: Create, list and revoke the API keys that authenticate your requests.
-  - name: SIMs (deprecated)
-    description: Deprecated aliases of the Accounts routes, from when an account was called a SIM. Use the Accounts routes instead (`/account`, `accountId`, `channel`). Removed on 2026-12-16.
 servers:
   - url: https://api.unlimitedmessaging.app
     description: production
@@ -5441,6 +4998,8 @@ components:
                   minimum: -9007199254740991
                   maximum: 9007199254740991
                 mediaError:
+                  type: string
+                mediaUpgradeUrl:
                   type: string
                 latitude:
                   type: number
@@ -5635,6 +5194,8 @@ components:
                   maximum: 9007199254740991
                 mediaError:
                   type: string
+                mediaUpgradeUrl:
+                  type: string
                 latitude:
                   type: number
                 longitude:
@@ -5827,6 +5388,8 @@ components:
                   minimum: -9007199254740991
                   maximum: 9007199254740991
                 mediaError:
+                  type: string
+                mediaUpgradeUrl:
                   type: string
                 latitude:
                   type: number
@@ -6606,6 +6169,8 @@ components:
                     minimum: -9007199254740991
                     maximum: 9007199254740991
                   mediaError:
+                    type: string
+                  mediaUpgradeUrl:
                     type: string
                   latitude:
                     type: number
