@@ -31,6 +31,5 @@ export interface SendMessagesRequest {
     compress?: boolean;
     productData?: UnlimitedMessagingApi.SendMessagesRequestProductData;
     accountId?: string | null;
-    simId?: string | null;
     replyToMessageId?: string;
 }

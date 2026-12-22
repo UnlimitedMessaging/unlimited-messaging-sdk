@@ -52,7 +52,6 @@ export * from "./RequestPairingCodeAccountsResponseChallengeRedirect";
 export * from "./RequestPairingCodeAccountsResponseChallengeNone";
 export * from "./RequestPairingCodeAccountsResponseChallenge";
 export * from "./RequestPairingCodeAccountsResponse";
-export * from "./GetQrCodeAccountsResponse";
 export * from "./RequestHistoryAccountsResponse";
 export * from "./ListGroupsAccountsResponseDataItem";
 export * from "./ListGroupsAccountsResponse";

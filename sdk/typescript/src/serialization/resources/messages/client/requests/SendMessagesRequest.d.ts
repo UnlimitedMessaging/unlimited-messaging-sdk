@@ -29,7 +29,6 @@ export declare namespace SendMessagesRequest {
         compress?: boolean | null;
         productData?: SendMessagesRequestProductData.Raw | null;
         accountId?: (string | null) | null;
-        simId?: (string | null) | null;
         replyToMessageId?: string | null;
     }
 }

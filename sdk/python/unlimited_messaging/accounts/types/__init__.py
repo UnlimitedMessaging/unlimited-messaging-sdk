@@ -55,7 +55,6 @@ from .get_group_accounts_response import GetGroupAccountsResponse
 from .get_group_accounts_response_members_item import (
     GetGroupAccountsResponseMembersItem,
 )
-from .get_qr_code_accounts_response import GetQrCodeAccountsResponse
 from .link_accounts_request_mode import LinkAccountsRequestMode
 from .link_accounts_response import LinkAccountsResponse
 from .list_accounts_response_item import ListAccountsResponseItem
@@ -178,7 +177,6 @@ __all__ = [
     "GetChallengeAccountsResponseChallenge_Redirect",
     "GetGroupAccountsResponse",
     "GetGroupAccountsResponseMembersItem",
-    "GetQrCodeAccountsResponse",
     "LinkAccountsRequestMode",
     "LinkAccountsResponse",
     "ListAccountsResponseItem",

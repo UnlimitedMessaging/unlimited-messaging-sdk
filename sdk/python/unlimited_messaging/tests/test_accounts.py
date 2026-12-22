@@ -354,18 +354,6 @@ async def test_request_pairing_code(
     validate_response(async_response, expected_response, expected_types)
 
 
-async def test_get_qr_code(
-    client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
-) -> None:
-    expected_response: typing.Any = {"qrCode": "qrCode"}
-    expected_types: typing.Any = {"qrCode": None}
-    response = client.accounts.get_qr_code(account_id="accountId")
-    validate_response(response, expected_response, expected_types)
-
-    async_response = await async_client.accounts.get_qr_code(account_id="accountId")
-    validate_response(async_response, expected_response, expected_types)
-
-
 async def test_request_history(
     client: UnlimitedMessagingApi, async_client: AsyncUnlimitedMessagingApi
 ) -> None:

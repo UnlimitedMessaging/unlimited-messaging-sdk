@@ -16,7 +16,6 @@ export interface ListMessagesRequest {
      */
     direction?: UnlimitedMessagingApi.ListMessagesRequestDirection;
     messagingAccountId?: string;
-    simId?: string;
     /**
      * Case-insensitive text search in the content, the subject, the interlocutor and the sender name.
      */

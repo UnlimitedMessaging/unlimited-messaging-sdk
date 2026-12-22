@@ -12,6 +12,7 @@ exports.ListDisconnectedAccountsResponseItemDisconnectCause = {
     EmailAuthFailed: "email_auth_failed",
     EmailOauthRequired: "email_oauth_required",
     EmailCredentialsUnreadable: "email_credentials_unreadable",
+    EmailConnectionLost: "email_connection_lost",
     SmsSimRemoved: "sms_sim_removed",
     SmsPaused: "sms_paused",
     SmsPermissionRevoked: "sms_permission_revoked",

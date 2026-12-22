@@ -61,6 +61,7 @@ exports.WebhookEventMessageSentDataMessage = core.serialization.object({
     mediaSize: core.serialization.number().optional(),
     durationSec: core.serialization.number().optional(),
     mediaError: core.serialization.string().optional(),
+    mediaUpgradeUrl: core.serialization.string().optional(),
     latitude: core.serialization.number().optional(),
     longitude: core.serialization.number().optional(),
     locationName: core.serialization.string().optional(),

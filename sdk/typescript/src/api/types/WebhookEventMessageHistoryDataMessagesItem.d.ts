@@ -22,6 +22,7 @@ export interface WebhookEventMessageHistoryDataMessagesItem {
     mediaSize?: number;
     durationSec?: number;
     mediaError?: string;
+    mediaUpgradeUrl?: string;
     latitude?: number;
     longitude?: number;
     locationName?: string;

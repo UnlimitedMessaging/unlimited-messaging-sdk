@@ -29,6 +29,7 @@ export declare namespace WebhookEventMessageSelfSentDataMessage {
         mediaSize?: number | null;
         durationSec?: number | null;
         mediaError?: string | null;
+        mediaUpgradeUrl?: string | null;
         latitude?: number | null;
         longitude?: number | null;
         locationName?: string | null;

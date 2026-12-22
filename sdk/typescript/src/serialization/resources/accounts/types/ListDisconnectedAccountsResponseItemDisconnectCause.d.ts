@@ -6,5 +6,5 @@ import * as UnlimitedMessagingApi from "../../../../api/index";
 import * as core from "../../../../core";
 export declare const ListDisconnectedAccountsResponseItemDisconnectCause: core.serialization.Schema<serializers.ListDisconnectedAccountsResponseItemDisconnectCause.Raw, UnlimitedMessagingApi.ListDisconnectedAccountsResponseItemDisconnectCause>;
 export declare namespace ListDisconnectedAccountsResponseItemDisconnectCause {
-    type Raw = "whatsapp_unlinked" | "whatsapp_locked" | "whatsapp_banned" | "whatsapp_connection_lost" | "email_auth_failed" | "email_oauth_required" | "email_credentials_unreadable" | "sms_sim_removed" | "sms_paused" | "sms_permission_revoked" | "sms_shutdown" | "sms_battery_dead" | "sms_no_network" | "sms_battery_saver" | "sms_offline" | "sms_signed_out";
+    type Raw = "whatsapp_unlinked" | "whatsapp_locked" | "whatsapp_banned" | "whatsapp_connection_lost" | "email_auth_failed" | "email_oauth_required" | "email_credentials_unreadable" | "email_connection_lost" | "sms_sim_removed" | "sms_paused" | "sms_permission_revoked" | "sms_shutdown" | "sms_battery_dead" | "sms_no_network" | "sms_battery_saver" | "sms_offline" | "sms_signed_out";
 }

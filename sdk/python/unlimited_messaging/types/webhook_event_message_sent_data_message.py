@@ -42,6 +42,9 @@ class WebhookEventMessageSentDataMessage(UniversalBaseModel):
         alias="durationSec", default=None
     )
     media_error: typing.Optional[str] = pydantic.Field(alias="mediaError", default=None)
+    media_upgrade_url: typing.Optional[str] = pydantic.Field(
+        alias="mediaUpgradeUrl", default=None
+    )
     latitude: typing.Optional[float] = None
     longitude: typing.Optional[float] = None
     location_name: typing.Optional[str] = pydantic.Field(

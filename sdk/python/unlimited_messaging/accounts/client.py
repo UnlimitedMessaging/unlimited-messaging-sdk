@@ -39,7 +39,6 @@ from .types.get_challenge_accounts_response import GetChallengeAccountsResponse
 from .types.request_pairing_code_accounts_response import (
     RequestPairingCodeAccountsResponse,
 )
-from .types.get_qr_code_accounts_response import GetQrCodeAccountsResponse
 from .types.request_history_accounts_response import RequestHistoryAccountsResponse
 from .types.list_groups_accounts_response import ListGroupsAccountsResponse
 from .types.get_group_accounts_response import GetGroupAccountsResponse
@@ -1102,91 +1101,6 @@ class AccountsClient:
                 )
             if _response.status_code == 409:
                 raise ConflictError(
-                    typing.cast(
-                        typing.Optional[typing.Any],
-                        parse_obj_as(
-                            type_=typing.Optional[typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    )
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, body=_response.text)
-        raise ApiError(status_code=_response.status_code, body=_response_json)
-
-    def get_qr_code(
-        self,
-        account_id: str,
-        *,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetQrCodeAccountsResponse:
-        """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
-
-        Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
-
-        Returns the latest QR code for an account in Linking status. Poll every second until a QR code is available, then display it. Returns null if the QR is not yet ready.
-
-        Parameters
-        ----------
-        account_id : str
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        GetQrCodeAccountsResponse
-
-
-        Examples
-        --------
-        from unlimited_messaging import UnlimitedMessagingApi
-
-        client = UnlimitedMessagingApi(
-            token="YOUR_TOKEN",
-        )
-        client.accounts.get_qr_code(
-            account_id="accountId",
-        )
-        """
-        _response = self._client_wrapper.httpx_client.request(
-            f"account/{jsonable_encoder(account_id)}/qrcode",
-            method="GET",
-            request_options=request_options,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                return typing.cast(
-                    GetQrCodeAccountsResponse,
-                    parse_obj_as(
-                        type_=GetQrCodeAccountsResponse,  # type: ignore
-                        object_=_response.json(),
-                    ),
-                )
-            if _response.status_code == 401:
-                raise UnauthorizedError(
-                    typing.cast(
-                        typing.Optional[typing.Any],
-                        parse_obj_as(
-                            type_=typing.Optional[typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    )
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
-                    typing.cast(
-                        typing.Optional[typing.Any],
-                        parse_obj_as(
-                            type_=typing.Optional[typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    )
-                )
-            if _response.status_code == 404:
-                raise NotFoundError(
                     typing.cast(
                         typing.Optional[typing.Any],
                         parse_obj_as(
@@ -2972,99 +2886,6 @@ class AsyncAccountsClient:
                 )
             if _response.status_code == 409:
                 raise ConflictError(
-                    typing.cast(
-                        typing.Optional[typing.Any],
-                        parse_obj_as(
-                            type_=typing.Optional[typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    )
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, body=_response.text)
-        raise ApiError(status_code=_response.status_code, body=_response_json)
-
-    async def get_qr_code(
-        self,
-        account_id: str,
-        *,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> GetQrCodeAccountsResponse:
-        """
-        **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
-
-        Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
-
-        Returns the latest QR code for an account in Linking status. Poll every second until a QR code is available, then display it. Returns null if the QR is not yet ready.
-
-        Parameters
-        ----------
-        account_id : str
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        GetQrCodeAccountsResponse
-
-
-        Examples
-        --------
-        import asyncio
-
-        from unlimited_messaging import AsyncUnlimitedMessagingApi
-
-        client = AsyncUnlimitedMessagingApi(
-            token="YOUR_TOKEN",
-        )
-
-
-        async def main() -> None:
-            await client.accounts.get_qr_code(
-                account_id="accountId",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._client_wrapper.httpx_client.request(
-            f"account/{jsonable_encoder(account_id)}/qrcode",
-            method="GET",
-            request_options=request_options,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                return typing.cast(
-                    GetQrCodeAccountsResponse,
-                    parse_obj_as(
-                        type_=GetQrCodeAccountsResponse,  # type: ignore
-                        object_=_response.json(),
-                    ),
-                )
-            if _response.status_code == 401:
-                raise UnauthorizedError(
-                    typing.cast(
-                        typing.Optional[typing.Any],
-                        parse_obj_as(
-                            type_=typing.Optional[typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    )
-                )
-            if _response.status_code == 403:
-                raise ForbiddenError(
-                    typing.cast(
-                        typing.Optional[typing.Any],
-                        parse_obj_as(
-                            type_=typing.Optional[typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    )
-                )
-            if _response.status_code == 404:
-                raise NotFoundError(
                     typing.cast(
                         typing.Optional[typing.Any],
                         parse_obj_as(

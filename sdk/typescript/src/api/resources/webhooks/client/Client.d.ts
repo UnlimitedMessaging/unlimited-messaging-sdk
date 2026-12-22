@@ -262,6 +262,13 @@ export declare namespace Webhooks {
  * `restriction_lifted`, `deleted`, `linking_started`, `banned_identifier` when the number is banned...); treat an unknown value as "changed for another
  * reason", the list grows. `transportCode` is WhatsApp's own numeric code, for diagnosis.
  *
+ * A disconnection deletes nothing and unsubscribes nothing: the endpoint stays subscribed to the
+ * account, and its messages and settings stay. Once the account is back (on the same account, also
+ * after a new QR code), the messages it received in the meantime that the channel hands over (a lost
+ * WhatsApp connection, a mailbox, an Android phone that was offline) fire `message.received` as
+ * usual. A message sent while the account is down waits for it for a while (about 40 minutes on
+ * WhatsApp, 24 hours on SMS), then ends as `message.status` `FAILED`.
+ *
  * #### message.transcribed
  *
  * The text of an audio message (voice note or audio file) is ready. Max plan only. `data.message` holds
@@ -288,6 +295,7 @@ export declare namespace Webhooks {
  * and a `mediaUrl` serving the file UnlimitedMessaging stored. If it could not be stored,
  * `mediaError` says why (`too_large` above 64 MB, `download_failed`, `plan_required` when none of
  * the message's users has a plan that includes media) and there is no `mediaUrl`.
+ * With `plan_required`, `mediaUpgradeUrl` is the checkout of the plan that stores media.
  * The media is kept as long as its message: there is no automatic expiry. By default the URL alone
  * gives access (its token is unguessable, so keep it private). For sensitive media, turn on
  * `mediaUrlRequiresAuth` with `PATCH /account/{accountId}`: the URL then also requires

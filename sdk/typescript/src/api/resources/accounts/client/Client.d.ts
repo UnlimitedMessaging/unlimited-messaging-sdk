@@ -334,26 +334,6 @@ export declare class Accounts {
     requestPairingCode(accountId: string, request: UnlimitedMessagingApi.RequestPairingCodeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.RequestPairingCodeAccountsResponse>;
     private __requestPairingCode;
     /**
-     * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:READ
-     *
-     * Deprecated: use GET /account/:accountId/challenge instead, which returns a channel-agnostic `challenge` object rather than a WhatsApp-specific `qrCode` string. This route is removed on 2026-12-16.
-     *
-     * Returns the latest QR code for an account in Linking status. Poll every second until a QR code is available, then display it. Returns null if the QR is not yet ready.
-     *
-     * @param {string} accountId
-     * @param {UnlimitedMessagingApi.GetQrCodeAccountsRequest} request
-     * @param {Accounts.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
-     * @throws {@link UnlimitedMessagingApi.ForbiddenError}
-     * @throws {@link UnlimitedMessagingApi.NotFoundError}
-     *
-     * @example
-     *     await client.accounts.getQrCode("accountId")
-     */
-    getQrCode(accountId: string, request?: UnlimitedMessagingApi.GetQrCodeAccountsRequest, requestOptions?: Accounts.RequestOptions): core.HttpResponsePromise<UnlimitedMessagingApi.GetQrCodeAccountsResponse>;
-    private __getQrCode;
-    /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: ACCOUNTS:WRITE
      *
      * Asks the phone for the messages that precede `externalId` in its conversation. The answer is not in this response: the messages arrive a few seconds later as a `message.history` webhook batch (`syncType: "on_demand"`), stored like any other. Pass the oldest message you hold and repeat to go further back. Requires the Max plan (`403 PLAN_REQUIRED`), `syncHistory` on the account (`409` otherwise), a connected account (`409`), and a WhatsApp account (`422`).

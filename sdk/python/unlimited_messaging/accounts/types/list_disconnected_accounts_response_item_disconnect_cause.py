@@ -11,6 +11,7 @@ ListDisconnectedAccountsResponseItemDisconnectCause = typing.Union[
         "email_auth_failed",
         "email_oauth_required",
         "email_credentials_unreadable",
+        "email_connection_lost",
         "sms_sim_removed",
         "sms_paused",
         "sms_permission_revoked",

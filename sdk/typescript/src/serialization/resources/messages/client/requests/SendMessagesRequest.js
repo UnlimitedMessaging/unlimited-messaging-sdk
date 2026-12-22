@@ -61,6 +61,5 @@ exports.SendMessagesRequest = core.serialization.object({
     compress: core.serialization.boolean().optional(),
     productData: SendMessagesRequestProductData_1.SendMessagesRequestProductData.optional(),
     accountId: core.serialization.string().optionalNullable(),
-    simId: core.serialization.string().optionalNullable(),
     replyToMessageId: core.serialization.string().optional(),
 });
