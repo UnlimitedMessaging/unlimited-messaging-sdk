@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.1] - 2026-12-22
+
+**Breaking: the deprecated SIM names are gone.** They were announced for removal on 2026-12-16 and the API no longer supports them, in any SDK version. Replace them as follows.
+
+| Removed (TypeScript) | Removed (Python) | Use instead |
+| --- | --- | --- |
+| `accounts.getQrCode` | `accounts.get_qr_code` | `accounts.getChallenge` / `accounts.get_challenge` |
+| `simId` in `messages.send` | `sim_id` in `messages.send` | `accountId` / `account_id` |
+| `simId` in `messages.list` | `sim_id` in `messages.list` | `messagingAccountId` / `messaging_account_id` |
+
+If you call the REST API directly: `GET /account/{accountId}/qrcode` and every `/sim` route are removed too, use the `/account` routes.
+
+Also in this version:
+
+* Webhooks: the message payload has a new optional field, `mediaUpgradeUrl`, a direct link to the plan that stores media when an attachment was not stored because of the plan.
+* `accounts.listDisconnected` can return a new disconnect cause, `email_connection_lost`: the mail server stopped answering.
+
 ## [0.2.8] - 2026-12-21
 
 SDK update.

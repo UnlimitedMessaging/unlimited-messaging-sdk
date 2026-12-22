@@ -70,10 +70,6 @@ paths:
     post:
       x-fern-sdk-group-name: accounts
       x-fern-sdk-method-name: requestPairingCode
-  /account/{accountId}/qrcode:
-    get:
-      x-fern-sdk-group-name: accounts
-      x-fern-sdk-method-name: getQrCode
   /account/{accountId}/history:
     post:
       x-fern-sdk-group-name: accounts
@@ -131,22 +127,3 @@ paths:
     post:
       x-fern-sdk-group-name: media
       x-fern-sdk-method-name: upload
-
-  # Deprecated /sim routes, removed from the API on 2026-12-16: kept out of the
-  # SDK, replaced by the accounts methods above.
-  /sim:
-    get:
-      x-fern-ignore: true
-  /sim/link:
-    get:
-      x-fern-ignore: true
-  /sim/{simId}/qrcode:
-    get:
-      x-fern-ignore: true
-  /sim/{simId}:
-    get:
-      x-fern-ignore: true
-    patch:
-      x-fern-ignore: true
-    delete:
-      x-fern-ignore: true

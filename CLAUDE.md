@@ -57,14 +57,14 @@ Fern would name methods after the private API's operationIds (`messages.messageS
 | Resource | Methods |
 | --- | --- |
 | `messages` | `send`, `list`, `listConversations`, `get`, `getStatusHistory` |
-| `accounts` | `list`, `get`, `link`, `getChallenge`, `emailAutoconfig`, `testEmail`, `connectEmail`, `reconnectEmail`, `update`, `unlink`, `listGroups`, `getGroup`, `requestHistory`, `getQrCode` (deprecated) |
+| `accounts` | `list`, `get`, `link`, `getChallenge`, `emailAutoconfig`, `testEmail`, `connectEmail`, `reconnectEmail`, `update`, `unlink`, `listGroups`, `getGroup`, `requestHistory` |
 | `webhooks` | `create`, `list`, `get`, `update`, `delete` |
 | `apiKeys` | `create`, `list`, `revoke` |
 | `media` | `upload` |
 
 Generated type names follow the method names (`SendMessagesRequestTo`, `ListAccountsResponseItem`...).
 
-**When the private repo adds an endpoint**, the synced `openapi.yaml` PR fails `check-overrides.yml` (and `release.yml` would too) until the new operation gets an entry in `fern/openapi-overrides.yml`. Pick a short verb consistent with the table above, add it to the package READMEs, and remove entries for operations that disappeared (the check reports those as well). The deprecated `/sim` routes are ignored (`x-fern-ignore`) and their entries can go once the spec drops them.
+**When the private repo adds an endpoint**, the synced `openapi.yaml` PR fails `check-overrides.yml` (and `release.yml` would too) until the new operation gets an entry in `fern/openapi-overrides.yml`. Pick a short verb consistent with the table above, add it to the package READMEs, and remove entries for operations that disappeared (the check reports those as well).
 
 ## SDK packages
 

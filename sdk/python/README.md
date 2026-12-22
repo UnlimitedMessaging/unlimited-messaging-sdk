@@ -329,14 +329,14 @@ asyncio.run(main())
 | Resource | Methods |
 | --- | --- |
 | `client.messages` | `send`, `list`, `list_conversations`, `get`, `get_status_history` |
-| `client.accounts` | `list`, `get`, `link`, `get_challenge`, `email_autoconfig`, `test_email`, `connect_email`, `reconnect_email`, `update`, `unlink`, `list_groups`, `get_group`, `request_history`, `get_qr_code` (deprecated) |
+| `client.accounts` | `list`, `get`, `link`, `get_challenge`, `email_autoconfig`, `test_email`, `connect_email`, `reconnect_email`, `update`, `unlink`, `list_groups`, `get_group`, `request_history` |
 | `client.webhooks` | `create`, `list`, `get`, `update`, `delete` |
 | `client.media` | `upload` |
 | `client.api_keys` | `create`, `list`, `revoke` |
 
 Upgrading from 0.1.x: version 0.2 renamed every method to the short names above (`message_send` is now `send`, `account_list_accounts` is now `list`...) and removed the deprecated `client.si_ms_deprecated`. The [CHANGELOG](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/CHANGELOG.md) has the full old to new table.
 
-Deprecated, removed on 2026-12-16: `get_qr_code` (use `get_challenge`) and the `sim_id` argument (use `account_id`, or `messaging_account_id` when listing messages).
+Upgrading from 0.2.x: version 0.3 removed `get_qr_code` (use `get_challenge`) and the `sim_id` argument (use `account_id`, or `messaging_account_id` when listing messages), which the API no longer supports.
 
 Every parameter and response field is typed and documented in the package. Full spec: [openapi.yaml](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/openapi.yaml).
 

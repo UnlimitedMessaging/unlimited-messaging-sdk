@@ -169,7 +169,7 @@ The package READMEs hold the full guide and every method:
 | `client.media` | `upload` | `upload` |
 | `client.apiKeys` / `client.api_keys` | `create`, `list`, `revoke` | same |
 
-Version 0.2 renamed every method to these short names (it was `messageSend`, `accountListAccounts`...): see the old to new table in the [CHANGELOG](./CHANGELOG.md). The `simId` field is deprecated and removed on 2026-12-16: use `accountId`. More examples are in [`examples/`](./examples/).
+Version 0.2 renamed every method to these short names (it was `messageSend`, `accountListAccounts`...): see the old to new table in the [CHANGELOG](./CHANGELOG.md). Version 0.3 removed `getQrCode` and the `simId` field: use `getChallenge` and `accountId`. More examples are in [`examples/`](./examples/).
 
 ### Identify your integration
 

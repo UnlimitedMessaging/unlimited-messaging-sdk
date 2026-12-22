@@ -303,14 +303,14 @@ try {
 | Resource | Methods |
 | --- | --- |
 | `client.messages` | `send`, `list`, `listConversations`, `get`, `getStatusHistory` |
-| `client.accounts` | `list`, `get`, `link`, `getChallenge`, `emailAutoconfig`, `testEmail`, `connectEmail`, `reconnectEmail`, `update`, `unlink`, `listGroups`, `getGroup`, `requestHistory`, `getQrCode` (deprecated) |
+| `client.accounts` | `list`, `get`, `link`, `getChallenge`, `emailAutoconfig`, `testEmail`, `connectEmail`, `reconnectEmail`, `update`, `unlink`, `listGroups`, `getGroup`, `requestHistory` |
 | `client.webhooks` | `create`, `list`, `get`, `update`, `delete` |
 | `client.media` | `upload` |
 | `client.apiKeys` | `create`, `list`, `revoke` |
 
 Upgrading from 0.1.x: version 0.2 renamed every method to the short names above (`messageSend` is now `send`, `accountListAccounts` is now `list`...) and removed the deprecated `client.siMsDeprecated`. The [CHANGELOG](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/CHANGELOG.md) has the full old to new table.
 
-Deprecated, removed on 2026-12-16: `getQrCode` (use `getChallenge`) and the `simId` field (use `accountId`, or `messagingAccountId` when listing messages).
+Upgrading from 0.2.x: version 0.3 removed `getQrCode` (use `getChallenge`) and the `simId` field (use `accountId`, or `messagingAccountId` when listing messages), which the API no longer supports.
 
 Every parameter and response field is typed and documented in the package. Full spec: [openapi.yaml](https://github.com/UnlimitedMessaging/unlimited-messaging-sdk/blob/main/openapi.yaml).
 
