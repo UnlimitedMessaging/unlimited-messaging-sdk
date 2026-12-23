@@ -2204,7 +2204,7 @@ paths:
           in: query
           schema:
             default: stable
-            description: Connection method. Both "stable" and "beta" use the same underlying transport (whatsmeow). The two values are kept for backwards compatibility. Defaults to "stable".
+            description: Connection method. Both "stable" and "beta" link the account the same way. The two values are kept for backwards compatibility. Defaults to "stable".
             type: string
             enum:
               - stable
