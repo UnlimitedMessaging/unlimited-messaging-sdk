@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.2] - 2026-12-23
+
+* Updated description for the connection method query parameter in the WhatsApp connection endpoint (removed reference to underlying transport "whatsmeow", replaced with account linking description).
+
 ## [0.3.1] - 2026-12-22
 
 **Breaking: the deprecated SIM names are gone.** They were announced for removal on 2026-12-16 and the API no longer supports them, in any SDK version. Replace them as follows.
