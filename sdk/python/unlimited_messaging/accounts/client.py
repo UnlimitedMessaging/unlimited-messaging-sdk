@@ -309,7 +309,7 @@ class AccountsClient:
         Parameters
         ----------
         mode : typing.Optional[LinkAccountsRequestMode]
-            Connection method. Both "stable" and "beta" use the same underlying transport (whatsmeow). The two values are kept for backwards compatibility. Defaults to "stable".
+            Connection method. Both "stable" and "beta" link the account the same way. The two values are kept for backwards compatibility. Defaults to "stable".
 
         new : typing.Optional[bool]
             Always start a new linking attempt, even if one is already pending. Other pending attempts are left alone.
@@ -2038,7 +2038,7 @@ class AsyncAccountsClient:
         Parameters
         ----------
         mode : typing.Optional[LinkAccountsRequestMode]
-            Connection method. Both "stable" and "beta" use the same underlying transport (whatsmeow). The two values are kept for backwards compatibility. Defaults to "stable".
+            Connection method. Both "stable" and "beta" link the account the same way. The two values are kept for backwards compatibility. Defaults to "stable".
 
         new : typing.Optional[bool]
             Always start a new linking attempt, even if one is already pending. Other pending attempts are left alone.

@@ -8,7 +8,7 @@ import * as UnlimitedMessagingApi from "../../../../index";
  */
 export interface LinkAccountsRequest {
     /**
-     * Connection method. Both "stable" and "beta" use the same underlying transport (whatsmeow). The two values are kept for backwards compatibility. Defaults to "stable".
+     * Connection method. Both "stable" and "beta" link the account the same way. The two values are kept for backwards compatibility. Defaults to "stable".
      */
     mode?: UnlimitedMessagingApi.LinkAccountsRequestMode;
     /**
