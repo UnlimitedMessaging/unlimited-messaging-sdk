@@ -48,7 +48,7 @@ export declare class ApiKeys {
      *
      * Generates a new API key for the authenticated user. The raw `key` value is only returned once: store it securely.
      *
-     * Pass `scopes` to limit what the key can do, as `RESOURCE:PERMISSION` strings taken from `MESSAGES`, `ACCOUNTS`, `WEBHOOKS`, `API_KEYS` and `READ` / `WRITE`, for example `["MESSAGES:WRITE"]` for a key that may only send. Leave it out for a key that can do everything you can. A call outside what the key holds answers `403`. A key never creates a key with more than it holds itself: anything asked for beyond that is dropped.
+     * Pass `scopes` to limit what the key can do, as `RESOURCE:PERMISSION` strings taken from `MESSAGES`, `ACCOUNTS`, `WEBHOOKS`, `API_KEYS` and `READ` / `WRITE`, for example `["MESSAGES:WRITE"]` for a key that may only send. Leave it out for a key that can do everything you can. A call outside what the key holds answers `403`. A key never creates a key with more than it holds itself: anything asked for beyond that is dropped, and a key that expires only creates keys that expire with it at the latest.
      *
      * @param {UnlimitedMessagingApi.CreateApiKeysRequest} request
      * @param {ApiKeys.RequestOptions} requestOptions - Request-specific configuration.

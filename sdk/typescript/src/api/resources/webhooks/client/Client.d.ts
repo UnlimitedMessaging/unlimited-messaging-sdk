@@ -356,7 +356,7 @@ export declare class Webhooks {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
      *
-     * Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. Requires the Max plan.
+     * Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. 20 endpoints at most. An API key limited to some permissions also needs `MESSAGES:READ` for the `message.*` events and `ACCOUNTS:READ` for the others. Requires the Max plan.
      *
      * @param {UnlimitedMessagingApi.CreateWebhooksRequest} request
      * @param {Webhooks.RequestOptions} requestOptions - Request-specific configuration.
@@ -364,6 +364,7 @@ export declare class Webhooks {
      * @throws {@link UnlimitedMessagingApi.BadRequestError}
      * @throws {@link UnlimitedMessagingApi.UnauthorizedError}
      * @throws {@link UnlimitedMessagingApi.ForbiddenError}
+     * @throws {@link UnlimitedMessagingApi.ConflictError}
      *
      * @example
      *     await client.webhooks.create({
@@ -412,7 +413,7 @@ export declare class Webhooks {
     /**
      * **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
      *
-     * Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again.
+     * Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again. An API key limited to some permissions also needs `MESSAGES:READ` for an endpoint that receives `message.*` events and `ACCOUNTS:READ` for the others, except to turn it off or change its description.
      *
      * @param {string} id
      * @param {UnlimitedMessagingApi.UpdateWebhooksRequest} request

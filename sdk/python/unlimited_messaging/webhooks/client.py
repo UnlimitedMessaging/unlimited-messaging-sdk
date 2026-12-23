@@ -17,6 +17,7 @@ from .types.create_webhooks_request_channels_item import (
 )
 from .types.create_webhooks_response import CreateWebhooksResponse
 from ..errors.bad_request_error import BadRequestError
+from ..errors.conflict_error import ConflictError
 from .types.get_webhooks_response import GetWebhooksResponse
 from ..core.jsonable_encoder import jsonable_encoder
 from ..errors.not_found_error import NotFoundError
@@ -118,7 +119,7 @@ class WebhooksClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
 
-        Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. Requires the Max plan.
+        Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. 20 endpoints at most. An API key limited to some permissions also needs `MESSAGES:READ` for the `message.*` events and `ACCOUNTS:READ` for the others. Requires the Max plan.
 
         Parameters
         ----------
@@ -196,6 +197,16 @@ class WebhooksClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    typing.cast(
+                        typing.Optional[typing.Any],
+                        parse_obj_as(
+                            type_=typing.Optional[typing.Any],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    )
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     typing.cast(
                         typing.Optional[typing.Any],
                         parse_obj_as(
@@ -381,7 +392,7 @@ class WebhooksClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
 
-        Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again.
+        Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again. An API key limited to some permissions also needs `MESSAGES:READ` for an endpoint that receives `message.*` events and `ACCOUNTS:READ` for the others, except to turn it off or change its description.
 
         Parameters
         ----------
@@ -580,7 +591,7 @@ class AsyncWebhooksClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
 
-        Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. Requires the Max plan.
+        Registers a URL to receive signed HTTP POST requests for the given event types. Pass `accountIds` to only receive events about those accounts, and/or `channels` to receive events about every account on those channels, including accounts added later. An event is delivered when its account is listed or is on one of the channels. With neither (or both empty), events from every account you have are delivered, including accounts linked later. The `secret` used to verify deliveries is only returned once, here - store it securely. 20 endpoints at most. An API key limited to some permissions also needs `MESSAGES:READ` for the `message.*` events and `ACCOUNTS:READ` for the others. Requires the Max plan.
 
         Parameters
         ----------
@@ -666,6 +677,16 @@ class AsyncWebhooksClient:
                 )
             if _response.status_code == 403:
                 raise ForbiddenError(
+                    typing.cast(
+                        typing.Optional[typing.Any],
+                        parse_obj_as(
+                            type_=typing.Optional[typing.Any],  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    )
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     typing.cast(
                         typing.Optional[typing.Any],
                         parse_obj_as(
@@ -867,7 +888,7 @@ class AsyncWebhooksClient:
         """
         **Protection**: Protected endpoint. Allowed roles: USER, ADMIN. Required scopes: WEBHOOKS:WRITE
 
-        Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again.
+        Updates the URL, description, enabled state, subscribed event types and/or scope. Omit a field to leave it unchanged. `accountIds` and `channels` each replace their part of the scope; `null` or `[]` clears it, and with both cleared every account is delivered again. An API key limited to some permissions also needs `MESSAGES:READ` for an endpoint that receives `message.*` events and `ACCOUNTS:READ` for the others, except to turn it off or change its description.
 
         Parameters
         ----------
