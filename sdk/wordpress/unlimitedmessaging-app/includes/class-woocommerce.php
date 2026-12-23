@@ -143,6 +143,6 @@ class WooCommerce {
 			isset( $events[ $event ] ) ? $events[ $event ]['label'] : $event,
 			'admin' === $audience ? __( 'you', 'unlimitedmessaging-app' ) : __( 'customer', 'unlimitedmessaging-app' )
 		);
-		Sender::queue( $payload, $source );
+		Sender::queue( $payload, $source, 'admin' === $audience ? Sender::KIND_SHOP : Sender::KIND_CUSTOMER );
 	}
 }
