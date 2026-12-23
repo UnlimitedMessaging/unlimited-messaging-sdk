@@ -74,12 +74,15 @@ jobs:
           # fails, the next one ships several spec syncs at once, and its notes
           # must cover all of them.
           BASE=$(git describe --tags --abbrev=0 2>/dev/null || echo HEAD~1)
-          DIFF=$(git diff "$BASE" -- openapi.yaml 2>/dev/null || echo "")
-          {
-            echo "OPENAPI_DIFF<<EOFMARKER"
-            echo "$DIFF"
-            echo "EOFMARKER"
-          } >> $GITHUB_ENV
+          # In a file, never in $GITHUB_ENV: Linux refuses to start a process
+          # with a variable over 128 KB, so one large spec diff made every
+          # later step fail with "Argument list too long" (2026-12-23).
+          # Validation patterns are left out (long, and nothing to tell a
+          # reader), and the size is capped for the model.
+          git diff "$BASE" -- openapi.yaml > "$RUNNER_TEMP/openapi.full.diff" 2>/dev/null || true
+          grep -vE '^[-+ ] *pattern: ' "$RUNNER_TEMP/openapi.full.diff" \
+            | head -c 200000 > "$RUNNER_TEMP/openapi.diff" || true
+          wc -c "$RUNNER_TEMP/openapi.full.diff" "$RUNNER_TEMP/openapi.diff"
 
       - name: Check every operation has a short SDK method name
         # A new endpoint synced from the private API without an entry in
@@ -172,14 +175,15 @@ jobs:
             echo "HANDWRITTEN_NOTES=true" >> $GITHUB_ENV
           fi
 
-          if [ -z "$NOTES" ] && [ -n "$OPENAPI_DIFF" ] && [ -n "$GEMINI_API_KEY" ]; then
-            NOTES=$(curl -sf \
-              "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$GEMINI_API_KEY" \
-              -H "Content-Type: application/json" \
-              --data "$(jq -n --arg diff "$OPENAPI_DIFF" '{
+          if [ -z "$NOTES" ] && [ -s "$RUNNER_TEMP/openapi.diff" ] && [ -n "$GEMINI_API_KEY" ]; then
+            # The body goes through stdin: too long for a command line.
+            NOTES=$(jq -n --rawfile diff "$RUNNER_TEMP/openapi.diff" '{
                 contents: [{parts: [{text: ("You write release notes for a messaging SDK (WhatsApp, email and SMS). Analyze this OpenAPI spec diff and write ONLY what actually changed: new endpoints, removed endpoints, changed parameters, new or removed response fields, renamed methods. If nothing changed in a category, do not mention it. Output only markdown bullet points, no intro sentence, no \"nothing changed\" statements.\n\nDiff:\n" + $diff)}]}],
                 generationConfig: {}
-              }')" | jq -r '.candidates[0].content.parts[0].text' 2>/dev/null) || NOTES=""
+              }' | curl -sf \
+              "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$GEMINI_API_KEY" \
+              -H "Content-Type: application/json" \
+              --data @- | jq -r '.candidates[0].content.parts[0].text' 2>/dev/null) || NOTES=""
           fi
 
           [ -z "$NOTES" ] && NOTES="SDK update."

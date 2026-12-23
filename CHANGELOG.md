@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.3] - 2026-12-24
+
+Nothing to change in your code. No method, parameter or field was removed or renamed.
+
+* Webhooks: an API key limited to some permissions can only subscribe an endpoint to what it may read. It needs `MESSAGES:READ` for the `message.*` events and `ACCOUNTS:READ` for the others.
+* Webhooks: an account holds 20 endpoints at most. `webhooks.create` now raises `ConflictError` on a `409` instead of the generic API error.
+* API keys: a key that expires only creates keys that expire with it at the latest.
+
 ## [0.3.2] - 2026-12-23
 
 * Updated description for the connection method query parameter in the WhatsApp connection endpoint (removed reference to underlying transport "whatsmeow", replaced with account linking description).
