@@ -4,7 +4,7 @@ Tags: whatsapp, sms, woocommerce, order notifications, contact form
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,11 @@ Yes, with the `unlimited_messaging_order_text` and `unlimited_messaging_form_tex
 4. Activity log.
 
 == Changelog ==
+
+= 1.0.4 =
+* Security: a customer name or address that contains a link is left out of the message, and long names are cut.
+* Security: one customer gets at most 15 messages a day, all orders together (filter `unlimited_messaging_daily_per_customer`).
+* Messages over the hourly cap now wait for the next hour instead of being skipped. Form alerts, customer updates and shop alerts each have their own count.
 
 = 1.0.3 =
 * Tested up to WordPress 7.2.

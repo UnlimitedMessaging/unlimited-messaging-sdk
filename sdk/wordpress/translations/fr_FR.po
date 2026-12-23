@@ -209,13 +209,8 @@ msgid "Messages per hour"
 msgstr "Messages par heure"
 
 #: includes/class-admin.php:435
-msgid ""
-"At most this many notifications go out per hour, so a bug or a wave of fake "
-"orders cannot flood your number. 0 means no limit."
-msgstr ""
-"Au plus ce nombre de notifications part chaque heure, pour qu'un bug ou une "
-"vague de fausses commandes ne puisse pas inonder votre numéro. 0 signifie "
-"sans limite."
+msgid "At most this many notifications of each kind (customer updates, your order alerts, form alerts) go out per hour, so a bug or a wave of fake orders cannot flood your number. The others wait for the next hour. 0 means no limit."
+msgstr "Au plus ce nombre de notifications de chaque type (suivi client, vos alertes de commande, alertes de formulaire) part chaque heure, pour qu'un bug ou une vague de fausses commandes ne puisse pas inonder votre numéro. Les autres attendent l'heure suivante. 0 signifie aucune limite."
 
 #: includes/class-admin.php:444
 msgid "Send a test"
@@ -594,3 +589,7 @@ msgstr "vous"
 #: includes/class-woocommerce.php:144
 msgid "customer"
 msgstr "client"
+
+#: includes/class-sender.php
+msgid "Skipped: this customer already got many messages today."
+msgstr "Ignoré : ce client a déjà reçu beaucoup de messages aujourd'hui."

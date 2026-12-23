@@ -186,7 +186,7 @@ msgid "Messages per hour"
 msgstr ""
 
 #: includes/class-admin.php:435
-msgid "At most this many notifications go out per hour, so a bug or a wave of fake orders cannot flood your number. 0 means no limit."
+msgid "At most this many notifications of each kind (customer updates, your order alerts, form alerts) go out per hour, so a bug or a wave of fake orders cannot flood your number. The others wait for the next hour. 0 means no limit."
 msgstr ""
 
 #: includes/class-admin.php:444
@@ -352,6 +352,10 @@ msgstr ""
 #: includes/class-forms.php:258
 #, php-format
 msgid "Form \"%s\""
+msgstr ""
+
+#: includes/class-sender.php
+msgid "Skipped: this customer already got many messages today."
 msgstr ""
 
 #: includes/class-sender.php:157

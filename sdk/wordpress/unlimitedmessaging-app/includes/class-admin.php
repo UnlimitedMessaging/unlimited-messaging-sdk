@@ -432,7 +432,7 @@ class Admin {
 				<th scope="row"><label for="umsg-limit"><?php esc_html_e( 'Messages per hour', 'unlimitedmessaging-app' ); ?></label></th>
 				<td>
 					<input type="number" min="0" step="1" id="umsg-limit" name="hourly_limit" value="<?php echo esc_attr( (string) $settings['hourly_limit'] ); ?>" class="small-text">
-					<p class="description"><?php esc_html_e( 'At most this many notifications go out per hour, so a bug or a wave of fake orders cannot flood your number. 0 means no limit.', 'unlimitedmessaging-app' ); ?></p>
+					<p class="description"><?php esc_html_e( 'At most this many notifications of each kind (customer updates, your order alerts, form alerts) go out per hour, so a bug or a wave of fake orders cannot flood your number. The others wait for the next hour. 0 means no limit.', 'unlimitedmessaging-app' ); ?></p>
 				</td>
 			</tr>
 		</table>

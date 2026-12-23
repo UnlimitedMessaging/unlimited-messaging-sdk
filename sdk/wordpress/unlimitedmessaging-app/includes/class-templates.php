@@ -85,11 +85,14 @@ class Templates {
 
 		$date = $order->get_date_created();
 
+		$first = self::typed_name( $order->get_billing_first_name() );
+		$last  = self::typed_name( $order->get_billing_last_name() );
+
 		return array_merge(
 			array(
-				'customer_first_name' => $order->get_billing_first_name(),
-				'customer_last_name'  => $order->get_billing_last_name(),
-				'customer_full_name'  => trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() ),
+				'customer_first_name' => $first,
+				'customer_last_name'  => $last,
+				'customer_full_name'  => trim( $first . ' ' . $last ),
 				'customer_phone'      => self::order_phone( $order ),
 				'customer_email'      => $order->get_billing_email(),
 				'order_number'        => $order->get_order_number(),
@@ -99,7 +102,7 @@ class Templates {
 				'order_items'         => implode( ', ', $items ),
 				'payment_method'      => $order->get_payment_method_title(),
 				'shipping_method'     => $order->get_shipping_method(),
-				'shipping_address'    => self::plain( str_replace( array( '<br/>', '<br />', '<br>' ), ', ', (string) $address ) ),
+				'shipping_address'    => self::typed_text( self::plain( str_replace( array( '<br/>', '<br />', '<br>' ), ', ', (string) $address ) ), 250 ),
 				'order_url'           => $order->get_view_order_url(),
 				'payment_url'         => $order->get_checkout_payment_url(),
 				'admin_order_url'     => $order->get_edit_order_url(),
@@ -107,6 +110,36 @@ class Templates {
 			),
 			$extra
 		);
+	}
+
+	/**
+	 * A name typed at checkout. Anyone can place an order with someone else's
+	 * phone number: a name must not become a message of its own, so one that
+	 * carries a link is left out and a long one is cut.
+	 *
+	 * @param string $name Name as typed.
+	 * @return string
+	 */
+	private static function typed_name( $name ) {
+		return self::typed_text( $name, 40 );
+	}
+
+	/**
+	 * Text typed at checkout, on one line, cut to a length. Empty when it
+	 * carries a link or a domain name.
+	 *
+	 * @param string $text Text as typed.
+	 * @param int    $max  Longest length kept.
+	 * @return string
+	 */
+	private static function typed_text( $text, $max ) {
+		$text = trim( (string) preg_replace( '/[\s\p{C}]+/u', ' ', (string) $text ) );
+		// "http://", "www.", or a dot between letters with no space after it
+		// ("example.com"). "J.R. Smith" and "St. John" are names.
+		if ( preg_match( '#://|\bwww\.|[\p{L}\p{N}-]{2,}\.\p{L}{2,}#iu', $text ) ) {
+			return '';
+		}
+		return function_exists( 'mb_substr' ) ? mb_substr( $text, 0, $max ) : substr( $text, 0, $max );
 	}
 
 	/**
