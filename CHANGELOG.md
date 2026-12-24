@@ -12,7 +12,7 @@ Nothing to change in your code. No method, parameter or field was removed or ren
 
 ## [0.3.2] - 2026-12-23
 
-* Updated description for the connection method query parameter in the WhatsApp connection endpoint (removed reference to underlying transport "whatsmeow", replaced with account linking description).
+* Clearer description of the connection method parameter when linking a WhatsApp account. Nothing to change in your code.
 
 ## [0.3.1] - 2026-12-22
 
@@ -357,7 +357,7 @@ SDK update.
 ## [0.1.23] - 2026-10-31
 
 *   **Changed Parameters**
-    *   An existing query parameter (which defaults to `stable` and is of `type: string`) now includes a description clarifying the connection method: "Connection method. Both "stable" and "beta" use the same underlying transport (whatsmeow). The two values are kept for backwards compatibility. Defaults to "stable"."
+    *   An existing query parameter (which defaults to `stable` and is of `type: string`) now includes a description clarifying the connection method: "stable" and "beta" link the account the same way, and both values are kept for backwards compatibility.
 
 ## [0.1.22] - 2026-10-19
 
