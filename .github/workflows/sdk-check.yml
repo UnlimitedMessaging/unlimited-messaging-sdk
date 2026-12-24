@@ -1,0 +1,53 @@
+name: Check generated SDKs
+
+# On every pull request that can change the TypeScript or Python SDK (the
+# openapi.yaml sync PRs from the private API above all): regenerate both SDKs
+# from the PR's spec and Fern config, exactly as release.yml will after the
+# merge, then type-check and smoke-test them (scripts/smoke/check-sdks.sh).
+# A spec that would generate a broken SDK fails here, before the merge,
+# instead of failing the release on main. release.yml runs the same checks
+# again right before publishing.
+#
+# The regenerated code is not committed: release.yml does that on main.
+
+on:
+  pull_request:
+    paths:
+      - openapi.yaml
+      - fern/**
+      - "sdk/typescript/**"
+      - "sdk/python/**"
+      - examples/**
+      - scripts/smoke/**
+      - .github/workflows/sdk-check.yml
+  workflow_dispatch:
+
+# Least privilege by default: a job that needs more asks for it.
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Regenerate, type-check and smoke-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Every operation has a short SDK method name
+        run: |
+          python3 -c "import yaml" 2>/dev/null || pip install --quiet pyyaml==6.0.4
+          python3 scripts/check-overrides.py
+
+      - name: Regenerate the SDKs
+        # The CLI pinned in fern/fern.config.json, as release.yml does.
+        run: |
+          npm install -g "fern-api@$(jq -r '.version' fern/fern.config.json)"
+          fern generate --group sdk --local --force
+          touch sdk/python/unlimited_messaging/py.typed
+
+      - name: Type-check and smoke-test
+        run: bash scripts/smoke/check-sdks.sh

@@ -1,4 +1,4 @@
-.PHONY: generate build-py install install-py install-ts
+.PHONY: generate build-py check install install-py install-ts
 
 # Regenerate SDKs from openapi.yaml (requires Docker), with the Fern CLI
 # version pinned in fern/fern.config.json, as CI does
@@ -12,6 +12,10 @@ generate:
 build-py:
 	touch sdk/python/unlimited_messaging/py.typed
 	cd sdk/python && rm -rf dist && python3 -m build
+
+# Type-check and smoke-test the generated SDKs (as release.yml does before publishing)
+check:
+	bash scripts/smoke/check-sdks.sh
 
 # Install all SDKs locally for testing
 install: install-py install-ts
