@@ -115,6 +115,13 @@ jobs:
         with:
           node-version: 24
 
+      # Nothing is published unless the SDKs about to ship type-check against
+      # the examples and pass the smoke tests (every method present, calls
+      # against a local fake API behave). See scripts/smoke/check-sdks.sh.
+      - name: Check the generated SDKs
+        if: steps.detect.outputs.should_release == 'true'
+        run: bash scripts/smoke/check-sdks.sh
+
       - name: Compute release version
         id: version
         if: steps.detect.outputs.should_release == 'true'

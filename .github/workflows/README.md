@@ -12,6 +12,9 @@ openapi.yaml or fern/ changed (or manual run)
 _version.sh
   -> next version = max(local manifests, published registries) with the patch bumped,
      written into both manifests (one version, one tag, one GitHub release)
+scripts/smoke/check-sdks.sh
+  -> examples type-check against both SDKs (tsc, mypy), every method named in
+     fern/openapi-overrides.yml exists, calls against a local fake API behave
 _publish-typescript.sh  -> npm publish --provenance
 _build-python.sh        -> python -m build (adds py.typed)
 pypa/gh-action-pypi-publish -> PyPI, Trusted Publishing, provenance attestations
@@ -23,6 +26,10 @@ A hand-written `## [X.Y.Z]` entry already in `CHANGELOG.md` for the version bein
 ## `check-overrides.yml`
 
 Runs `scripts/check-overrides.py` on pull requests touching `openapi.yaml` or `fern/`, so a spec sync PR adding an endpoint without a short SDK name fails before it is merged.
+
+## `sdk-check.yml`
+
+Runs on pull requests that can change the TypeScript or Python SDK (`openapi.yaml`, `fern/`, `sdk/typescript`, `sdk/python`, `examples/`): regenerates both SDKs from the PR as `release.yml` would, then runs `scripts/smoke/check-sdks.sh`. A spec sync that would generate a broken SDK fails before the merge. Locally: `make check` (after `make generate`).
 
 ## `wordpress.yml`: WordPress plugin
 
