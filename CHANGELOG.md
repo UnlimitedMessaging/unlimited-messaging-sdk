@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.3.4] - 2026-12-26
+
+**The value that names a linked WhatsApp account is now `WHATSAPP_LINKED`.** It is what `channel` holds on an account, and `accountChannel` (`account_channel` in Python) on a message or a conversation. `EMAIL` and `SMS` do not change, and neither does the `WHATSAPP` you pass to `messages.send`.
+
+* API keys created from 2026-12-28 read `WHATSAPP_LINKED`.
+* API keys created before that date keep reading the former value, so code already running does not change. No end date is set.
+* If your code compares this field, treat any value that starts with `WHATSAPP` as a WhatsApp account: it works with every key.
+* The types of this version only list `WHATSAPP_LINKED`: a TypeScript or mypy comparison with a former value is now reported as an error.
+
 ## [0.3.3] - 2026-12-24
 
 Nothing to change in your code. No method, parameter or field was removed or renamed.

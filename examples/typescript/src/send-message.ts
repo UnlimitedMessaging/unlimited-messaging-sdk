@@ -27,7 +27,7 @@ for (const m of result.messages) {
 
 // Send from a specific account (needed when you have several on one channel)
 const accounts = await client.accounts.list();
-const whatsapp = accounts.find((a) => a.channel === "WHATSAPP_WHATSMEOW" && a.status === "ACTIVE");
+const whatsapp = accounts.find((a) => a.channel === "WHATSAPP_LINKED" && a.status === "ACTIVE");
 
 if (whatsapp) {
   const sent = await client.messages.send({

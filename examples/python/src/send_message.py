@@ -35,7 +35,7 @@ for m in result.messages:
 whatsapp_accounts = [
     a
     for a in client.accounts.list()
-    if a.channel == "WHATSAPP_WHATSMEOW" and a.status == "ACTIVE"
+    if a.channel == "WHATSAPP_LINKED" and a.status == "ACTIVE"
 ]
 if whatsapp_accounts:
     sent = client.messages.send(
