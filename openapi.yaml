@@ -260,10 +260,10 @@ paths:
                         accountChannel:
                           type: string
                           enum:
-                            - WHATSAPP_BAILYES
+                            - WHATSAPP_LINKED
                             - EMAIL
                             - SMS
-                            - WHATSAPP_WHATSMEOW
+                          description: "How the account of this message is connected, finer than `channel`: WHATSAPP_LINKED is a WhatsApp number connected as a linked device."
                         watermarked:
                           type: boolean
                           description: Whether the "Sent with UnlimitedMessaging.app" line was appended. Never on the paid plans (Medium, Max), nor on media and product messages; on the Free plan, text messages and emails only. When true, the line is already part of `content` (and `contentHtml`), as sent.
@@ -769,10 +769,10 @@ paths:
                   accountChannel:
                     type: string
                     enum:
-                      - WHATSAPP_BAILYES
+                      - WHATSAPP_LINKED
                       - EMAIL
                       - SMS
-                      - WHATSAPP_WHATSMEOW
+                    description: "How the account of this message is connected, finer than `channel`: WHATSAPP_LINKED is a WhatsApp number connected as a linked device."
                   watermarked:
                     type: boolean
                     description: Whether the "Sent with UnlimitedMessaging.app" line was appended. Never on the paid plans (Medium, Max), nor on media and product messages; on the Free plan, text messages and emails only. When true, the line is already part of `content` (and `contentHtml`), as sent.
@@ -1008,10 +1008,10 @@ paths:
                         accountChannel:
                           type: string
                           enum:
-                            - WHATSAPP_BAILYES
+                            - WHATSAPP_LINKED
                             - EMAIL
                             - SMS
-                            - WHATSAPP_WHATSMEOW
+                          description: "How the account of this message is connected, finer than `channel`: WHATSAPP_LINKED is a WhatsApp number connected as a linked device."
                         watermarked:
                           type: boolean
                           description: Whether the "Sent with UnlimitedMessaging.app" line was appended. Never on the paid plans (Medium, Max), nor on media and product messages; on the Free plan, text messages and emails only. When true, the line is already part of `content` (and `contentHtml`), as sent.
@@ -1356,10 +1356,10 @@ paths:
                         accountChannel:
                           type: string
                           enum:
-                            - WHATSAPP_BAILYES
+                            - WHATSAPP_LINKED
                             - EMAIL
                             - SMS
-                            - WHATSAPP_WHATSMEOW
+                          description: How the account the conversation happens on is connected.
                         messageCount:
                           type: integer
                           minimum: 0
@@ -1564,10 +1564,10 @@ paths:
                   accountChannel:
                     type: string
                     enum:
-                      - WHATSAPP_BAILYES
+                      - WHATSAPP_LINKED
                       - EMAIL
                       - SMS
-                      - WHATSAPP_WHATSMEOW
+                    description: "How the account of this message is connected, finer than `channel`: WHATSAPP_LINKED is a WhatsApp number connected as a linked device."
                   watermarked:
                     type: boolean
                     description: Whether the "Sent with UnlimitedMessaging.app" line was appended. Never on the paid plans (Medium, Max), nor on media and product messages; on the Free plan, text messages and emails only. When true, the line is already part of `content` (and `contentHtml`), as sent.
@@ -1876,10 +1876,10 @@ paths:
                     channel:
                       type: string
                       enum:
-                        - WHATSAPP_BAILYES
+                        - WHATSAPP_LINKED
                         - EMAIL
                         - SMS
-                        - WHATSAPP_WHATSMEOW
+                      description: How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
                     owner:
                       type: string
                       enum:
@@ -2010,10 +2010,10 @@ paths:
                     channel:
                       type: string
                       enum:
-                        - WHATSAPP_BAILYES
+                        - WHATSAPP_LINKED
                         - EMAIL
                         - SMS
-                        - WHATSAPP_WHATSMEOW
+                      description: How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
                     owner:
                       type: string
                       enum:
@@ -2590,10 +2590,10 @@ paths:
                   channel:
                     type: string
                     enum:
-                      - WHATSAPP_BAILYES
+                      - WHATSAPP_LINKED
                       - EMAIL
                       - SMS
-                      - WHATSAPP_WHATSMEOW
+                    description: How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
                   owner:
                     type: string
                     enum:
@@ -2801,10 +2801,10 @@ paths:
                   channel:
                     type: string
                     enum:
-                      - WHATSAPP_BAILYES
+                      - WHATSAPP_LINKED
                       - EMAIL
                       - SMS
-                      - WHATSAPP_WHATSMEOW
+                    description: How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
                   owner:
                     type: string
                     enum:
@@ -3347,10 +3347,10 @@ paths:
                   channel:
                     type: string
                     enum:
-                      - WHATSAPP_BAILYES
+                      - WHATSAPP_LINKED
                       - EMAIL
                       - SMS
-                      - WHATSAPP_WHATSMEOW
+                    description: How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
                   owner:
                     type: string
                     enum:
@@ -3541,10 +3541,10 @@ paths:
                   channel:
                     type: string
                     enum:
-                      - WHATSAPP_BAILYES
+                      - WHATSAPP_LINKED
                       - EMAIL
                       - SMS
-                      - WHATSAPP_WHATSMEOW
+                    description: How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
                   owner:
                     type: string
                     enum:
@@ -4497,7 +4497,7 @@ tags:
 
       | Channel | How it is linked | Through the API |
       | ------- | ---------------- | --------------- |
-      | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone, or type a pairing code on it | `GET /account/link`, then poll `GET /account/{accountId}/challenge` (optionally `POST /account/{accountId}/pairing-code` first) |
+      | `WHATSAPP_LINKED` | Scan a QR code with the phone, or type a pairing code on it | `GET /account/link`, then poll `GET /account/{accountId}/challenge` (optionally `POST /account/{accountId}/pairing-code` first) |
       | `EMAIL` | IMAP/SMTP credentials of the mailbox | `POST /account/email` |
       | `SMS` | The free Android app, signed in to your account | Not linkable through the API |
 
