@@ -96,7 +96,7 @@ class Api {
 	/**
 	 * Maps an account channel to the channel name `POST /message` takes.
 	 *
-	 * @param string $channel Account channel (WHATSAPP_WHATSMEOW, EMAIL, SMS...).
+	 * @param string $channel Account channel (WHATSAPP_LINKED, EMAIL, SMS...).
 	 * @return string|null
 	 */
 	public static function normalize_channel( $channel ) {
