@@ -92,6 +92,10 @@ class ListMessagesResponseDataItem(UniversalBaseModel):
     account_channel: ListMessagesResponseDataItemAccountChannel = pydantic.Field(
         alias="accountChannel"
     )
+    """
+    How the account of this message is connected, finer than `channel`: WHATSAPP_LINKED is a WhatsApp number connected as a linked device.
+    """
+
     watermarked: bool = pydantic.Field()
     """
     Whether the "Sent with UnlimitedMessaging.app" line was appended. Never on the paid plans (Medium, Max), nor on media and product messages; on the Free plan, text messages and emails only. When true, the line is already part of `content` (and `contentHtml`), as sent.

@@ -6,5 +6,5 @@ import * as UnlimitedMessagingApi from "../../../../api/index";
 import * as core from "../../../../core";
 export declare const ListDisconnectedAccountsResponseItemChannel: core.serialization.Schema<serializers.ListDisconnectedAccountsResponseItemChannel.Raw, UnlimitedMessagingApi.ListDisconnectedAccountsResponseItemChannel>;
 export declare namespace ListDisconnectedAccountsResponseItemChannel {
-    type Raw = "WHATSAPP_BAILYES" | "EMAIL" | "SMS" | "WHATSAPP_WHATSMEOW";
+    type Raw = "WHATSAPP_LINKED" | "EMAIL" | "SMS";
 }

@@ -4,10 +4,10 @@ from ...core.pydantic_utilities import UniversalBaseModel
 from .list_disconnected_accounts_response_item_channel import (
     ListDisconnectedAccountsResponseItemChannel,
 )
+import pydantic
 from .list_disconnected_accounts_response_item_owner import (
     ListDisconnectedAccountsResponseItemOwner,
 )
-import pydantic
 from .list_disconnected_accounts_response_item_status import (
     ListDisconnectedAccountsResponseItemStatus,
 )
@@ -24,7 +24,11 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2
 
 class ListDisconnectedAccountsResponseItem(UniversalBaseModel):
     id: str
-    channel: ListDisconnectedAccountsResponseItemChannel
+    channel: ListDisconnectedAccountsResponseItemChannel = pydantic.Field()
+    """
+    How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
+    """
+
     owner: ListDisconnectedAccountsResponseItemOwner = pydantic.Field()
     """
     Who provides the account: USER when you connected it with your own credentials, SYSTEM when UnlimitedMessaging provides it.

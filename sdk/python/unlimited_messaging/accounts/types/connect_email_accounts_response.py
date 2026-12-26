@@ -2,8 +2,8 @@
 
 from ...core.pydantic_utilities import UniversalBaseModel
 from .connect_email_accounts_response_channel import ConnectEmailAccountsResponseChannel
-from .connect_email_accounts_response_owner import ConnectEmailAccountsResponseOwner
 import pydantic
+from .connect_email_accounts_response_owner import ConnectEmailAccountsResponseOwner
 from .connect_email_accounts_response_status import ConnectEmailAccountsResponseStatus
 import typing
 import datetime as dt
@@ -15,7 +15,11 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2
 
 class ConnectEmailAccountsResponse(UniversalBaseModel):
     id: str
-    channel: ConnectEmailAccountsResponseChannel
+    channel: ConnectEmailAccountsResponseChannel = pydantic.Field()
+    """
+    How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
+    """
+
     owner: ConnectEmailAccountsResponseOwner = pydantic.Field()
     """
     Who provides the account: USER when you connected it with your own credentials, SYSTEM when UnlimitedMessaging provides it.

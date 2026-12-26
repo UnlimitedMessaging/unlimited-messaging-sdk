@@ -13,6 +13,7 @@ export interface ListConversationsMessagesResponseDataItem {
     /** The account the conversation happens on. */
     messagingAccountId: string;
     channel: UnlimitedMessagingApi.ListConversationsMessagesResponseDataItemChannel;
+    /** How the account the conversation happens on is connected. */
     accountChannel: UnlimitedMessagingApi.ListConversationsMessagesResponseDataItemAccountChannel;
     messageCount: number;
     /** How many of those messages were received (direction IN). */

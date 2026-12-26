@@ -16,7 +16,7 @@ async def test_list_(
     expected_response: typing.Any = [
         {
             "id": "id",
-            "channel": "WHATSAPP_BAILYES",
+            "channel": "WHATSAPP_LINKED",
             "owner": "USER",
             "isSystem": True,
             "status": "PENDING",
@@ -75,7 +75,7 @@ async def test_list_disconnected(
     expected_response: typing.Any = [
         {
             "id": "id",
-            "channel": "WHATSAPP_BAILYES",
+            "channel": "WHATSAPP_LINKED",
             "owner": "USER",
             "isSystem": True,
             "status": "PENDING",
@@ -209,7 +209,7 @@ async def test_connect_email(
 ) -> None:
     expected_response: typing.Any = {
         "id": "id",
-        "channel": "WHATSAPP_BAILYES",
+        "channel": "WHATSAPP_LINKED",
         "owner": "USER",
         "isSystem": True,
         "status": "PENDING",
@@ -271,7 +271,7 @@ async def test_reconnect_email(
 ) -> None:
     expected_response: typing.Any = {
         "id": "id",
-        "channel": "WHATSAPP_BAILYES",
+        "channel": "WHATSAPP_LINKED",
         "owner": "USER",
         "isSystem": True,
         "status": "PENDING",
@@ -438,7 +438,7 @@ async def test_get(
 ) -> None:
     expected_response: typing.Any = {
         "id": "id",
-        "channel": "WHATSAPP_BAILYES",
+        "channel": "WHATSAPP_LINKED",
         "owner": "USER",
         "isSystem": True,
         "status": "PENDING",
@@ -505,7 +505,7 @@ async def test_update(
 ) -> None:
     expected_response: typing.Any = {
         "id": "id",
-        "channel": "WHATSAPP_BAILYES",
+        "channel": "WHATSAPP_LINKED",
         "owner": "USER",
         "isSystem": True,
         "status": "PENDING",

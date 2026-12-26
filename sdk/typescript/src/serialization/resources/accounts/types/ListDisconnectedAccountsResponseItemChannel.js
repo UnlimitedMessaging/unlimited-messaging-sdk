@@ -38,4 +38,4 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ListDisconnectedAccountsResponseItemChannel = void 0;
 const core = __importStar(require("../../../../core"));
-exports.ListDisconnectedAccountsResponseItemChannel = core.serialization.enum_(["WHATSAPP_BAILYES", "EMAIL", "SMS", "WHATSAPP_WHATSMEOW"]);
+exports.ListDisconnectedAccountsResponseItemChannel = core.serialization.enum_(["WHATSAPP_LINKED", "EMAIL", "SMS"]);

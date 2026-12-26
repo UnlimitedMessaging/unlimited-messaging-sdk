@@ -6,5 +6,5 @@ import * as UnlimitedMessagingApi from "../../../../api/index";
 import * as core from "../../../../core";
 export declare const UpdateAccountsResponseChannel: core.serialization.Schema<serializers.UpdateAccountsResponseChannel.Raw, UnlimitedMessagingApi.UpdateAccountsResponseChannel>;
 export declare namespace UpdateAccountsResponseChannel {
-    type Raw = "WHATSAPP_BAILYES" | "EMAIL" | "SMS" | "WHATSAPP_WHATSMEOW";
+    type Raw = "WHATSAPP_LINKED" | "EMAIL" | "SMS";
 }

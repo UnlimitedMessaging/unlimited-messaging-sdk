@@ -31,7 +31,7 @@ export declare namespace Accounts {
  *
  * | Channel | How it is linked | Through the API |
  * | ------- | ---------------- | --------------- |
- * | `WHATSAPP_WHATSMEOW` | Scan a QR code with the phone, or type a pairing code on it | `GET /account/link`, then poll `GET /account/{accountId}/challenge` (optionally `POST /account/{accountId}/pairing-code` first) |
+ * | `WHATSAPP_LINKED` | Scan a QR code with the phone, or type a pairing code on it | `GET /account/link`, then poll `GET /account/{accountId}/challenge` (optionally `POST /account/{accountId}/pairing-code` first) |
  * | `EMAIL` | IMAP/SMTP credentials of the mailbox | `POST /account/email` |
  * | `SMS` | The free Android app, signed in to your account | Not linkable through the API |
  *

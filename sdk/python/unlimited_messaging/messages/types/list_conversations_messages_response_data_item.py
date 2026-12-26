@@ -44,6 +44,10 @@ class ListConversationsMessagesResponseDataItem(UniversalBaseModel):
     account_channel: ListConversationsMessagesResponseDataItemAccountChannel = (
         pydantic.Field(alias="accountChannel")
     )
+    """
+    How the account the conversation happens on is connected.
+    """
+
     message_count: int = pydantic.Field(alias="messageCount")
     received_count: int = pydantic.Field(alias="receivedCount")
     """

@@ -3,5 +3,5 @@
 import typing
 
 ConnectEmailAccountsResponseChannel = typing.Union[
-    typing.Literal["WHATSAPP_BAILYES", "EMAIL", "SMS", "WHATSAPP_WHATSMEOW"], typing.Any
+    typing.Literal["WHATSAPP_LINKED", "EMAIL", "SMS"], typing.Any
 ]

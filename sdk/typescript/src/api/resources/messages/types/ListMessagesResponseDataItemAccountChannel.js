@@ -5,8 +5,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ListMessagesResponseDataItemAccountChannel = void 0;
 exports.ListMessagesResponseDataItemAccountChannel = {
-    WhatsappBailyes: "WHATSAPP_BAILYES",
+    WhatsappLinked: "WHATSAPP_LINKED",
     Email: "EMAIL",
     Sms: "SMS",
-    WhatsappWhatsmeow: "WHATSAPP_WHATSMEOW",
 };

@@ -2,8 +2,8 @@
 
 from ...core.pydantic_utilities import UniversalBaseModel
 from .update_accounts_response_channel import UpdateAccountsResponseChannel
-from .update_accounts_response_owner import UpdateAccountsResponseOwner
 import pydantic
+from .update_accounts_response_owner import UpdateAccountsResponseOwner
 from .update_accounts_response_status import UpdateAccountsResponseStatus
 import typing
 import datetime as dt
@@ -15,7 +15,11 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2
 
 class UpdateAccountsResponse(UniversalBaseModel):
     id: str
-    channel: UpdateAccountsResponseChannel
+    channel: UpdateAccountsResponseChannel = pydantic.Field()
+    """
+    How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code).
+    """
+
     owner: UpdateAccountsResponseOwner = pydantic.Field()
     """
     Who provides the account: USER when you connected it with your own credentials, SYSTEM when UnlimitedMessaging provides it.

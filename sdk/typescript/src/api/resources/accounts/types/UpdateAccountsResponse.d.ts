@@ -4,6 +4,7 @@
 import * as UnlimitedMessagingApi from "../../../index";
 export interface UpdateAccountsResponse {
     id: string;
+    /** How this account is connected, fixed when it was linked. WHATSAPP_LINKED is a WhatsApp number connected as a linked device (QR code or pairing code). */
     channel: UnlimitedMessagingApi.UpdateAccountsResponseChannel;
     /** Who provides the account: USER when you connected it with your own credentials, SYSTEM when UnlimitedMessaging provides it. */
     owner: UnlimitedMessagingApi.UpdateAccountsResponseOwner;
